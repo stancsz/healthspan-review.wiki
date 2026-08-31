@@ -1,1 +1,29 @@
-Welcome to the frailty-index-deficit-accumulation-model wiki!
+# Frailty Engine
+
+The Frailty Engine is a research-use-only Python package and agent skill for a
+deterministic deficit-accumulation score, BIA calibration plumbing, and an
+age-equivalent healthspan readout.
+
+## Start here
+
+- [[Getting Started]] — install the package, run a sample assessment, and use
+  the agent skill.
+- [[Roadmap]] — the ordered path from this engineering prototype to a
+  production-usable client integration.
+- [[Evidence and Validation]] — what is verified, what is synthetic, and what
+  still requires external clinical review.
+- [[Operations and Safety]] — serving, readiness, privacy, rollback, and the
+  SECA handoff boundary.
+
+## Important status
+
+The software verification surface is substantial, but `E-005` remains blocked.
+There is no approved external cohort, clinically approved cutoff/reference
+panel, validated uncertainty package, or human production-model approval in
+this repository. The built-in predictor and BIA panel are development fixtures.
+
+Do not use this project for diagnosis, treatment decisions, lifespan or
+mortality prediction, or real-person clinical decisions.
+
+The repository source of truth is on
+[GitHub](https://github.com/stancsz/frailty-index-deficit-accumulation-model).
