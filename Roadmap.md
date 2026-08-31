@@ -10,11 +10,15 @@ The full ordered roadmap is maintained in
 2. Keep the complete software gate green: locked dependencies, lint/format,
    Python and Node tests, synthetic receipts, Pages checks, and real loopback
    serving.
-3. Freeze the agent-skill contract, including JSON input/output, MVV failures,
-   uncertainty semantics, versioning, and local-only SECA behavior.
+3. Freeze the agent-skill and full-body reporting contract, including JSON
+   input/output, MVV failures, uncertainty semantics, versioning, local-only
+   SECA behavior, and the [[System-Specific Age Report]] target shape. The
+   current release shows category coverage and withholds unvalidated numeric
+   system ages.
 4. Freeze scientific and data provenance: exact source files, linkage,
    endpoint/censoring, missingness, survey design, BIA transfer panel, cutoffs,
-   mapper, split, recipe, and hashes.
+   mapper, split, recipe, hashes, and the measurement/target protocol for each
+   future system-age model.
 5. Train and package one immutable candidate model/panel/sidecar release.
 6. Complete external validation and clinical review (`E-005`): discrimination,
    calibration, uncertainty, missingness/FI sensitivity, clinical utility,

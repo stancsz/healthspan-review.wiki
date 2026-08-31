@@ -12,6 +12,8 @@ age-equivalent healthspan readout.
   production-usable client integration.
 - [[Evidence and Validation]] — what is verified, what is synthetic, and what
   still requires external clinical review.
+- [[System-Specific Age Report]] — the target system-by-system report shape,
+  measurement map, terminology, and numeric-age evidence gate.
 - [[Operations and Safety]] — serving, readiness, privacy, rollback, and the
   SECA handoff boundary.
 

@@ -39,5 +39,13 @@ sources listed in [`docs/SOURCES.md`](https://github.com/stancsz/frailty-index-d
 Those citations support the method or a review starting point. They do not
 validate this model for a particular clinic, device, population, or use case.
 
+There is no accepted universal biological-age test. A future system-specific
+age must be presented as a named age-equivalent estimate tied to its own
+construct, measurement protocol, target, reference population, uncertainty,
+repeatability, external validation, subgroup support, and human approval. A
+single biomarker, z-score, commercial vendor score, or the overall age output
+cannot be relabeled as a muscle, heart, metabolic, immune, brain, or other
+system age. See [[System-Specific Age Report]] for the complete target format.
+
 Until `E-005` is approved, call the output a development age-equivalent
 healthspan estimate, not biological age in a clinically validated sense.

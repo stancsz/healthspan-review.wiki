@@ -1,0 +1,89 @@
+# System-Specific Age Report
+
+This is the target product shape for the finished healthspan report. It is not
+evidence that the current development model can produce numeric ages for these
+systems.
+
+## Core terminology
+
+Chronological age is calculated from date of birth and the assessment reference
+date. It is context, not a biomarker.
+
+There is no accepted universal biological-age test or gold-standard assay for
+whole-person aging. The product should therefore call a displayed number a
+**system-specific age-equivalent estimate**. It is the age in a specified
+reference population whose modeled measurement or outcome is similar; it is
+not the literal age of an organ, a diagnosis, a life-expectancy estimate, or a
+treatment-effect prediction.
+
+## Report order
+
+1. Assessment date, chronological age, measurement dates, sources, units,
+   protocol/device, and data-quality flags.
+2. Overall development age-equivalent readout, FI/current deficit load,
+   completeness, and homeostatic-deviation context.
+3. One consistent card for every body system.
+4. Prioritized measured focus areas, material missing inputs, and conservative
+   next steps for discussion with a qualified professional.
+5. Methods, model/panel versions, uncertainty, reference population, validation
+   status, and research-use-only limitations.
+
+Each card separates:
+
+- `measurement_profile`: what was actually measured, when, how, and in what
+  units;
+- `reference_interpretation`: the declared reference-band direction and
+  conservative interpretation;
+- `age_report`: validated numeric estimate or typed `withheld_unvalidated` /
+  `not_available` status; and
+- `next_step`: a non-prescriptive follow-up that does not promise an effect.
+
+## Recommended measurement map
+
+| System | Stronger measurement set | Current interpretation boundary |
+|---|---|---|
+| Muscle/structural | DXA appendicular lean mass, standardized grip strength, five-repetition chair stand or gait speed | Body-composition and function profile; no muscle age without a separate validated model |
+| Bone | DXA areal BMD with the applicable clinical reference standard, fracture-risk context | Bone measurement availability; bone age and fracture risk are different constructs |
+| Cardiorespiratory | Standardized direct VO2peak/VO2max testing when appropriate, resting BP and HR | Important fitness marker; not a universal heart or whole-body age |
+| Metabolic | HbA1c, fasting glucose when indicated, lipid measures, waist/visceral-fat context, BP | Metabolic reference interpretation; no metabolic age without a model |
+| Immune/inflammatory | hs-CRP with infection/injury context, CBC with differential, specialized immune phenotyping only under a governed protocol | hs-CRP is nonspecific; one blood draw or T-cell ratio is not immune age |
+| Brain/cognitive | Standardized, language/education-appropriate tests for executive function, memory, attention, and processing speed; MRI only for a defined question | Cognitive performance and MRI brain age are separate constructs |
+| Kidney/liver/blood | eGFR/creatinine and urine albumin; liver enzymes/platelets/albumin/FIB-4; CBC | Function and risk context; these indices are not organ-age clocks |
+| Sleep, mental health, and skin | Validated questionnaires or examinations, with actigraphy/PSG or specialist protocols where indicated | Context/profile only until a domain-specific model and evidence package exists |
+
+DXA is useful for areal BMD and body-composition compartments, but it is not an
+exact universal measure of muscle age or visceral fat. VO2peak is strongly
+associated with health outcomes, but association does not make it a biological
+age test. Commercial laboratory panels may supply measurements; proprietary
+vendor scores are not validated merely because they use the phrase biological
+age.
+
+## Numeric-age evidence gate
+
+A numeric system age is withheld unless that system has:
+
+- a prespecified construct and target, not merely chronological age;
+- a standardized, repeatable protocol and target-population reference panel;
+- a patient-level leakage-controlled model evaluation;
+- calibration/predictive validity, uncertainty, and measurement-error analysis;
+- external validation, missingness sensitivity, and subgroup support;
+- evidence that it adds useful information beyond chronological age and simpler
+  clinical measures; and
+- qualified clinical, statistical, data-governance, and product approval.
+
+Passing software tests, a z-score, a copied overall age, an illustrative
+example, or a vendor label cannot satisfy this gate. The current repository
+must show category coverage and reference interpretation while keeping
+unvalidated category ages null. It remains research-use-only and `E-005` is
+blocked.
+
+## Sources
+
+- [CDC age definition](https://www.cdc.gov/nchs/hus/sources-definitions/age.htm)
+- [Contextualizing aging clocks](https://pmc.ncbi.nlm.nih.gov/articles/PMC11634725/)
+- [Validation of biomarkers of aging](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090477/)
+- [Methods for the assessment of biological age systematic review](https://pubmed.ncbi.nlm.nih.gov/39938306/)
+- [ISCD 2023 Adult Positions](https://iscd.org/wp-content/uploads/2024/03/2023-ISCD-Adult-Positions.pdf)
+- [EWGSOP2 consensus](https://doi.org/10.1093/ageing/afy169)
+- [AHA cardiorespiratory fitness statement](https://doi.org/10.1161/CIR.0000000000000461)
+- [NIH Toolbox cognition domain](https://nihtoolbox.org/domain/cognition/)
