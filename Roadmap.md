@@ -29,3 +29,22 @@ The full ordered roadmap is maintained in
 
 Production is not reached by passing tests alone. It requires `E-005` approval
 and deployment controls after the engineering gates.
+
+## Current status — 2026-08-31
+
+The repository already has the core engineering prototype: deterministic FI
+and MVV/API behavior, SECA and Pages workflows, wellness/progress reports,
+agent-skill and serving contracts, reproducibility checks, CI, and a synthetic
+validation harness.
+
+The remaining gates are reviewed scientific/data provenance, an approved and
+hash-bound candidate model release, external validation and clinical review
+under `E-005`, then deployment hardening, a controlled pilot, and ongoing
+release maintenance. The development predictor and synthetic reference panel
+remain forbidden for clinical or real-person longevity decisions.
+
+The intended work tracker is [GitHub Project #4 — longevity](https://github.com/users/stancsz/projects/4/views/1).
+As of this review, its P0–P8 cards are all in `Todo`; that board state is stale
+relative to the detailed repository roadmap, which records P0/P1 as complete,
+P2/P3 as partially complete, P4/P5 as blocked, and P6–P8 as not started.
+Project #5 is the unrelated `hgrid` board.
