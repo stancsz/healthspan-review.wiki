@@ -54,8 +54,10 @@ The same dirty-tree follow-up also ran local Firefox 144.0.2 and WebKit 26.0
 journeys at 360, 768, and 1440 px. Both engines passed rendering, profile
 switching, comparison-warning visibility, light/dark modes, print-only report
 output, malformed-import rejection, local-only request checks, and page-error
-checks. Screen-reader review, actual browser 200% zoom UI, and the IR1 user
-study remain open.
+checks. Headed Chrome accessibility-tree review found 119 of 119 interactive
+controls named, four landmarks, and five polite live regions. Human
+screen-reader review, actual browser 200% zoom UI, and the IR1 user study
+remain open.
 
 ## Design direction
 

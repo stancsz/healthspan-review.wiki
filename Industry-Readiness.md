@@ -47,8 +47,10 @@ model validation; IR6 operational evidence; IR7 governed pilot and release.
 The clinician-first research report and study protocol now exist. Local Chrome,
 Firefox, and WebKit rendering and keyboard journeys now cover the three target
 widths, profile switching, comparison warnings, light/dark modes, print reflow,
-malformed-import rejection, local-only requests, and page errors. Screen-reader
-review, actual browser 200% zoom UI, and the IR1 user study remain open.
+malformed-import rejection, local-only requests, and page errors. Headed Chrome
+accessibility-tree review found 119 of 119 interactive controls named, four
+landmarks, and five polite live regions. Human screen-reader review, actual
+browser 200% zoom UI, and the IR1 user study remain open.
 Synthetic operational work can proceed
 before clinical approval. Real clinical deployment cannot. Named role owners
 remain to be assigned.

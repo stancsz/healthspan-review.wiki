@@ -21,8 +21,9 @@ warning, an eight-step keyboard focus pass, light/dark modes, effective 2x
 layout containment, print-to-PDF flow, malformed-import rejection, and no
 non-local page-origin HTTP requests. Local Firefox 144.0.2 and WebKit 26.0
 checks add the same responsive, print, failed-import, local-network, and
-page-error evidence. Screen-reader and actual browser 200% zoom UI checks
-remain open.
+page-error evidence. Headed Chrome accessibility-tree review found 119 of 119
+interactive controls named, four landmarks, and five polite live regions.
+Human screen-reader and actual browser 200% zoom UI checks remain open.
 
 The current dirty working tree also passed a fresh Windows 3.11 installed-wheel
 and real loopback HTTP smoke. Health, metrics, assessment, comparison,
