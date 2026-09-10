@@ -1,16 +1,19 @@
 # Production roadmap
 
-2026-09-10: current release is blocked; clinical E-005 remains blocked.
+2026-09-10: the dirty-checkout software gate passes locally, but the current
+release remains blocked and clinical E-005 remains blocked.
 
 ## Current ordered plan, reviewed 2026-09-10
 
 This table is the canonical execution order. It supersedes the historical
 showcase tranche and P0-P8 sequencing below, which remain background context.
-No IR implementation gate was completed by the planning review.
+No IR implementation gate was complete at the planning review. IR0 now has a
+fresh local verification result, but remains open until its clean-candidate,
+cross-platform, publication, and licensing/visibility evidence is complete.
 
 | ID | Priority | Status | Owner role | Depends on | Exit evidence |
 |---|---|---|---|---|---|
-| IR0 | 0 | Todo, release blocked | Maintainer | none | Clean candidate SHA passes full Linux/Windows tests, wheel HTTP smokes and publication gate; live identity verified; licensing/visibility wording reconciled. |
+| IR0 | 0 | In Progress, local gate passes; release blocked | Maintainer | none | Clean candidate SHA passes full Linux/Windows tests, wheel HTTP smokes and publication gate; live identity verified; licensing/visibility wording reconciled. |
 | IR1 | 1 | Todo | Product owner and clinician | IR0 | One workflow and five-user task study meet GOAL thresholds against current manual workflow. |
 | IR2 | 1 | Todo | Engineering and statistician | IR0, IR1 contract | Changing measurement coverage alone cannot imply health improvement; provenance and comparison eligibility tests pass. |
 | IR3 | 1 | Todo | Design and documentation | IR1, IR2 | Focused site/report, real browser and accessibility evidence, network privacy checks and user comprehension pass. |
@@ -26,4 +29,4 @@ Named owners remain unassigned; no clinical/statistical sign-off is implied.
 
 Acceptance criteria: [[Industry-Readiness]].
 
-P0/P1 reopened under IR0. P2 remains historical contract completion only; P3/J1 remain planning, P4/P5 and P7/P8 blocked. R-087 is unfinished under IR0/IR3.
+P0/P1 remain In Progress under IR0. P2 remains historical contract completion only; P3/J1 remain planning, P4/P5 and P7/P8 blocked. R-087 is unfinished under IR0/IR3.
