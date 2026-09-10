@@ -14,7 +14,8 @@ The IR1 protocol is [`docs/CLINICIAN_WORKFLOW_STUDY.md`](https://github.com/stan
 It records the task script, proposed pass criteria, and de-identified evidence
 form. No participant sessions have been completed.
 
-Local rendered QA now covers 360, 768, and 1440 pixel viewports, one document
+[`browser-qa-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/browser-qa-2026-09-10.json)
+records local rendered QA at 360, 768, and 1440 pixel viewports, one document
 heading, synthetic profile switching, the matched-items-only comparison
 warning, and an eight-step keyboard focus pass. Firefox, WebKit, screen-reader,
 print, failed-import, and network-privacy checks remain open.
