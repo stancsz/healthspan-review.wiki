@@ -22,6 +22,12 @@ layout containment, print-to-PDF flow, malformed-import rejection, and no
 non-local page-origin HTTP requests. Firefox, WebKit, screen-reader, and actual
 browser 200% zoom UI checks remain open.
 
+The current dirty working tree also passed a fresh Windows 3.11 installed-wheel
+and real loopback HTTP smoke. Health, metrics, assessment, comparison,
+invalid-input, local SECA, installed-distribution provenance, development
+fail-closed readiness, and the temporary software-gate HTTP contract passed.
+This is not a clean candidate or publication receipt.
+
 Current tracking status: IR3 is in progress with the report/static boundary and
 expanded Chrome QA delivered. The full browser matrix and IR1 comprehension
 study remain open.
