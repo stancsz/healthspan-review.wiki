@@ -17,7 +17,7 @@ explicit comparison eligibility.
 On 2026-09-10, after formatting `scripts/verify_docs.py`, regenerating the
 checked-in test receipt, and synchronizing current count references, the dirty
 checkout passed `uv run python scripts/verify_project.py --json`. All 20 checks
-passed with 146 Python tests, 27 Node Pages/parser tests, and
+passed with 146 Python tests, 28 Node Pages/parser tests, and
 `clinical_gate: E-005 blocked`. A fresh Windows 3.11 installed-wheel and real
 loopback HTTP smoke also passed, and the local Pages workflow now executes the
 full Python suite before evidence and deploy checks. The retained local
