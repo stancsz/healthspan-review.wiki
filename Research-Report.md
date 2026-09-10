@@ -25,6 +25,11 @@ page-error evidence. Headed Chrome accessibility-tree review found 119 of 119
 interactive controls named, four landmarks, and five polite live regions.
 Human screen-reader and actual browser 200% zoom UI checks remain open.
 
+The retained manual review checklist is
+[`docs/ACCESSIBILITY_MANUAL_CHECKLIST_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ACCESSIBILITY_MANUAL_CHECKLIST_2026-09-10.md).
+It separates human review rows from automated accessibility-tree and layout
+evidence; no human sign-off is claimed yet.
+
 The current dirty working tree also passed a fresh Windows 3.11 installed-wheel
 and real loopback HTTP smoke. Health, metrics, assessment, comparison,
 invalid-input, local SECA, installed-distribution provenance, development
