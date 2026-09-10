@@ -28,10 +28,13 @@ unreached. A temporary clean snapshot at
 candidate receipt is recorded in
 [`docs/ir0-clean-candidate-verification-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ir0-clean-candidate-verification-2026-09-10.json).
 This is fresh engineering evidence only. The same candidate passed the full
-verifier on Windows and WSL Ubuntu; Linux CI has not run.
+verifier on Windows and WSL Ubuntu; Linux CI has not run. An `ir0-failure-demo`
+branch derived from the same candidate also returned pytest exit 1 before
+publication; the local receipt is
+[`docs/ir0-publication-failure-candidate-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ir0-publication-failure-candidate-2026-09-10.json).
 
 IR0 remains open because no published candidate, same-SHA Linux CI run, remote CI/Pages success, live build
-identity, candidate-branch failure demonstration, or licensing/visibility
+identity, remote candidate-branch failure demonstration, or licensing/visibility
 reconciliation has been verified. No deployment was authorized or performed.
 
 Prioritize one measurement-review workflow. Preserve observed data, provenance,
