@@ -11,6 +11,10 @@ the FI denominator from 13 to 14, FI from 0.0769 to 0.0714, and development
 age from 44.0 to 43.9. The overlapping values did not change. This is a
 coverage change, not evidence of health improvement.
 
+The focused matrix also adds an abnormal `cancer=1` item and checks the
+reverse removal path. Both normal and abnormal coverage changes withhold
+aggregate readouts and expose the added or removed FI feature.
+
 ## Implemented contract
 
 Each assessment now carries a comparison context with versioned feature,
@@ -31,7 +35,7 @@ establish health improvement.
 
 ## Evidence and remaining review
 
-Focused Python tests, the full local Python suite, the 25-test Pages/parser
+Focused Python tests, the full local Python suite, the 26-test Pages/parser
 suite, and the generated synthetic artifact cover the repaired behavior. E-033
 in the source `EVAL.md` records the current criterion evidence.
 
