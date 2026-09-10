@@ -15,7 +15,7 @@ cross-platform, publication, and licensing/visibility evidence is complete.
 |---|---|---|---|---|---|
 | IR0 | 0 | In Progress, local gate passes; release blocked | Maintainer | none | Clean candidate SHA passes full Linux/Windows tests, wheel HTTP smokes and publication gate; live identity verified; licensing/visibility wording reconciled. |
 | IR1 | 1 | Todo | Product owner and clinician | IR0 | One workflow and five-user task study meet GOAL thresholds against current manual workflow. |
-| IR2 | 1 | Todo | Engineering and statistician | IR0, IR1 contract | Changing measurement coverage alone cannot imply health improvement; provenance and comparison eligibility tests pass. |
+| IR2 | 1 | In Progress, local contract implemented; reviewer sign-off absent | Engineering and statistician | IR0, IR1 contract | Changing measurement coverage alone cannot imply health improvement; provenance and comparison eligibility tests pass and receive statistical review. |
 | IR3 | 1 | Todo | Design and documentation | IR1, IR2 | Focused site/report, real browser and accessibility evidence, network privacy checks and user comprehension pass. |
 | IR4 | 2 | Todo, qualified owners/data needed | Clinical/data lead and statistician | IR1 | One domain protocol, permitted data, baselines, independent split and prespecified acceptance thresholds approved before fitting. |
 | IR5 | 2 | Blocked | ML lead and independent reviewers | IR4 | Reproducible candidate and independent comparative validation; E-005 qualified review remains blocked until approved. |

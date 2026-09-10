@@ -18,6 +18,10 @@ age-equivalent healthspan readout.
   measurement map, terminology, and numeric-age evidence gate.
 - [[Operations and Safety]] — serving, readiness, privacy, rollback, and the
   SECA handoff boundary.
+- [[Research Report]] — the clinician-first measurement-review narrative,
+  evidence ledger, limitations, readiness gates, and practical usage.
+- [[Comparison Integrity]] — how item coverage and provenance prevent an
+  unsupported aggregate progress interpretation.
 
 ## Important status
 

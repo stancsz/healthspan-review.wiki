@@ -6,14 +6,15 @@ gate is complete.
 The project remains a research prototype. Remote CI and Pages still fail at
 2f1218b9d20b61ee9682cdae0a5a74dd79a7f653. E-005 is blocked. A local
 dirty-checkout software-gate pass is recorded below, but it does not establish
-current publication or clinical readiness.
+current publication or clinical readiness. The current local repair also adds
+the clinician-first research report and explicit comparison eligibility.
 
 ## IR0 local follow-up
 
 On 2026-09-10, after formatting `scripts/verify_docs.py`, regenerating the
 checked-in test receipt, and synchronizing current count references, the dirty
 checkout passed `uv run python scripts/verify_project.py --json`. All 20 checks
-passed with 141 Python tests, 25 Node Pages/parser tests, and
+passed with 145 Python tests, 25 Node Pages/parser tests, and
 `clinical_gate: E-005 blocked`. This is fresh engineering evidence for the
 working tree only.
 
@@ -27,7 +28,9 @@ missingness, transparent FI and safe comparison. Numeric system ages remain
 withheld pending their separate evidence gate. Defer broad domain expansion.
 
 The review reproduced an FI change from adding a normal lab value while all
-overlapping values stayed fixed. Comparison eligibility is a release blocker.
+overlapping values stayed fixed. The local comparison repair now withholds the
+unsupported aggregate delta and labels the coverage change; statistical review
+is still required before IR2 can close.
 The public site also differs from the dirty local draft, and local license
 metadata conflicts with the proprietary decision. GitHub currently reports a
 public repository; this does not establish an open-source license. IR0 requires
@@ -36,7 +39,8 @@ owner reconciliation, not an automatic repository visibility change.
 Execution order: IR0 release integrity; IR1 workflow proof; IR2 comparison
 integrity; IR3 site and documentation; IR4 protocol and data; IR5 independent
 model validation; IR6 operational evidence; IR7 governed pilot and release.
-Synthetic operational work can proceed before clinical approval. Real clinical
+The clinician-first research report and study protocol now exist, but the user
+study and browser evidence are still open. Synthetic operational work can proceed before clinical approval. Real clinical
 deployment cannot. Named role owners remain to be assigned.
 
 The complete acceptance criteria below are mirrored from GOAL.md. ROADMAP.md

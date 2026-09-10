@@ -6,21 +6,28 @@
 
 ## Observed result
 
-After formatting `scripts/verify_docs.py`, regenerating the checked-in test
-receipt, and synchronizing the visible current test counts, the dirty checkout
+After adding the research report and comparison-eligibility contract,
+regenerating the checked-in test receipt, and synchronizing the visible current
+test counts, the dirty checkout
 passes:
 
 ```powershell
 uv run python scripts/verify_project.py --json
 ```
 
-The verifier reports `status: passed` for all 20 checks, with 141 collected
+The verifier reports `status: passed` for all 20 checks, with 145 collected
 Python tests, 25 Node Pages/parser tests, and `clinical_gate: E-005 blocked`.
 The passing checks include the documentation verifier, deterministic demo and
 receipt checks, synthetic external-validation and training-split smokes, and
 the real loopback serving contract.
 
 ## What this establishes
+
+The comparison regression is now covered by explicit tests. Added or removed
+FI items, changed units or protocols, unknown artifact/panel hashes, and
+changed cutoffs withhold aggregate deltas and expose matched-item coverage.
+The public synthetic artifact uses `matched_items_only` when the development
+artifact hash is unknown. See [[Comparison-Integrity]] and [[Research-Report]].
 
 This is fresh engineering evidence for the current local working tree. It
 shows that the repaired receipt, Pages counts, documentation checks, Python and
@@ -38,13 +45,14 @@ successful execution of the full Python suite before deployment. IR0 must bind
 publication to executed tests for the exact candidate and prove a failing test
 blocks publication.
 
-IR2 also remains open: starting with the balanced synthetic demo at BMI 31,
+IR2 remains open for reviewer sign-off: starting with the balanced synthetic demo at BMI 31,
 adding only normal creatinine 0.9 changed the denominator from 13 to 14, FI
 from 0.0769 to 0.0714, and development age from 44.0 to 43.9. The comparison
-reported both movements as lower despite unchanged overlapping measurements.
-Retain this regression when implementing comparison eligibility and coverage
-disclosure. `docs/RESEARCH_REPORT.md` is absent; IR1/IR3 user-study and browser
-evidence and IR4-IR7 evidence remain outstanding. The acceptance requirements
+previously reported both movements as lower despite unchanged overlapping
+measurements. The local repair now withholds that aggregate change, exposes
+coverage, and retains the case as a regression test. The report and study
+protocol now exist; IR1/IR3 user-study and browser evidence and IR4-IR7
+evidence remain outstanding. The acceptance requirements
 are recorded in GOAL.md sections 4, 7 and 8.
 
 ### Remaining release evidence

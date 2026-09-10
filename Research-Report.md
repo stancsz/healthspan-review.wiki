@@ -1,0 +1,23 @@
+# Clinician-first research report
+
+**Status:** current report artifact, 2026-09-10  
+**Decision:** publish the bounded measurement-review narrative while keeping
+clinical and production claims blocked
+
+The repository's full report is [`docs/RESEARCH_REPORT.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/RESEARCH_REPORT.md).
+It contains the required executive summary, clinical workflow, 35-feature input
+contract, methods, synthetic example boundary, evidence ledger, public-data
+proof ladder, limitations, readiness gates, practical usage, roadmap,
+references, response schema, status vocabulary, and reproducibility commands.
+
+The IR1 protocol is [`docs/CLINICIAN_WORKFLOW_STUDY.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CLINICIAN_WORKFLOW_STUDY.md).
+It records the task script, proposed pass criteria, and de-identified evidence
+form. No participant sessions have been completed.
+
+The report labels claims as Measured, Method, Evidence-informed, or
+Unverified. It identifies the synthetic panel, development predictor, withheld
+public age output, local-only SECA path, and E-005 boundary.
+
+The report does not close IR0, IR1, IR3, IR4, IR5, IR6, IR7, or E-005. Clean
+candidate publication, browser matrix evidence, intended-user comprehension,
+approved data, independent validation, and qualified review remain required.
