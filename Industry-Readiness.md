@@ -27,6 +27,8 @@ unreached. A temporary clean snapshot at
 `uv sync --locked --extra dev --extra ml` and the same verifier. The local
 candidate receipt is recorded in
 [`docs/ir0-clean-candidate-verification-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ir0-clean-candidate-verification-2026-09-10.json).
+The same candidate also passes installed-wheel and real loopback HTTP smokes on
+Windows and WSL Ubuntu.
 This is fresh engineering evidence only. The same candidate passed the full
 verifier on Windows and WSL Ubuntu; Linux CI has not run. An `ir0-failure-demo`
 branch derived from the same candidate also returned pytest exit 1 before
