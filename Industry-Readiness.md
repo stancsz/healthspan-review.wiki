@@ -16,7 +16,7 @@ eligibility.
 On 2026-09-10, after formatting `scripts/verify_docs.py`, regenerating the
 checked-in test receipt, and synchronizing current count references, the dirty
 checkout passed `uv run python scripts/verify_project.py --json`. All 20 checks
-passed with 145 Python tests, 26 Node Pages/parser tests, and
+passed with 146 Python tests, 26 Node Pages/parser tests, and
 `clinical_gate: E-005 blocked`. A fresh Windows 3.11 installed-wheel and real
 loopback HTTP smoke also passed, and the local Pages workflow now executes the
 full Python suite before evidence and deploy checks. The retained local
@@ -36,6 +36,8 @@ The review reproduced an FI change from adding a normal lab value while all
 overlapping values stayed fixed. The local comparison repair now withholds the
 unsupported aggregate delta and labels the coverage change; statistical review
 is still required before IR2 can close.
+The focused matrix also covers an abnormal `cancer=1` item and its reverse
+removal path, in addition to the normal creatinine case.
 The public site also differs from the dirty local draft, and local license
 metadata conflicts with the proprietary decision. GitHub currently reports a
 public repository; this does not establish an open-source license. IR0 requires
@@ -50,7 +52,9 @@ widths, profile switching, comparison warnings, light/dark modes, print reflow,
 malformed-import rejection, local-only requests, and page errors. Headed Chrome
 accessibility-tree review found 119 of 119 interactive controls named, four
 landmarks, and five polite live regions. Human screen-reader review, actual
-browser 200% zoom UI, and the IR1 user study remain open.
+browser 200% zoom UI, human contrast review, and the IR1 user study remain
+open. The manual review checklist is
+[`docs/ACCESSIBILITY_MANUAL_CHECKLIST_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ACCESSIBILITY_MANUAL_CHECKLIST_2026-09-10.md).
 Synthetic operational work can proceed
 before clinical approval. Real clinical deployment cannot. Named role owners
 remain to be assigned.
