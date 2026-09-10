@@ -20,6 +20,10 @@ heading, synthetic profile switching, the matched-items-only comparison
 warning, and an eight-step keyboard focus pass. Firefox, WebKit, screen-reader,
 print, failed-import, and network-privacy checks remain open.
 
+Current tracking status: IR3 is in progress with the report/static boundary and
+partial Chrome QA delivered. The full browser matrix and IR1 comprehension
+study remain open.
+
 The report labels claims as Measured, Method, Evidence-informed, or
 Unverified. It identifies the synthetic panel, development predictor, withheld
 public age output, local-only SECA path, and E-005 boundary.
