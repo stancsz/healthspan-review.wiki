@@ -23,7 +23,7 @@ non-local page-origin HTTP requests. Firefox, WebKit, screen-reader, and actual
 browser 200% zoom UI checks remain open.
 
 Current tracking status: IR3 is in progress with the report/static boundary and
-partial Chrome QA delivered. The full browser matrix and IR1 comprehension
+expanded Chrome QA delivered. The full browser matrix and IR1 comprehension
 study remain open.
 
 The report labels claims as Measured, Method, Evidence-informed, or
