@@ -1,7 +1,7 @@
 # 012 - IR0 local release verification follow-up
 
 - **scope:** the 2026-09-10 local repair and verification of the IR0 release gate
-- **status:** current, local evidence only
+- **status:** historical checkpoint, superseded by [[Comparison-Integrity]] and [[Research-Report]]
 - **decision it feeds:** whether the software portion of the candidate research release is reproducible
 
 ## Observed result
@@ -40,10 +40,11 @@ with one another in this environment.
 
 An independent rerun passed all 20 checks. Accept this as a local repair
 milestone only; the overall GOAL.md requirements remain unmet and no IR gate
-is closed. Pages checks a Python collection-count receipt without requiring
-successful execution of the full Python suite before deployment. IR0 must bind
-publication to executed tests for the exact candidate and prove a failing test
-blocks publication.
+is closed. At this historical checkpoint, Pages checked a Python collection-count
+receipt without requiring successful execution of the full Python suite before
+deployment. The local follow-up now adds an executed Python gate and a failure
+harness, but IR0 must still bind publication to executed tests for the exact
+candidate and prove a failing test blocks publication on that candidate path.
 
 IR2 remains open for reviewer sign-off: starting with the balanced synthetic demo at BMI 31,
 adding only normal creatinine 0.9 changed the denominator from 13 to 14, FI

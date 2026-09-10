@@ -5,9 +5,11 @@ gate is complete.
 
 The project remains a research prototype. Remote CI and Pages still fail at
 2f1218b9d20b61ee9682cdae0a5a74dd79a7f653. E-005 is blocked. A local
-dirty-checkout software-gate pass is recorded below, but it does not establish
-current publication or clinical readiness. The current local repair also adds
-the clinician-first research report and explicit comparison eligibility.
+dirty-checkout software-gate pass, Windows 3.11 installed-wheel/HTTP smoke,
+and Pages failure harness are recorded below, but they do not establish a clean
+candidate, current publication, or clinical readiness. The current local
+repair also adds the clinician-first research report and explicit comparison
+eligibility.
 
 ## IR0 local follow-up
 
@@ -15,12 +17,15 @@ On 2026-09-10, after formatting `scripts/verify_docs.py`, regenerating the
 checked-in test receipt, and synchronizing current count references, the dirty
 checkout passed `uv run python scripts/verify_project.py --json`. All 20 checks
 passed with 145 Python tests, 25 Node Pages/parser tests, and
-`clinical_gate: E-005 blocked`. This is fresh engineering evidence for the
-working tree only.
+`clinical_gate: E-005 blocked`. A fresh Windows 3.11 installed-wheel and real
+loopback HTTP smoke also passed, and the local Pages workflow now executes the
+full Python suite before evidence and deploy checks. The retained local
+negative-test harness records pytest exit 1 with the publication step
+unreached. This is fresh engineering evidence for the working tree only.
 
 IR0 remains open because no clean candidate SHA, fresh-clone installation,
-Linux/Windows run from one SHA, isolated deliberately failing publication test,
-remote CI/Pages success, live build identity, or licensing/visibility
+Linux run from the same SHA as Windows, remote CI/Pages success, live build
+identity, candidate-branch failure demonstration, or licensing/visibility
 reconciliation has been verified. No deployment was authorized or performed.
 
 Prioritize one measurement-review workflow. Preserve observed data, provenance,
@@ -49,7 +54,7 @@ supersedes older Wiki completion claims wherever current evidence contradicts th
 
 | ID | Owner and dependency | Required result and verification |
 |---|---|---|
-| IR0 | Maintainer; first | Reconcile tracked files, licensing/visibility wording and current status. Preserve unrelated work. From a fresh clone at one candidate SHA, install with `uv sync --locked --extra dev --extra ml`, run `uv run python scripts/verify_project.py --json`, and run both platform wheel/HTTP smokes. Linux, Windows and Pages must pass for the same SHA. Bind deploy to executed tests, then prove a deliberately failing Python test blocks publication on an isolated test branch. Verify live build metadata, asset hashes and links after an authorized deployment. E-005 remains blocked. A local dirty-checkout verifier pass exists, but it does not satisfy the clean-candidate or publication requirements. |
+| IR0 | Maintainer; first | Reconcile tracked files, licensing/visibility wording and current status. Preserve unrelated work. From a fresh clone at one candidate SHA, install with `uv sync --locked --extra dev --extra ml`, run `uv run python scripts/verify_project.py --json`, and run both platform wheel/HTTP smokes. Linux, Windows and Pages must pass for the same SHA. Bind deploy to executed tests, then prove a deliberately failing Python test blocks publication on an isolated test branch. Verify live build metadata, asset hashes and links after an authorized deployment. E-005 remains blocked. Local dirty-checkout verification, a Windows wheel/HTTP smoke, and a failure harness pass, but they do not satisfy the clean-candidate, same-SHA, or publication requirements. |
 | IR1 | Product owner plus clinician reviewer; IR0 | Define one user, setting, task, minimum available data, report and alternative workflow. Interview at least five intended users; record de-identified task evidence. At least four of five must complete sample selection, find missing inputs, interpret FI correctly and export the report without assistance in five minutes; all must recognize that ages and clinical advice are unvalidated. Compare task time and interpretation errors with their current manual report. Revise scope if utility is not demonstrated; do not recruit patient use through the public demo. |
 | IR2 | Engineering plus statistical reviewer; IR0 and IR1 contract | Implement explicit comparison eligibility using item set, coding version, units/protocol, date and model/panel/artifact identity. Test unchanged overlapping values with added/removed normal and abnormal items, changed units/protocol, unknown hashes and changed cutoffs. Withhold unsupported aggregate change or show clearly labeled matched-item change and coverage difference. No improvement interpretation from coverage alone. Preserve MVV rejection and null unsupported ages. Retain reproducible tests and review sign-off. |
 | IR3 | Product designer plus documentation owner; IR1 and IR2 report contract | Build the four-part site and research report; reconcile README, metadata, license text and all status claims. Test actual browser journeys in Chromium, Firefox and WebKit at 360, 768 and 1440 px, keyboard-only navigation, 200% zoom, screen reader, light/dark modes, print and failed imports. Target WCAG 2.2 AA; retain automated findings and manual checklist, with no unresolved serious/critical issues or blocked core task. Inspect network traffic for synthetic CSV import and form entry: no measurement data may leave the browser. Repeat IR1 comprehension test and retain screenshots. |
