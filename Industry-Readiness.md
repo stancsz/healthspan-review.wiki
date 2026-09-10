@@ -46,7 +46,10 @@ owner reconciliation, not an automatic repository visibility change.
 Execution order: IR0 release integrity; IR1 workflow proof; IR2 comparison
 integrity; IR3 site and documentation; IR4 protocol and data; IR5 independent
 model validation; IR6 operational evidence; IR7 governed pilot and release.
-The clinician-first research report and study protocol now exist. Local Chrome,
+The clinician-first research report and study protocol now exist. The synthetic
+operations review is recorded in
+[`docs/IR6_SYNTHETIC_OPERATIONS_REVIEW_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/IR6_SYNTHETIC_OPERATIONS_REVIEW_2026-09-10.md),
+but staging and governance evidence remain open. Local Chrome,
 Firefox, and WebKit rendering and keyboard journeys now cover the three target
 widths, profile switching, comparison warnings, light/dark modes, print reflow,
 malformed-import rejection, local-only requests, and page errors. Headed Chrome
