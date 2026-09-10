@@ -31,3 +31,8 @@ mortality prediction, or real-person clinical decisions.
 
 The repository source of truth is on
 [GitHub](https://github.com/stancsz/frailty-index-deficit-accumulation-model).
+
+## Product direction
+
+- [[North Star|North-Star]]: clinician-first measurement review, success targets, and decision principles.
+
