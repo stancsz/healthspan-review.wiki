@@ -29,8 +29,9 @@ fail-closed readiness, and the temporary software-gate HTTP contract passed.
 This is not a clean candidate or publication receipt.
 
 The local Pages workflow now runs the full Python suite before its evidence and
-deploy checks. Remote execution on a clean candidate, and the isolated
-deliberate-failure publication demonstration, remain open.
+deploy checks. The local negative-test receipt records pytest exit 1 with the
+publication step unreached. Remote execution on a clean candidate and a
+candidate-branch failure demonstration remain open.
 
 Current tracking status: IR3 is in progress with the report/static boundary and
 expanded Chrome QA delivered. The full browser matrix and IR1 comprehension
