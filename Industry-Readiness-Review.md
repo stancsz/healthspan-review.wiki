@@ -28,7 +28,7 @@ released evidence. No existing code or site changes were committed by this revie
 | Finding | Evidence and consequence |
 |---|---|
 | Current release is red | [Verify run 34148730824](https://github.com/stancsz/frailty-index-deficit-accumulation-model/actions/runs/34148730824) and [Pages run 34148730809](https://github.com/stancsz/frailty-index-deficit-accumulation-model/actions/runs/34148730809) failed at the reviewed SHA. Pages references two missing tracked system-age documents that exist only as untracked local files. The category-render assertion also fails in CI. P1 cannot remain unconditionally Complete. |
-| Live site differs from local draft | Browser extraction of the [live Pages site](https://stancsz.github.io/frailty-index-deficit-accumulation-model/) shows 120/120 tests, the older guarded-age heading, and twelve technical navigation sections. Local HTML says 145 Python plus 25 Node tests and withheld age. No matching deployed release identity was established. |
+| Live site differs from local draft | Browser extraction of the [live Pages site](https://stancsz.github.io/frailty-index-deficit-accumulation-model/) shows 120/120 tests, the older guarded-age heading, and twelve technical navigation sections. Local HTML says 145 Python plus 26 Node tests and withheld age. No matching deployed release identity was established. |
 | Visual and information hierarchy need replacement | The live content leads with package internals, a feature matrix, calibration and serving details before the demo. The CSS uses an editorial masthead, serif headings, textured background and dense evidence sections. These are source/content observations; screenshot capture was not available during the review, so responsive appearance, contrast and print quality remain unverified. A clinical reviewer needs purpose, example output, limitations and method in that order. |
 | Trust metadata contradicts product decisions | Local `docs/index.html` JSON-LD and license chip claim Apache-2.0; `LICENSE.md` and Wiki 008 specify proprietary distribution. GitHub API reports `isPrivate: false`, contradicting wording that source is private. Proprietary licensing and repository visibility are different decisions. Do not change visibility automatically; owner must reconcile the desired publication boundary. |
 | Test collection is presented as executed evidence | At the time of this review, `.github/workflows/pages.yml` did not require the full Python verification workflow and `scripts/build_test_receipt.py` collected Python tests. The dirty-tree follow-up now adds an executed `pytest` gate and a local negative failure harness; the exact candidate and remote dependency remain unverified. |
@@ -45,7 +45,7 @@ count references. The local Pages workflow now executes the full Python suite
 before its evidence and deploy checks. A local isolated failure harness records
 pytest exit 1 with the publication step unreached. The dirty checkout now
 passes `uv run python scripts/verify_project.py --json`: all 20 checks pass,
-with 145 Python tests, 25 Node tests, and `clinical_gate: E-005 blocked`. This
+with 145 Python tests, 26 Node tests, and `clinical_gate: E-005 blocked`. This
 does not close IR0. No clean candidate SHA, fresh-clone run, same-SHA Linux and
 Windows result, remote CI/Pages result, or live deployment identity has been
 established by that local run.
