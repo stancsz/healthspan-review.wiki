@@ -1,5 +1,7 @@
 # Frailty Engine
 
+> Current review, 2026-09-10: research prototype. Latest release verification and Pages failed; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
+
 The Frailty Engine is a research-use-only Python package and agent skill for a
 deterministic deficit-accumulation score, BIA calibration plumbing, and an
 age-equivalent healthspan readout.

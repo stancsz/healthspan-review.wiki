@@ -1,54 +1,29 @@
-# Production Roadmap
+# Production roadmap
 
-The full ordered roadmap is maintained in
-[`ROADMAP.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/ROADMAP.md).
+2026-09-10: current release is blocked; clinical E-005 remains blocked.
 
-## Sequence
+## Current ordered plan, reviewed 2026-09-10
 
-1. Publish a clean repository baseline and keep transient files, raw exports,
-   credentials, and patient data out of GitHub.
-2. Keep the complete software gate green: locked dependencies, lint/format,
-   Python and Node tests, synthetic receipts, Pages checks, and real loopback
-   serving.
-3. Freeze the agent-skill and full-body reporting contract, including JSON
-   input/output, MVV failures, uncertainty semantics, versioning, local-only
-   SECA behavior, and the [[System-Specific Age Report]] target shape. The
-   current release shows category coverage and withholds unvalidated numeric
-   system ages.
-4. Freeze scientific and data provenance: exact source files, linkage,
-   endpoint/censoring, missingness, survey design, BIA transfer panel, cutoffs,
-   mapper, split, recipe, hashes, and the measurement/target protocol for each
-   future system-age model.
-5. Train and package one immutable candidate model/panel/sidecar release.
-6. Complete external validation and clinical review (`E-005`): discrimination,
-   calibration, uncertainty, missingness/FI sensitivity, clinical utility,
-   subgroup support, cutoff review, and human sign-off.
-7. Add deployment-boundary controls: TLS, authenticated access, secret
-   management, rate limiting, network policy, retention, and immutable release
-   admission.
-8. Run a controlled pilot with an SOP, monitoring, support escalation, and
-   rollback drills.
-9. Launch with change control, drift review, periodic revalidation, and security
-   maintenance.
+This table is the canonical execution order. It supersedes the historical
+showcase tranche and P0-P8 sequencing below, which remain background context.
+No IR implementation gate was completed by the planning review.
 
-Production is not reached by passing tests alone. It requires `E-005` approval
-and deployment controls after the engineering gates.
+| ID | Priority | Status | Owner role | Depends on | Exit evidence |
+|---|---|---|---|---|---|
+| IR0 | 0 | Todo, release blocked | Maintainer | none | Clean candidate SHA passes full Linux/Windows tests, wheel HTTP smokes and publication gate; live identity verified; licensing/visibility wording reconciled. |
+| IR1 | 1 | Todo | Product owner and clinician | IR0 | One workflow and five-user task study meet GOAL thresholds against current manual workflow. |
+| IR2 | 1 | Todo | Engineering and statistician | IR0, IR1 contract | Changing measurement coverage alone cannot imply health improvement; provenance and comparison eligibility tests pass. |
+| IR3 | 1 | Todo | Design and documentation | IR1, IR2 | Focused site/report, real browser and accessibility evidence, network privacy checks and user comprehension pass. |
+| IR4 | 2 | Todo, qualified owners/data needed | Clinical/data lead and statistician | IR1 | One domain protocol, permitted data, baselines, independent split and prespecified acceptance thresholds approved before fitting. |
+| IR5 | 2 | Blocked | ML lead and independent reviewers | IR4 | Reproducible candidate and independent comparative validation; E-005 qualified review remains blocked until approved. |
+| IR6 | 2 | Todo, synthetic staging only initially | Security/operations and governance | IR2; parallel IR4/IR5 | Staging auth, capacity, monitoring, supply-chain and rollback evidence; real use additionally requires applicable approvals. |
+| IR7 | 3 | Blocked | Product, clinical and operations | IR3, IR5/E-005, IR6 | Governed pilot meets frozen utility/safety thresholds and release approval, then monitored release. |
 
-## Current status — 2026-08-31
+The full executable acceptance contract is in [[Industry-Readiness]]
+and the [[Industry-Readiness-Review]].
+Named owners remain unassigned; no clinical/statistical sign-off is implied.
 
-The repository already has the core engineering prototype: deterministic FI
-and MVV/API behavior, SECA and Pages workflows, wellness/progress reports,
-agent-skill and serving contracts, reproducibility checks, CI, and a synthetic
-validation harness.
 
-The remaining gates are reviewed scientific/data provenance, an approved and
-hash-bound candidate model release, external validation and clinical review
-under `E-005`, then deployment hardening, a controlled pilot, and ongoing
-release maintenance. The development predictor and synthetic reference panel
-remain forbidden for clinical or real-person longevity decisions.
+Acceptance criteria: [[Industry-Readiness]].
 
-The intended work tracker is [GitHub Project #4 — longevity](https://github.com/users/stancsz/projects/4/views/1).
-As of this review, its P0–P8 cards are all in `Todo`; that board state is stale
-relative to the detailed repository roadmap, which records P0/P1 as complete,
-P2/P3 as partially complete, P4/P5 as blocked, and P6–P8 as not started.
-Project #5 is the unrelated `hgrid` board.
+P0/P1 reopened under IR0. P2 remains historical contract completion only; P3/J1 remain planning, P4/P5 and P7/P8 blocked. R-087 is unfinished under IR0/IR3.

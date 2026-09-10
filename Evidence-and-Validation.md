@@ -1,5 +1,7 @@
 # Evidence and Validation
 
+> Current review, 2026-09-10: research prototype. Latest release verification and Pages failed; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
+
 ## Verified engineering surface
 
 The repository currently verifies the feature/MVV contract, FI denominator
