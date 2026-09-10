@@ -15,10 +15,12 @@ It records the task script, proposed pass criteria, and de-identified evidence
 form. No participant sessions have been completed.
 
 [`browser-qa-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/browser-qa-2026-09-10.json)
-records local rendered QA at 360, 768, and 1440 pixel viewports, one document
+records local Chrome QA at 360, 768, and 1440 pixel viewports, one document
 heading, synthetic profile switching, the matched-items-only comparison
-warning, and an eight-step keyboard focus pass. Firefox, WebKit, screen-reader,
-print, failed-import, and network-privacy checks remain open.
+warning, an eight-step keyboard focus pass, light/dark modes, effective 2x
+layout containment, print-to-PDF flow, malformed-import rejection, and no
+non-local page-origin HTTP requests. Firefox, WebKit, screen-reader, and actual
+browser 200% zoom UI checks remain open.
 
 Current tracking status: IR3 is in progress with the report/static boundary and
 partial Chrome QA delivered. The full browser matrix and IR1 comprehension
