@@ -44,9 +44,14 @@ owner reconciliation, not an automatic repository visibility change.
 Execution order: IR0 release integrity; IR1 workflow proof; IR2 comparison
 integrity; IR3 site and documentation; IR4 protocol and data; IR5 independent
 model validation; IR6 operational evidence; IR7 governed pilot and release.
-The clinician-first research report and study protocol now exist, but the user
-study and browser evidence are still open. Synthetic operational work can proceed before clinical approval. Real clinical
-deployment cannot. Named role owners remain to be assigned.
+The clinician-first research report and study protocol now exist. Local Chrome,
+Firefox, and WebKit rendering journeys now cover the three target widths,
+profile switching, comparison warnings, light/dark modes, print reflow,
+malformed-import rejection, local-only requests, and page errors. WebKit full
+keyboard-access settings, screen-reader review, actual browser 200% zoom UI,
+and the IR1 user study remain open. Synthetic operational work can proceed
+before clinical approval. Real clinical deployment cannot. Named role owners
+remain to be assigned.
 
 The complete acceptance criteria below are mirrored from GOAL.md. ROADMAP.md
 owns statuses and dependencies; Project #4 records the same workflow. This entry
