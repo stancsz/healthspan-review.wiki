@@ -54,9 +54,8 @@ The same dirty-tree follow-up also ran local Firefox 144.0.2 and WebKit 26.0
 journeys at 360, 768, and 1440 px. Both engines passed rendering, profile
 switching, comparison-warning visibility, light/dark modes, print-only report
 output, malformed-import rejection, local-only request checks, and page-error
-checks. WebKit headless default keyboard settings did not traverse the skip
-link; full keyboard-access settings, screen-reader review, actual browser
-200% zoom UI, and the IR1 user study remain open.
+checks. Screen-reader review, actual browser 200% zoom UI, and the IR1 user
+study remain open.
 
 ## Design direction
 

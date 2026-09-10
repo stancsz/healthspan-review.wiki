@@ -21,8 +21,8 @@ warning, an eight-step keyboard focus pass, light/dark modes, effective 2x
 layout containment, print-to-PDF flow, malformed-import rejection, and no
 non-local page-origin HTTP requests. Local Firefox 144.0.2 and WebKit 26.0
 checks add the same responsive, print, failed-import, local-network, and
-page-error evidence. WebKit full keyboard-access settings, screen-reader, and
-actual browser 200% zoom UI checks remain open.
+page-error evidence. Screen-reader and actual browser 200% zoom UI checks
+remain open.
 
 The current dirty working tree also passed a fresh Windows 3.11 installed-wheel
 and real loopback HTTP smoke. Health, metrics, assessment, comparison,
@@ -36,9 +36,9 @@ publication step unreached. Remote execution on a clean candidate and a
 candidate-branch failure demonstration remain open.
 
 Current tracking status: IR3 is in progress with the report/static boundary and
-Chrome, Firefox, and WebKit rendering journeys delivered. WebKit full
-keyboard-access settings, accessibility review, actual browser zoom, and the
-IR1 comprehension study remain open.
+Chrome, Firefox, and WebKit rendering and keyboard journeys delivered.
+Screen-reader review, actual browser zoom, and the IR1 comprehension study
+remain open.
 
 The report labels claims as Measured, Method, Evidence-informed, or
 Unverified. It identifies the synthetic panel, development predictor, withheld
