@@ -128,7 +128,8 @@ harmonized cohort or clinical validation. See
 
 The cycle-separated category matrix reconciles the source boundary by cycle:
 the primary multi-cycle package covers 17 of 17 categories, 2005-2006,
-2015-2016, and 2017-2018 cover 15 of 17 each, and 2021-2023 covers 12 of 17. Declared
+2015-2016, and 2017-2018 cover 15 of 17 each, 2007-2008 covers 13 of 17,
+and 2021-2023 covers 12 of 17. Declared
 absences remain explicit, and the matrix performs no cross-cycle joins. See
 [`CATEGORY_CYCLE_MATRIX_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_CYCLE_MATRIX_2026-09-11.json).
 
@@ -144,3 +145,8 @@ positive non-missing and unique-participant counts across 15 categories.
 Cognitive CFQ and BIA fluid sources are explicitly unavailable in that cycle.
 See
 [`REAL_DATA_INTAKE_2005_2006_CATEGORY_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2005_2006_CATEGORY_RECEIPT_2026-09-11.json).
+
+The independently receipted 2007-2008 cycle adds 13 official XPT files with
+positive non-missing counts across 13 categories. Bone, cognitive, BIA fluid,
+and skin sources are explicitly unavailable in that cycle. See
+[`REAL_DATA_INTAKE_2007_2008_CATEGORY_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2007_2008_CATEGORY_RECEIPT_2026-09-11.json).
