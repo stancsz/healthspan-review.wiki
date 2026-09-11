@@ -67,7 +67,7 @@ fluid source, no CFQ cognitive source, and no direct liver elastography. The
 full CDC codebook receipt now covers 99 official documentation/layout sources
 across eight source cycles. These are reproducibility and provenance receipts,
 not a harmonized all-category cohort or clinical validation. The latest local
-verifier passes all 20 engineering checks with 172 Python tests and 28 Node
+verifier passes all 20 engineering checks with 173 Python tests and 28 Node
 tests, while `E-005` remains blocked.
 
 The separate 2017-2018 category receipt adds 18 official files covering 15

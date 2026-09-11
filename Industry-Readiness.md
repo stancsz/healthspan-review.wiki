@@ -6,8 +6,8 @@ gate is complete.
 The project remains a research prototype. The earlier remote CI and Pages
 failure remains attached to `2f1218b9d20b61ee9682cdae0a5a74dd79a7f653`, while
 later remote verify run `34548964641` and Pages run `34548964642` succeeded for
-`7fc8fca`. A 2026-09-10 local dirty-checkout verification now passes all 20
-software checks with 146 Python and 28 Node
+`7fc8fca`. A 2026-09-11 local dirty-checkout verification now passes all 20
+software checks with 173 Python and 28 Node
 tests, while a Windows 3.11 installed-wheel/HTTP smoke and local Pages
 failure harness also pass. A temporary clean snapshot at
 `0385ece0d3e65006cc1c58da6b2b015f2e1cd416` also passes locked installation and

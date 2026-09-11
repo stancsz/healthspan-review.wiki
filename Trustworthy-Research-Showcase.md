@@ -1,6 +1,6 @@
 # 016 - Trustworthy research showcase goal
 
-Status: active goal; local reviewer-first slice implemented on 2026-09-10;
+Status: superseded historical goal; local reviewer-first slice implemented on 2026-09-10;
 acceptance and publication remain open.
 
 T1 turns the existing IR0-IR3 reviewer-package milestone into one execution
