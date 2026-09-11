@@ -161,3 +161,6 @@ unique-participant counts for one representative real field in each of the 17
 categories. Coded public-use fields remain labeled as source distributions,
 not clinical reference intervals. See
 [`CATEGORY_DISTRIBUTION_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_DISTRIBUTION_RECEIPT_2026-09-11.json).
+
+The runtime category catalog now exposes the receipt, source file, and field
+for each representative distribution without embedding participant values.
