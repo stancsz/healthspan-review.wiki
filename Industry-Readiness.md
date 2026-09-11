@@ -20,6 +20,8 @@ claim inventory is
 [`CLAIM_INVENTORY_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CLAIM_INVENTORY_2026-09-10.md),
 and local Chromium captures are retained in
 [`docs/reviews/trust-maturity-2026-09-10/`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/tree/main/docs/reviews/trust-maturity-2026-09-10/).
+The per-check local receipt is
+[`t1-local-qa-receipt.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/t1-local-qa-receipt.json).
 This remains dirty local candidate evidence. A post-change Playwright rerun in
 Chromium 143, Firefox 144.0.2 and WebKit 26.0 at the target widths and light or
 dark schemes found no document overflow, a visible primary action, a working
