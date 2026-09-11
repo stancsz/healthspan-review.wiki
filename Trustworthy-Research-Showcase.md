@@ -1,6 +1,7 @@
 # 016 - Trustworthy research showcase goal
 
-Status: active goal shaped on 2026-09-10; implementation and acceptance open.
+Status: active goal; local reviewer-first slice implemented on 2026-09-10;
+acceptance and publication remain open.
 
 T1 turns the existing IR0-IR3 reviewer-package milestone into one execution
 contract. It requires a clear first screen, personally inspected desktop/mobile
@@ -11,8 +12,43 @@ workflow/accessibility review. Clinical E-005 remains blocked.
 Direct inspection found older live HTML, numeric development age on the live
 demo, missing live research report and mobile overflow. Local improvements exist,
 but citation/metadata density and large withheld cards still dominate key views.
-The full local verifier passed 20/20. This is software evidence, not visual,
-clinical or final-release approval.
+The latest local canonical verifier passes all required software checks and
+still reports E-005 as blocked. This is software evidence, not visual, clinical
+or final-release approval.
+
+The first local T1 slice now fronts purpose, intended user, synthetic scope,
+research-only status and a one-action example path. The selected synthetic
+report begins with observed coverage, FI numerator/denominator, units, the
+absence of an assessment date, and model/panel provenance before derived cards.
+The current claim inventory is
+[`docs/CLAIM_INVENTORY_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CLAIM_INVENTORY_2026-09-10.md),
+and local Chromium captures are retained in the repository review artifacts.
+The per-check local receipt is
+[`t1-local-qa-receipt.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/t1-local-qa-receipt.json).
+This remains dirty local candidate evidence. A post-change Playwright rerun in
+Chromium 143, Firefox 144.0.2 and WebKit 26.0 at the target widths and light or
+dark schemes found no document overflow, a visible primary action, a working
+demo anchor and a rendered measurement ledger. Human accessibility review,
+publication identity, and the IR1 study remain open. Selected-report,
+unavailable-demo, malformed-import, comparison-warning, evidence-view and print
+artifacts are retained beside the first-screen captures.
+
+The public evidence register now uses bounded evidence classes and linked
+receipts instead of self-assigned confidence slogans. Collected-test counts
+remain receipt metadata and are not presented as executed-test or clinical
+confidence evidence.
+
+The security-reporting route was checked against the repository API: private
+vulnerability reporting is disabled, so the public documentation does not
+pretend that a private GitHub route exists. The dependency and runtime review
+records the locked environment, observed Python runtimes, and the limited
+third-party Python audit boundary.
+
+The current live audit found successful remote verify and Pages runs for
+`7fc8fca`, but the deployed page still has superseded confidence/test-receipt
+wording and the current claim inventory is not published. The detailed receipt
+is [`live-publication-audit-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json);
+T1.6 remains open until an owner-authorized candidate is published and rechecked.
 
 Official seca, InsideTracker and Dalhousie sources inform evidence navigation,
 method attribution and intended-user clarity. Their validation and marketing
@@ -25,8 +61,9 @@ or clinical equivalence was assessed.
 - [Roadmap](Roadmap)
 - [Project #4](https://github.com/users/stancsz/projects/4/views/1)
 
-Named reviewers and final publication evidence remain outstanding. No redesign
-or deployment was performed while setting this goal.
+Named reviewers and final publication evidence remain outstanding. A local
+reviewer-first redesign is in progress; no deployment was authorized or
+performed.
 
 T1 uses three achievable milestones: M1 local reviewer candidate, M2 verified
 publication, and M3 human-accepted research showcase. Q0-Q4 cover candidate/claim

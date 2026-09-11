@@ -67,7 +67,7 @@ in parallel. Missing M2/M3 evidence does not erase a verified M1 result.
 
 | Milestone | Can proceed with | Exit measurement | State at goal creation |
 |---|---|---|---|
-| M1: reviewable local candidate | Current synthetic fixtures, source and local browser tools | T1.1, T1.3-T1.5 local implementation passes; automated and agent visual portion of T1.2 passes; every remaining human/release check listed explicitly. Retain candidate identity, claim inventory, screenshots and QA receipt. | Not passed; baseline audit only |
+| M1: reviewable local candidate | Current synthetic fixtures, source and local browser tools | T1.1, T1.3-T1.5 local implementation passes; automated and agent visual portion of T1.2 passes; every remaining human/release check listed explicitly. Retain candidate identity, claim inventory, screenshots and QA receipt. | Not passed as an accepted milestone; local implementation and evidence are present, while owner, human-accessibility and release closeout remain open |
 | M2: verified publication | M1, owner-approved terms/contact and authorized publish path | T1.6 passes; zero failed core links, live assets match approved hashes, no unsupported numeric ages in public outputs, no unresolved critical/high-impact defect in core tasks. | Not passed; current live version differs |
 | M3: accepted research showcase | Frozen package, assigned reviewers and five intended users | T1.2 human checks, T1.7 and T1.8 pass; all T1 criteria and applicable IR0-IR3 closeout evidence approved. | Not passed; reviewers/results pending |
 
@@ -182,17 +182,27 @@ presentation, consistency and review. Do not broaden into clinical validation.
 
 ### Validation and runtime evidence
 
-See the dated audit and six retained project screenshots. The local full verifier
-passed 20/20 during the audit with `clinical_gate: E-005 blocked`. That baseline
-is neither final-candidate evidence nor a pass for this goal. No redesign or
-deployment was performed while authoring this goal.
+See the dated audit and retained project screenshots. The latest local full
+verifier passes all 20 checks with 146 Python and 28 Node tests in the receipt,
+while `clinical_gate: E-005 blocked` remains explicit. The local evidence also
+includes a current claim inventory, dependency and security review, cross-engine
+browser rerun, selected-state captures and print output. This is dirty local
+candidate evidence, not final-candidate or publication evidence.
+
+The live audit recorded successful remote verify run `34548964641` and Pages run
+`34548964642` for `7fc8fca`, but the deployed page still has superseded
+confidence/test-receipt wording and the current claim inventory returns 404.
+The detailed receipt is
+[`live-publication-audit-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json).
+No current candidate was committed, deployed or accepted by this review.
 
 ### Remaining gap
 
 All T1 acceptance criteria remain open pending implementation or final review.
 Named human reviewers, final ownership/evaluation terms and release evidence
-remain outstanding. The audit inspected selected rendered states and source
-surfaces, not every line, browser state, dependency or scientific claim.
+remain outstanding. Human screen-reader, actual 200% zoom, manual contrast and
+non-color checks, the IR1 five-user study, candidate freeze and live
+publication reconciliation remain open.
 
 
 ## Publication checkpoint
