@@ -20,9 +20,11 @@ claim inventory is
 [`CLAIM_INVENTORY_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CLAIM_INVENTORY_2026-09-10.md),
 and local Chromium captures are retained in
 [`docs/reviews/trust-maturity-2026-09-10/`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/tree/main/docs/reviews/trust-maturity-2026-09-10/).
-This remains dirty local candidate evidence. Cross-engine reruns after the
-markup change, human accessibility review, publication identity, and IR1 study
-remain open.
+This remains dirty local candidate evidence. A post-change Playwright rerun in
+Chromium 143, Firefox 144.0.2 and WebKit 26.0 at the target widths and light or
+dark schemes found no document overflow, a visible primary action, a working
+demo anchor and a rendered measurement ledger. Human accessibility review,
+publication identity, and the IR1 study remain open.
 
 ## IR0 local follow-up
 
