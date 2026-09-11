@@ -41,6 +41,12 @@ pretend that a private GitHub route exists. The dependency and runtime review
 records the locked environment, observed Python runtimes, and the limited
 third-party Python audit boundary.
 
+The current live audit found successful remote verify and Pages runs for
+`7fc8fca`, but the deployed page still has superseded confidence/test-receipt
+wording and the current claim inventory is not published. The detailed receipt
+is retained in the repository's T1 review artifacts; T1.6 remains open until
+an owner-authorized candidate is published and rechecked.
+
 ## IR0 local follow-up
 
 On 2026-09-10, after formatting `scripts/verify_docs.py`, regenerating the
