@@ -71,6 +71,11 @@ The current temporary clean candidate
 installation, all 20 verifier checks, documentation checks and installed-wheel/
 loopback HTTP smoke. Its bounded receipt is recorded in the repository at
 `docs/ir0-current-candidate-verification-2026-09-10.json`; it remains local-only.
+The non-approving IR4 preparation package is now recorded in
+`docs/IR4_MUSCULOSKELETAL_PROTOCOL_2026-09-10.md` and
+`docs/IR4_PUBLIC_DATA_MANIFEST_2026-09-10.json`, with shape validation in
+`scripts/validate_ir4_manifest.py`. Clinical, data, and statistical review is
+still required before any data use or fitting.
 The local Pages contrast repair also has an automated light-theme sweep with no
 failures across 977 visible leaf-text nodes; human contrast and non-color review
 remain open.

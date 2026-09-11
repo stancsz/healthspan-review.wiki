@@ -54,6 +54,12 @@ The current temporary clean candidate
 all 20 verifier checks, documentation checks and installed-wheel/loopback HTTP
 smoke. This strengthens local evidence only; it does not establish publication.
 
+The prepared reviewer package is retained in the repository review artifacts,
+including the workflow study, accessibility checklist, comparison-review
+worksheet, candidate and fixture identity, and de-identified result template.
+These materials are ready for named human review; no human acceptance has been
+recorded.
+
 Official seca, InsideTracker and Dalhousie sources inform evidence navigation,
 method attribution and intended-user clarity. Their validation and marketing
 claims do not transfer to this software. No competitors' logged-in workflow

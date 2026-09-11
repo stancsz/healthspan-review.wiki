@@ -13,6 +13,14 @@ The CLSA is a possible independent-cohort route, but it is not a public download
 
 Public guidance can also make the outstanding protocol and review work more concrete. ISCD positions give a defensible starting point for DXA precision and least-significant-change procedures. TRIPOD+AI gives a reporting checklist; PROBAST+AI gives a structured quality, bias and applicability appraisal. None of these standards substitutes for the frozen construct, local measurement repeatability evidence, independent evaluation, five-user study, accessibility review, security controls, or E-005 sign-off.
 
+The repository now retains a non-approving protocol at
+`docs/IR4_MUSCULOSKELETAL_PROTOCOL_2026-09-10.md` and a machine-checkable
+planning manifest at `docs/IR4_PUBLIC_DATA_MANIFEST_2026-09-10.json`.
+`scripts/validate_ir4_manifest.py` passes the manifest shape. The files keep
+source hashes, sentinels, survey variance, reviewers, and approval unresolved;
+this is preparation evidence only and does not authorize data acquisition or
+fitting.
+
 ## Immediate, bounded next actions
 
 1. Create an IR4 protocol skeleton before downloading or fitting anything. It should name the construct, intended use, population, predictors, target, comparators, cohort eligibility, missingness rule, survey-design handling, split boundary, metrics, confidence-interval target and stop rule.
