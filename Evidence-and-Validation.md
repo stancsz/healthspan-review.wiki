@@ -67,7 +67,7 @@ fluid source, no CFQ cognitive source, and no direct liver elastography. The
 full CDC codebook receipt now covers 99 official documentation/layout sources
 across eight source cycles. These are reproducibility and provenance receipts,
 not a harmonized all-category cohort or clinical validation. The latest local
-verifier passes all 20 engineering checks with 164 Python tests and 28 Node
+verifier passes all 20 engineering checks with 166 Python tests and 28 Node
 tests, while `E-005` remains blocked.
 
 The separate 2017-2018 category receipt adds 18 official files covering 15
@@ -102,7 +102,7 @@ participant identifiers or measurements:
 
 These are data-provenance and software-verification receipts, not clinical
 validation. The latest local verifier passes all 20 engineering checks with
-164 Python tests and 28 Node tests, while `E-005` remains blocked. The local
+166 Python tests and 28 Node tests, while `E-005` remains blocked. The local
 repository artifacts are the detailed source for this summary:
 [`REAL_DATA_INTAKE_2026-09-11.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2026-09-11.md),
 [`PRODUCTION_VALUE_EVIDENCE_2026-09-11.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/PRODUCTION_VALUE_EVIDENCE_2026-09-11.md),
@@ -131,3 +131,10 @@ the primary multi-cycle package covers 17 of 17 categories, 2015-2016 and
 2017-2018 cover 15 of 17 each, and 2021-2023 covers 12 of 17. Declared
 absences remain explicit, and the matrix performs no cross-cycle joins. See
 [`CATEGORY_CYCLE_MATRIX_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_CYCLE_MATRIX_2026-09-11.json).
+
+The category quality summary reports per-category field counts, missingness
+ranges, unique-participant bounds, and candidate special-code counts for all
+17 categories. It does not filter or classify values and emits no identifiers,
+raw rows, or measurements. Observed maximum missingness is 100% for some skin
+fields, 98.5% for some joint fields, and 96.5% for some cognitive fields. See
+[`CATEGORY_QUALITY_SUMMARY_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_QUALITY_SUMMARY_2026-09-11.json).
