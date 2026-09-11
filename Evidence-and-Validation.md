@@ -150,3 +150,9 @@ The independently receipted 2007-2008 cycle adds 13 official XPT files with
 positive non-missing counts across 13 categories. Bone, cognitive, BIA fluid,
 and skin sources are explicitly unavailable in that cycle. See
 [`REAL_DATA_INTAKE_2007_2008_CATEGORY_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2007_2008_CATEGORY_RECEIPT_2026-09-11.json).
+
+The runtime category catalog now exposes explicit cycle states for each
+category: `real_source_present` or `not_collected_in_cycle` with a reason.
+This keeps application metadata aligned with the receipts and prevents an
+omitted source key from being mistaken for unknown data. It remains provenance
+metadata, not clinical validation.
