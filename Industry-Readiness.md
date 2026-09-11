@@ -67,7 +67,7 @@ candidate receipt is recorded in
 The same candidate also passes installed-wheel and real loopback HTTP smokes on
 Windows and WSL Ubuntu.
 The current temporary clean candidate
-`c3b58b0b9594de23ec9b83fe9e3c347b8694a116` also passes the locked Windows
+`5c0e5737fa2d98d37d701b492a0c962dc6c57566` also passes the locked Windows
 installation, all 20 verifier checks, documentation checks and installed-wheel/
 loopback HTTP smoke. Its bounded receipt is recorded in the repository at
 `docs/ir0-current-candidate-verification-2026-09-10.json`; it remains local-only.

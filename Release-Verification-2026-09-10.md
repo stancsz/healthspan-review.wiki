@@ -65,7 +65,7 @@ checks, while the earlier remote failure remains attached to commit
 `2f1218b9d20b61ee9682cdae0a5a74dd79a7f653`. Later remote verify run
 `34548964641` and Pages run `34548964642` succeeded for `7fc8fca`, but that is
 not the current dirty candidate. The current temporary clean candidate
-`c3b58b0b9594de23ec9b83fe9e3c347b8694a116` passes locked installation, all 20
+`5c0e5737fa2d98d37d701b492a0c962dc6c57566` passes locked installation, all 20
 verifier checks, documentation checks and installed-wheel/loopback HTTP smoke
 on Windows; the bounded receipt is recorded in the repository at
 `docs/ir0-current-candidate-verification-2026-09-10.json`. Remote same-SHA

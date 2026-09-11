@@ -50,7 +50,7 @@ wording and the current claim inventory is not published. The detailed receipt
 is [`live-publication-audit-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json);
 T1.6 remains open until an owner-authorized candidate is published and rechecked.
 The current temporary clean candidate
-`c3b58b0b9594de23ec9b83fe9e3c347b8694a116` passes the locked Windows install,
+`5c0e5737fa2d98d37d701b492a0c962dc6c57566` passes the locked Windows install,
 all 20 verifier checks, documentation checks and installed-wheel/loopback HTTP
 smoke. This strengthens local evidence only; it does not establish publication.
 
