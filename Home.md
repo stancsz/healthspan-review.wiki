@@ -48,3 +48,6 @@ The repository source of truth is on
 [VALUE-TOKEN-1](Frontier-Token-Value-Measurement) is the active execution goal.
 The former T1 showcase is retained as historical work. The current token
 receipt verifies mechanics only and reports real paired runs as unavailable.
+
+The [2026-09-11 work log](021-work-log-2026-09-11) records the completed
+engineering changes and fresh verification receipt.
