@@ -193,3 +193,8 @@ All T1 acceptance criteria remain open pending implementation or final review.
 Named human reviewers, final ownership/evaluation terms and release evidence
 remain outstanding. The audit inspected selected rendered states and source
 surfaces, not every line, browser state, dependency or scientific claim.
+
+
+## Publication checkpoint
+
+Publication checkpoint 2026-09-10: source commit 65d1fddf1bee639301040f6a8bc84580aa339b80 was pushed to main. Pages run 34548806521 and Windows/Linux verify run 34548806385 succeeded. Live metadata identified that SHA; site.js, site.css, demo-data.json, test-receipt.json and RESEARCH_REPORT.md matched committed bytes. Rendered live desktop was inspected. This closes the old publication-gap observation for that checkpoint, not full IR0/T1 acceptance. Human review and remaining goal criteria stay open. Follow-up styling/capture commit 7fc8fcab408fa755c9367e04867de0a39f31d98c is being verified separately.
