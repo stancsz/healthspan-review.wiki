@@ -67,7 +67,7 @@ fluid source, no CFQ cognitive source, and no direct liver elastography. The
 full CDC codebook receipt now covers 99 official documentation/layout sources
 across eight source cycles. These are reproducibility and provenance receipts,
 not a harmonized all-category cohort or clinical validation. The latest local
-verifier passes all 20 engineering checks with 168 Python tests and 28 Node
+verifier passes all 20 engineering checks with 172 Python tests and 28 Node
 tests, while `E-005` remains blocked.
 
 The separate 2017-2018 category receipt adds 18 official files covering 15
@@ -156,3 +156,8 @@ category: `real_source_present` or `not_collected_in_cycle` with a reason.
 This keeps application metadata aligned with the receipts and prevents an
 omitted source key from being mistaken for unknown data. It remains provenance
 metadata, not clinical validation.
+The category distribution receipt adds q05, q25, median, q75, q95, and
+unique-participant counts for one representative real field in each of the 17
+categories. Coded public-use fields remain labeled as source distributions,
+not clinical reference intervals. See
+[`CATEGORY_DISTRIBUTION_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_DISTRIBUTION_RECEIPT_2026-09-11.json).
