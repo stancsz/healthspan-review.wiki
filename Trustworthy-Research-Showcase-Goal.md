@@ -28,12 +28,12 @@ Passing software tests did not detect or resolve these product problems.
 
 ### Source of truth
 
-- [Root GOAL](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/GOAL.md) retains the scientific and release invariants.
-- [NORTHSTAR](North-Star) defines the durable product direction.
-- [ROADMAP](Roadmap) owns ordered project work and IR dependencies.
-- [Maturity and trust audit](Project-Maturity-and-Trust-Review)
+- [Root GOAL](../../../GOAL.md) retains the scientific and release invariants.
+- [NORTHSTAR](../../../NORTHSTAR.md) defines the durable product direction.
+- [ROADMAP](../../../ROADMAP.md) owns ordered project work and IR dependencies.
+- [Maturity and trust audit](../../../docs/PROJECT_MATURITY_AND_TRUST_REVIEW.md)
   records current evidence, comparable references, screenshots and limitations.
-- [Research report](Research-Report) describes the method.
+- [Research report](../../../docs/RESEARCH_REPORT.md) describes the method.
 - [Project #4](https://github.com/users/stancsz/projects/4/views/1) mirrors status.
 
 This is the single active execution goal. It makes the existing IR0-IR3
@@ -180,6 +180,24 @@ unavailable, finish the reviewable candidate and retain the live gap explicitly.
   prepared; final owner terms, candidate identity and publication reconciliation
   remain open.
 
+### Next agent objectives
+
+The active contract remains T1. The following ordered objectives make the
+source-backed remaining work actionable without changing T1's non-clinical
+scope or creating a second active GDE goal:
+
+1. Obtain clinical/data/statistical review of the prepared IR4 protocol and
+   public-data manifest in `docs/IR4_MUSCULOSKELETAL_PROTOCOL_2026-09-10.md`
+   and `docs/IR4_PUBLIC_DATA_MANIFEST_2026-09-10.json`. Populate hashes,
+   sentinels, weights, and codebook decisions only after that review. Do not
+   fit a model or claim an evaluated result.
+2. Obtain named clinician, statistician, accessibility, and owner reviewers for
+   the prepared package in `docs/reviews/trust-maturity-2026-09-10/`. Freeze the
+   candidate and fixture identity before collecting results. Human review remains
+   not run until those people perform it.
+3. Freeze and reconcile one public research-release candidate, then collect the
+   exact-candidate remote and live evidence required by T1.6 and IR0.
+
 ### Discoveries and decisions
 
 The live HTML matches older commit `35e3e14b0acb5c80b1f46dbb9791439fbf4238c0`;
@@ -190,37 +208,80 @@ presentation, consistency and review. Do not broaden into clinical validation.
 
 ### Validation and runtime evidence
 
-See the dated audit and retained project screenshots. The latest local full
-verifier passes all 20 checks with 146 Python and 28 Node tests in the receipt,
-while `clinical_gate: E-005 blocked` remains explicit. The local evidence also
-includes a current claim inventory, dependency and security review, cross-engine
-browser rerun, selected-state captures and print output. This is dirty local
-candidate evidence, not final-candidate or publication evidence.
+See the dated audit and six retained project screenshots. The local full verifier
+passed 20/20 during the audit with `clinical_gate: E-005 blocked`. That baseline
+is neither final-candidate evidence nor a pass for this goal. No redesign or
+deployment was performed while authoring this goal.
 
-The live audit recorded successful remote verify run `34548964641` and Pages run
-`34548964642` for `7fc8fca`, but the deployed page still has superseded
-confidence/test-receipt wording and the current claim inventory returns 404.
-The detailed receipt is
-[`live-publication-audit-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json).
-No current candidate was committed, deployed or accepted by this review.
+The first T1 implementation slice now has local Chromium captures at 1440 x 900
+and 390 x 844 in `docs/reviews/trust-maturity-2026-09-10/`. The first screen
+shows purpose, intended user, synthetic scope, research-only status, and a
+one-action example path before the technical appendices. The selected report
+puts the observed measurement ledger before derived cards and records FI
+numerator/denominator, coverage, units, missing assessment date, and model/panel
+identity. `uv run python scripts/verify_docs.py`,
+`uv run python scripts/build_test_receipt.py --check`, and the Node parser suite
+pass after this slice. The current claim inventory is
+`docs/CLAIM_INVENTORY_2026-09-10.md`. The per-check local receipt is
+`docs/reviews/trust-maturity-2026-09-10/t1-local-qa-receipt.json`.
 
-Temporary local candidate
-`852263fa35864ca4d96045fd4d129b234c4cba23` also passes the locked Windows
-installation, all 20 verifier checks, documentation checks and installed-wheel/
-loopback HTTP smoke. The dependency/runtime review records Python 3.13.11 and
-a fresh `pip-audit 2.10.1` result with no known third-party Python
-vulnerabilities; the local project distribution was skipped because it is not
-published on PyPI. This remains local evidence only.
+The public evidence register now uses bounded evidence classes and linked
+receipts instead of self-assigned confidence slogans. The first-screen status
+and at-a-glance software label no longer present test-count billboards, and the
+receipt explicitly labels collected counts as metadata rather than executed
+results.
+
+This is local candidate evidence only. Firefox and WebKit reruns after the T1
+markup change now pass the automated target-width and light/dark rerun, with no
+document overflow, a visible primary action, a working demo anchor, and a
+rendered measurement ledger in Chromium 143, Firefox 144.0.2, and WebKit 26.0.
+The print rerun also generated a 1,172-byte report PDF with the report visible
+and non-report sections hidden.
+Selected-report, unavailable-demo, malformed-import, comparison-warning, and
+evidence-view captures are retained beside the first-screen captures.
+Human screen-reader review, actual browser 200% zoom, manual contrast and
+non-color review, and IR1 user study remain open. The current live publication
+audit found successful remote verify and Pages runs for `7fc8fca`, but the live
+page still has superseded confidence/test-receipt wording and returns 404 for
+the current claim inventory. The receipt is
+`docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json`.
+A second temporary clean snapshot at
+`5dd24112f6582c211b4c93b505db61c2c1e66b26` passes the locked Windows install,
+all 20 verifier checks, documentation checks and installed-wheel/loopback HTTP
+smoke; its bounded receipt is
+`docs/ir0-current-candidate-verification-2026-09-10.json`. This strengthens the
+local candidate evidence only. The prepared freeze manifest
+`docs/reviews/trust-maturity-2026-09-10/candidate-freeze-manifest-2026-09-10.json`
+records that this snapshot predates final candidate-reference reconciliation and
+is not authorized for publication, so it does not close T1.6.
+
+The dependency/runtime review was refreshed for the same local candidate:
+Python 3.13.11 was observed in the locked environment and installed-wheel
+smoke, and a fresh ephemeral `pip-audit 2.10.1` run reported no known
+third-party Python vulnerabilities. The local project distribution was skipped
+because it is not published on PyPI; this does not certify source code,
+JavaScript, SBOM, hosted deployment, or future advisories.
+
+Objective A preparation is also retained in
+`docs/IR4_MUSCULOSKELETAL_PROTOCOL_2026-09-10.md` and
+`docs/IR4_PUBLIC_DATA_MANIFEST_2026-09-10.json`. The manifest-shape check
+passes, but its source hashes, sentinel decisions, survey variance method,
+reviewers, and approval status are intentionally unresolved.
+
+Objective B preparation is retained in
+`docs/reviews/trust-maturity-2026-09-10/REVIEWER_PACKAGE.md`,
+`comparison-review-worksheet.md`, and
+`human-review-results-template.json`. The package is ready for named review,
+but no participant, accessibility, statistical, clinician, or owner result has
+been recorded.
 
 ### Remaining gap
 
 All T1 acceptance criteria remain open pending implementation or final review.
+The IR4 preparation subdeliverable is complete, but its qualified review and
+all downstream scientific gates remain open.
 Named human reviewers, final ownership/evaluation terms and release evidence
-remain outstanding. Human screen-reader, actual 200% zoom, manual contrast and
-non-color checks, the IR1 five-user study, candidate freeze and live
-publication reconciliation remain open.
-
-
-## Publication checkpoint
-
-Publication checkpoint 2026-09-10: source commit 65d1fddf1bee639301040f6a8bc84580aa339b80 was pushed to main. Pages run 34548806521 and Windows/Linux verify run 34548806385 succeeded. Live metadata identified that SHA; site.js, site.css, demo-data.json, test-receipt.json and RESEARCH_REPORT.md matched committed bytes. Rendered live desktop was inspected. This closes the old publication-gap observation for that checkpoint, not full IR0/T1 acceptance. Human review and remaining goal criteria stay open. Follow-up styling/capture commit 7fc8fcab408fa755c9367e04867de0a39f31d98c is being verified separately.
+remain outstanding. The live audit confirms remote workflow success but also
+confirms that the published surface is not yet the current local candidate.
+The audit inspected selected rendered states and source surfaces, not every
+line, browser state, dependency or scientific claim.

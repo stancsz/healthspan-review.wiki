@@ -21,10 +21,11 @@ research-only status and a one-action example path. The selected synthetic
 report begins with observed coverage, FI numerator/denominator, units, the
 absence of an assessment date, and model/panel provenance before derived cards.
 The current claim inventory is
-[`docs/CLAIM_INVENTORY_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CLAIM_INVENTORY_2026-09-10.md),
-and local Chromium captures are retained in the repository review artifacts.
+[`docs/CLAIM_INVENTORY_2026-09-10.md`](../CLAIM_INVENTORY_2026-09-10.md), and
+local Chromium captures are retained in
+[`docs/reviews/trust-maturity-2026-09-10/`](../reviews/trust-maturity-2026-09-10/).
 The per-check local receipt is
-[`t1-local-qa-receipt.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/t1-local-qa-receipt.json).
+[`t1-local-qa-receipt.json`](../reviews/trust-maturity-2026-09-10/t1-local-qa-receipt.json).
 This remains dirty local candidate evidence. A post-change Playwright rerun in
 Chromium 143, Firefox 144.0.2 and WebKit 26.0 at the target widths and light or
 dark schemes found no document overflow, a visible primary action, a working
@@ -45,35 +46,30 @@ records the locked environment, observed Python runtimes, and the limited
 third-party Python audit boundary.
 
 That review now also records the current temporary candidate
-`852263fa35864ca4d96045fd4d129b234c4cba23` on Python 3.13.11 and a fresh
+`5dd24112f6582c211b4c93b505db61c2c1e66b26` on Python 3.13.11 and a fresh
 `pip-audit 2.10.1` result with no known third-party Python vulnerabilities.
 It remains local evidence, not deployment or source-code certification.
 
 The current live audit found successful remote verify and Pages runs for
 `7fc8fca`, but the deployed page still has superseded confidence/test-receipt
 wording and the current claim inventory is not published. The detailed receipt
-is [`live-publication-audit-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json);
+is `docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json`;
 T1.6 remains open until an owner-authorized candidate is published and rechecked.
-The current temporary clean candidate
-`852263fa35864ca4d96045fd4d129b234c4cba23` passes the locked Windows install,
-all 20 verifier checks, documentation checks and installed-wheel/loopback HTTP
-smoke. This strengthens local evidence only; it does not establish publication.
 
-The prepared reviewer package is retained in the repository review artifacts,
-including the workflow study, accessibility checklist, comparison-review
-worksheet, candidate and fixture identity, and de-identified result template.
-These materials are ready for named human review; no human acceptance has been
-recorded.
+The prepared reviewer package now includes the workflow study, accessibility
+checklist, comparison-review worksheet, candidate and fixture identity, and a
+de-identified result template. These materials are ready for named human review;
+no human acceptance has been recorded.
 
 Official seca, InsideTracker and Dalhousie sources inform evidence navigation,
 method attribution and intended-user clarity. Their validation and marketing
 claims do not transfer to this software. No competitors' logged-in workflow
 or clinical equivalence was assessed.
 
-- [Active T1 contract](Trustworthy-Research-Showcase-Goal)
-- [Audit, comparable links and screenshots](Project-Maturity-and-Trust-Review)
-- [Root goal](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/GOAL.md)
-- [Roadmap](Roadmap)
+- [Active T1 contract](../../goals/active/trustworthy-research-showcase/GOAL.md)
+- [Audit, comparable links and screenshots](../PROJECT_MATURITY_AND_TRUST_REVIEW.md)
+- [Root goal](../../GOAL.md)
+- [Roadmap](../../ROADMAP.md)
 - [Project #4](https://github.com/users/stancsz/projects/4/views/1)
 
 Named reviewers and final publication evidence remain outstanding. A local
