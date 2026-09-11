@@ -66,6 +66,11 @@ candidate receipt is recorded in
 [`docs/ir0-clean-candidate-verification-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ir0-clean-candidate-verification-2026-09-10.json).
 The same candidate also passes installed-wheel and real loopback HTTP smokes on
 Windows and WSL Ubuntu.
+The current temporary clean candidate
+`c3b58b0b9594de23ec9b83fe9e3c347b8694a116` also passes the locked Windows
+installation, all 20 verifier checks, documentation checks and installed-wheel/
+loopback HTTP smoke. Its bounded receipt is recorded in the repository at
+`docs/ir0-current-candidate-verification-2026-09-10.json`; it remains local-only.
 The local Pages contrast repair also has an automated light-theme sweep with no
 failures across 977 visible leaf-text nodes; human contrast and non-color review
 remain open.
@@ -81,11 +86,11 @@ publication; the local receipt is
 [`docs/ir0-publication-failure-candidate-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ir0-publication-failure-candidate-2026-09-10.json).
 
 IR0 remains open because the current dirty checkout is not the published
-candidate. Same-SHA current-candidate evidence, a remote candidate-branch
-failure demonstration, live build identity, and licensing/visibility
-reconciliation remain open. The live audit found superseded confidence/test-
-receipt wording and a 404 for the current claim inventory. No current
-candidate deployment was authorized or performed.
+candidate. Remote same-SHA Linux evidence, a remote candidate-branch failure
+demonstration, live build identity, and licensing/visibility reconciliation
+remain open. The live audit found superseded confidence/test-receipt wording
+and a 404 for the current claim inventory. No current candidate deployment was
+authorized or performed.
 
 Prioritize one measurement-review workflow. Preserve observed data, provenance,
 missingness, transparent FI and safe comparison. Numeric system ages remain
