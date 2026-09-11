@@ -30,6 +30,11 @@ publication identity, and the IR1 study remain open. Selected-report,
 unavailable-demo, malformed-import, comparison-warning, evidence-view and print
 artifacts are retained beside the first-screen captures.
 
+The public evidence register now uses bounded evidence classes and linked
+receipts instead of self-assigned confidence slogans. Collected-test counts
+remain receipt metadata and are not presented as executed-test or clinical
+confidence evidence.
+
 ## IR0 local follow-up
 
 On 2026-09-10, after formatting `scripts/verify_docs.py`, regenerating the
