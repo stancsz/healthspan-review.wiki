@@ -167,10 +167,18 @@ unavailable, finish the reviewable candidate and retain the live gap explicitly.
 - [x] Baseline source, receipt, live Actions and rendered-page audit recorded.
 - [x] Official comparable evidence practices reviewed with applicability limits.
 - [x] Goal contract and project tracking synchronized during planning.
-- [ ] T1.1-T1.5: implement and verify presentation, claims and workflow.
+- [x] Objective A preparation: non-approving IR4 protocol, public-data manifest,
+  and manifest-shape validator created; review and data approval remain open.
+- [x] Objective B preparation: reviewer package, comparison worksheet, and
+  de-identified result template created; human review remains not run.
+- [x] T1.1-T1.5 local implementation and automated/state evidence prepared;
+  final reviewer acceptance and exact published-candidate reconciliation remain
+  open.
 - [ ] T1.6: verify the final candidate and published identity.
 - [ ] T1.7: complete intended-user and qualified human review.
-- [ ] T1.8: reconcile repository handoff and final status.
+- [x] T1.8 local dependency/security review and repository handoff comparison
+  prepared; final owner terms, candidate identity and publication reconciliation
+  remain open.
 
 ### Discoveries and decisions
 
@@ -195,6 +203,14 @@ confidence/test-receipt wording and the current claim inventory returns 404.
 The detailed receipt is
 [`live-publication-audit-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json).
 No current candidate was committed, deployed or accepted by this review.
+
+Temporary local candidate
+`5c0e5737fa2d98d37d701b492a0c962dc6c57566` also passes the locked Windows
+installation, all 20 verifier checks, documentation checks and installed-wheel/
+loopback HTTP smoke. The dependency/runtime review records Python 3.13.11 and
+a fresh `pip-audit 2.10.1` result with no known third-party Python
+vulnerabilities; the local project distribution was skipped because it is not
+published on PyPI. This remains local evidence only.
 
 ### Remaining gap
 
