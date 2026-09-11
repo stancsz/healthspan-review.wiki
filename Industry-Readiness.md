@@ -32,6 +32,11 @@ Windows and WSL Ubuntu.
 The local Pages contrast repair also has an automated light-theme sweep with no
 failures across 977 visible leaf-text nodes; human contrast and non-color review
 remain open.
+The retained desktop publication capture records the deployed surface still
+reporting `120 / 120 passing` and `v0.1.0 · draft`; its bounded interpretation is
+documented in [`docs/reviews/trust-maturity-2026-09-10/README.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/README.md).
+This reinforces the open live-identity and publication-reconciliation
+requirement and is not a current release receipt.
 This is fresh engineering evidence only. The same candidate passed the full
 verifier on Windows and WSL Ubuntu; Linux CI has not run. An `ir0-failure-demo`
 branch derived from the same candidate also returned pytest exit 1 before
