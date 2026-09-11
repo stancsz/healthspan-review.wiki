@@ -36,8 +36,9 @@ Passing software tests did not detect or resolve these product problems.
 - [Research report](../../../docs/RESEARCH_REPORT.md) describes the method.
 - [Project #4](https://github.com/users/stancsz/projects/4/views/1) mirrors status.
 
-This is the single active execution goal. It makes the existing IR0-IR3
-reviewer-package milestone concrete; it does not replace or pass those gates.
+This is a superseded historical execution goal. VALUE-TOKEN-1 is now the
+single active execution goal. This historical contract makes the existing
+IR0-IR3 reviewer-package milestone concrete; it does not replace or pass those gates.
 IR4-IR7 remain separate scientific and operational obligations.
 
 ### Acceptance criteria

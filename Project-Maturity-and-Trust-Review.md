@@ -4,8 +4,9 @@ Review date: 2026-09-10. Decision: credible engineering prototype, but published
 research-showcase quality is not yet demonstrated. This is a bounded audit and
 goal-setting document, not clinical, security or production certification.
 
-The active execution contract is
-[T1: trustworthy research showcase](Trustworthy-Research-Showcase-Goal).
+The completed documentation-governance contract is recorded in the repository;
+the active execution contract is VALUE-TOKEN-1, the frontier-token value
+measurement goal. T1 is retained as historical work in the repository.
 Root GOAL and IR0-IR7 remain authoritative for scientific and release boundaries.
 
 ## What was inspected
