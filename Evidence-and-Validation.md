@@ -111,8 +111,8 @@ and [`NHANES_CODEBOOK_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frail
 ## Recent same-cycle participant overlap
 
 The privacy-safe recent-cycle overlap receipt reports mapped all-category
-participant intersections of 1,095 for 2015-2016, 873 for 2017-2018, and
-1,360 for 2021-2023. It emits no participant identifiers, raw rows, or
+participant intersections of 0 across 15 categories for 2013-2014, 1,095 for
+2015-2016, 873 for 2017-2018, and 1,360 for 2021-2023. It emits no participant identifiers, raw rows, or
 measurements and performs no cross-cycle joins. This proves joinability and
 missingness behavior only. It does not prove a harmonized longitudinal cohort,
 clinical validity, or E-005 approval. See
