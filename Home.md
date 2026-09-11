@@ -40,3 +40,9 @@ The repository source of truth is on
 
 - [[North Star|North-Star]]: clinician-first measurement review, success targets, and decision principles.
 
+
+## Active execution goal
+
+[T1: trustworthy research showcase](Trustworthy-Research-Showcase-Goal) has
+three milestones and five QA gates. [Baseline audit](Project-Maturity-and-Trust-Review)
+records visual and source findings. Status: active, no acceptance gate passed.
