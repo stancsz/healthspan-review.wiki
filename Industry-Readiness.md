@@ -24,7 +24,9 @@ This remains dirty local candidate evidence. A post-change Playwright rerun in
 Chromium 143, Firefox 144.0.2 and WebKit 26.0 at the target widths and light or
 dark schemes found no document overflow, a visible primary action, a working
 demo anchor and a rendered measurement ledger. Human accessibility review,
-publication identity, and the IR1 study remain open.
+publication identity, and the IR1 study remain open. Selected-report,
+unavailable-demo, malformed-import, comparison-warning, evidence-view and print
+artifacts are retained beside the first-screen captures.
 
 ## IR0 local follow-up
 
