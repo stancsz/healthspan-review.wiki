@@ -95,3 +95,24 @@ supersedes older Wiki completion claims wherever current evidence contradicts th
 
 
 Full critical review: [[Industry-Readiness-Review]]. Ordered status: [[Roadmap]].
+
+
+## Next milestone: measurement-only reviewer package
+
+Freeze a synthetic local package with the report, comparison warnings, export
+and review checklist. The existing report, comparison repair and local receipts
+are subdeliverables, not completed IR gates. Bind evidence to the selected
+candidate; later edits are not certified by the temporary snapshot.
+
+Run remote IR0 verification and human IR1-IR3 review in parallel. The five-user
+study, statistical comparison review and manual accessibility checks can start
+on the frozen local package before public deployment. Final showcase release
+still requires IR0-IR3 to pass. Assign named reviewers and dates; for each
+blocker record its missing input, owner role and next action. Assignments remain
+unaccepted until confirmed. Prepare IR4 protocol/data work, retain IR5/IR7
+blocks, and defer broader age expansion and hosted-service work beyond bounded
+synthetic IR6 preparation until workflow utility is demonstrated. Preserve all
+existing acceptance thresholds; missing human evidence cannot be replaced by
+additional automated checks. GOAL.md section 7 and ROADMAP.md define the plan.
+
+
