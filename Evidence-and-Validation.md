@@ -128,7 +128,7 @@ harmonized cohort or clinical validation. See
 
 The cycle-separated category matrix reconciles the source boundary by cycle:
 the primary multi-cycle package covers 17 of 17 categories, 2005-2006,
-2015-2016, and 2017-2018 cover 15 of 17 each, 2007-2008 covers 13 of 17,
+2013-2014, 2015-2016, and 2017-2018 cover 15 of 17 each, 2007-2008 covers 13 of 17,
 and 2021-2023 covers 12 of 17. Declared
 absences remain explicit, and the matrix performs no cross-cycle joins. See
 [`CATEGORY_CYCLE_MATRIX_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_CYCLE_MATRIX_2026-09-11.json).
