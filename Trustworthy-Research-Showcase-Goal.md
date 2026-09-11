@@ -252,7 +252,7 @@ smoke; its bounded receipt is
 `docs/ir0-current-candidate-verification-2026-09-10.json`. This strengthens the
 local candidate evidence only. The prepared freeze manifest
 `docs/reviews/trust-maturity-2026-09-10/candidate-freeze-manifest-2026-09-10.json`
-records that this snapshot predates final candidate-reference reconciliation and
+records that the snapshot predates final candidate-reference reconciliation and
 is not authorized for publication, so it does not close T1.6.
 
 The dependency/runtime review was refreshed for the same local candidate:
