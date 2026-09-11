@@ -1,6 +1,6 @@
 # Frailty Engine
 
-> Current review, 2026-09-10: research prototype. The dirty-checkout software gate passes locally, but the latest remote release verification and Pages runs failed; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. See [[Release-Verification-2026-09-10]] for the local evidence and its limits. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
+> Current review, 2026-09-11: research prototype. The local software gate passes 20/20 checks with 176 Python and 28 Node tests, but the latest remote release verification and Pages identity remain unreconciled; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. See [[Release-Verification-2026-09-10]] for retained historical evidence and its limits. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
 
 The Frailty Engine is a research-use-only Python package and agent skill for a
 deterministic deficit-accumulation score, BIA calibration plumbing, and an
@@ -22,6 +22,8 @@ age-equivalent healthspan readout.
   evidence ledger, limitations, readiness gates, and practical usage.
 - [[Comparison Integrity]] — how item coverage and provenance prevent an
   unsupported aggregate progress interpretation.
+- [[Frontier-Token-Value-Measurement]] — the paired-run token measurement
+  contract and the boundary between synthetic mechanics and real savings.
 
 ## Important status
 
@@ -43,6 +45,6 @@ The repository source of truth is on
 
 ## Active execution goal
 
-[T1: trustworthy research showcase](Trustworthy-Research-Showcase-Goal) has
-three milestones and five QA gates. [Baseline audit](Project-Maturity-and-Trust-Review)
-records visual and source findings. Status: active, no acceptance gate passed.
+[VALUE-TOKEN-1](Frontier-Token-Value-Measurement) is the active execution goal.
+The former T1 showcase is retained as historical work. The current token
+receipt verifies mechanics only and reports real paired runs as unavailable.
