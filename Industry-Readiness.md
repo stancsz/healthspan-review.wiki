@@ -43,6 +43,13 @@ pretend that a private GitHub route exists. The dependency and runtime review
 records the locked environment, observed Python runtimes, and the limited
 third-party Python audit boundary.
 
+The dependency/runtime review was refreshed for temporary candidate
+`5c0e5737fa2d98d37d701b492a0c962dc6c57566`: the installed-wheel and loopback
+smoke passed on Python 3.13.11, and the current ephemeral `pip-audit 2.10.1`
+run reported no known third-party Python vulnerabilities. This remains local
+engineering evidence; the project distribution, JavaScript surface, SBOM and
+hosted deployment are outside that audit.
+
 The current live audit found successful remote verify and Pages runs for
 `7fc8fca`, but the deployed page still has superseded confidence/test-receipt
 wording and the current claim inventory is not published. The detailed receipt
