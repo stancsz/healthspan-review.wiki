@@ -67,7 +67,7 @@ fluid source, no CFQ cognitive source, and no direct liver elastography. The
 full CDC codebook receipt now covers 99 official documentation/layout sources
 across eight source cycles. These are reproducibility and provenance receipts,
 not a harmonized all-category cohort or clinical validation. The latest local
-verifier passes all 20 engineering checks with 166 Python tests and 28 Node
+verifier passes all 20 engineering checks with 168 Python tests and 28 Node
 tests, while `E-005` remains blocked.
 
 The separate 2017-2018 category receipt adds 18 official files covering 15
@@ -127,8 +127,8 @@ harmonized cohort or clinical validation. See
 [`CATEGORY_NUMERIC_COVERAGE_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_NUMERIC_COVERAGE_RECEIPT_2026-09-11.json).
 
 The cycle-separated category matrix reconciles the source boundary by cycle:
-the primary multi-cycle package covers 17 of 17 categories, 2015-2016 and
-2017-2018 cover 15 of 17 each, and 2021-2023 covers 12 of 17. Declared
+the primary multi-cycle package covers 17 of 17 categories, 2005-2006,
+2015-2016, and 2017-2018 cover 15 of 17 each, and 2021-2023 covers 12 of 17. Declared
 absences remain explicit, and the matrix performs no cross-cycle joins. See
 [`CATEGORY_CYCLE_MATRIX_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_CYCLE_MATRIX_2026-09-11.json).
 
@@ -138,3 +138,9 @@ ranges, unique-participant bounds, and candidate special-code counts for all
 raw rows, or measurements. Observed maximum missingness is 100% for some skin
 fields, 98.5% for some joint fields, and 96.5% for some cognitive fields. See
 [`CATEGORY_QUALITY_SUMMARY_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_QUALITY_SUMMARY_2026-09-11.json).
+
+The independently receipted 2005-2006 cycle adds 15 official XPT files with
+positive non-missing and unique-participant counts across 15 categories.
+Cognitive CFQ and BIA fluid sources are explicitly unavailable in that cycle.
+See
+[`REAL_DATA_INTAKE_2005_2006_CATEGORY_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2005_2006_CATEGORY_RECEIPT_2026-09-11.json).
