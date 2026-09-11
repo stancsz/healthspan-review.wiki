@@ -67,7 +67,7 @@ fluid source, no CFQ cognitive source, and no direct liver elastography. The
 full CDC codebook receipt now covers 99 official documentation/layout sources
 across eight source cycles. These are reproducibility and provenance receipts,
 not a harmonized all-category cohort or clinical validation. The latest local
-verifier passes all 20 engineering checks with 159 Python tests and 28 Node
+verifier passes all 20 engineering checks with 160 Python tests and 28 Node
 tests, while `E-005` remains blocked.
 
 The separate 2017-2018 category receipt adds 18 official files covering 15
@@ -102,8 +102,18 @@ participant identifiers or measurements:
 
 These are data-provenance and software-verification receipts, not clinical
 validation. The latest local verifier passes all 20 engineering checks with
-156 Python tests and 28 Node tests, while `E-005` remains blocked. The local
+160 Python tests and 28 Node tests, while `E-005` remains blocked. The local
 repository artifacts are the detailed source for this summary:
 [`REAL_DATA_INTAKE_2026-09-11.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2026-09-11.md),
 [`PRODUCTION_VALUE_EVIDENCE_2026-09-11.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/PRODUCTION_VALUE_EVIDENCE_2026-09-11.md),
 and [`NHANES_CODEBOOK_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/NHANES_CODEBOOK_RECEIPT_2026-09-11.json).
+
+## Recent same-cycle participant overlap
+
+The privacy-safe recent-cycle overlap receipt reports mapped all-category
+participant intersections of 1,095 for 2015-2016, 873 for 2017-2018, and
+1,360 for 2021-2023. It emits no participant identifiers, raw rows, or
+measurements and performs no cross-cycle joins. This proves joinability and
+missingness behavior only. It does not prove a harmonized longitudinal cohort,
+clinical validity, or E-005 approval. See
+[`RECENT_CATEGORY_OVERLAP_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/RECENT_CATEGORY_OVERLAP_RECEIPT_2026-09-11.json).
