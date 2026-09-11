@@ -12,6 +12,18 @@ establish a published candidate, current publication, or clinical readiness.
 The current local repair also adds the clinician-first research report and
 explicit comparison eligibility.
 
+The next local T1 slice fronts purpose, intended user, synthetic scope,
+research-only status and a one-action example path. The selected report now
+starts with observed coverage, FI numerator/denominator, units, the absence of
+an assessment date, and model/panel provenance before derived cards. The source
+claim inventory is
+[`CLAIM_INVENTORY_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CLAIM_INVENTORY_2026-09-10.md),
+and local Chromium captures are retained in
+[`docs/reviews/trust-maturity-2026-09-10/`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/tree/main/docs/reviews/trust-maturity-2026-09-10/).
+This remains dirty local candidate evidence. Cross-engine reruns after the
+markup change, human accessibility review, publication identity, and IR1 study
+remain open.
+
 ## IR0 local follow-up
 
 On 2026-09-10, after formatting `scripts/verify_docs.py`, regenerating the
