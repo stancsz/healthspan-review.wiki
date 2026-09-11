@@ -205,7 +205,7 @@ The detailed receipt is
 No current candidate was committed, deployed or accepted by this review.
 
 Temporary local candidate
-`5c0e5737fa2d98d37d701b492a0c962dc6c57566` also passes the locked Windows
+`852263fa35864ca4d96045fd4d129b234c4cba23` also passes the locked Windows
 installation, all 20 verifier checks, documentation checks and installed-wheel/
 loopback HTTP smoke. The dependency/runtime review records Python 3.13.11 and
 a fresh `pip-audit 2.10.1` result with no known third-party Python

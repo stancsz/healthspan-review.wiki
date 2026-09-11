@@ -45,7 +45,7 @@ records the locked environment, observed Python runtimes, and the limited
 third-party Python audit boundary.
 
 That review now also records the current temporary candidate
-`5c0e5737fa2d98d37d701b492a0c962dc6c57566` on Python 3.13.11 and a fresh
+`852263fa35864ca4d96045fd4d129b234c4cba23` on Python 3.13.11 and a fresh
 `pip-audit 2.10.1` result with no known third-party Python vulnerabilities.
 It remains local evidence, not deployment or source-code certification.
 
@@ -55,7 +55,7 @@ wording and the current claim inventory is not published. The detailed receipt
 is [`live-publication-audit-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/reviews/trust-maturity-2026-09-10/live-publication-audit-2026-09-10.json);
 T1.6 remains open until an owner-authorized candidate is published and rechecked.
 The current temporary clean candidate
-`5c0e5737fa2d98d37d701b492a0c962dc6c57566` passes the locked Windows install,
+`852263fa35864ca4d96045fd4d129b234c4cba23` passes the locked Windows install,
 all 20 verifier checks, documentation checks and installed-wheel/loopback HTTP
 smoke. This strengthens local evidence only; it does not establish publication.
 
