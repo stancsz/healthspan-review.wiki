@@ -51,3 +51,26 @@ system age. See [[System-Specific Age Report]] for the complete target format.
 
 Until `E-005` is approved, call the output a development age-equivalent
 healthspan estimate, not biological age in a clinically validated sense.
+
+## Real-data intake and reproducibility receipts
+
+The current local evidence package now includes official CDC NHANES intake
+receipts for five cycles and all 17 project categories. The receipts record
+source URLs, file hashes, dimensions, participant counts, field mappings,
+missingness audits, and same-cycle participant overlap without publishing raw
+participant identifiers or measurements:
+
+- the primary intake covers 17 categories from 2003-2004, 2009-2010,
+  2011-2012, and 2017-March 2020 pre-pandemic sources;
+- an additional 2013-2014 receipt covers 17 official files and 15 categories;
+- a second direct liver source is recorded for 2017-2018;
+- the full CDC codebook receipt covers 51 official codebook/layout sources,
+  each with HTTP status, byte count, and SHA-256.
+
+These are data-provenance and software-verification receipts, not clinical
+validation. The latest local verifier passes all 20 engineering checks with
+156 Python tests and 28 Node tests, while `E-005` remains blocked. The local
+repository artifacts are the detailed source for this summary:
+[`REAL_DATA_INTAKE_2026-09-11.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2026-09-11.md),
+[`PRODUCTION_VALUE_EVIDENCE_2026-09-11.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/PRODUCTION_VALUE_EVIDENCE_2026-09-11.md),
+and [`NHANES_CODEBOOK_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/NHANES_CODEBOOK_RECEIPT_2026-09-11.json).
