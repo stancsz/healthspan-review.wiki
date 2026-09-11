@@ -35,6 +35,12 @@ receipts instead of self-assigned confidence slogans. Collected-test counts
 remain receipt metadata and are not presented as executed-test or clinical
 confidence evidence.
 
+The security-reporting route was checked against the repository API: private
+vulnerability reporting is disabled, so the public documentation does not
+pretend that a private GitHub route exists. The dependency and runtime review
+records the locked environment, observed Python runtimes, and the limited
+third-party Python audit boundary.
+
 ## IR0 local follow-up
 
 On 2026-09-10, after formatting `scripts/verify_docs.py`, regenerating the
