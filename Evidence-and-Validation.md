@@ -52,6 +52,24 @@ system age. See [[System-Specific Age Report]] for the complete target format.
 Until `E-005` is approved, call the output a development age-equivalent
 healthspan estimate, not biological age in a clinically validated sense.
 
+## 2015-2016 real-data intake extension
+
+The local evidence package includes a separate official NHANES 2015-2016
+receipt with 15 source files covering 15 categories. It records source URLs,
+file hashes, dimensions, field-level non-missing counts, and unique participant
+counts without publishing raw rows, measurements, or identifiers. The cycle
+adds direct body, muscle, bone, joint-history, skin, blood, cardiovascular,
+cardiorespiratory, immune, metabolic, kidney, laboratory liver, sleep,
+lifestyle/function, and mental-health fields.
+
+The receipt also records what was not collected in the mapped cycle: no BIA
+fluid source, no CFQ cognitive source, and no direct liver elastography. The
+full CDC codebook receipt now covers 66 official documentation/layout sources
+across seven source cycles. These are reproducibility and provenance receipts,
+not a harmonized all-category cohort or clinical validation. The latest local
+verifier passes all 20 engineering checks with 157 Python tests and 28 Node
+tests, while `E-005` remains blocked.
+
 ## Real-data intake and reproducibility receipts
 
 The current local evidence package now includes official CDC NHANES intake
