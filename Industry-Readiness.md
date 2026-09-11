@@ -3,8 +3,10 @@
 Status: current planning decision, 2026-09-10. IR0 is in progress; no release
 gate is complete.
 
-The project remains a research prototype. Remote CI and Pages still fail at
-2f1218b9d20b61ee9682cdae0a5a74dd79a7f653. E-005 is blocked. A local
+The project remains a research prototype. The earlier remote CI and Pages
+failure remains attached to `2f1218b9d20b61ee9682cdae0a5a74dd79a7f653`, while
+later remote verify run `34548964641` and Pages run `34548964642` succeeded for
+`7fc8fca`. E-005 is blocked. A local
 dirty-checkout software-gate pass, Windows 3.11 installed-wheel/HTTP smoke,
 and Pages failure harness are recorded below. A temporary clean snapshot also
 passes locked installation and all 20 software checks, but it does not
@@ -78,9 +80,12 @@ branch derived from the same candidate also returned pytest exit 1 before
 publication; the local receipt is
 [`docs/ir0-publication-failure-candidate-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ir0-publication-failure-candidate-2026-09-10.json).
 
-IR0 remains open because no published candidate, same-SHA Linux CI run, remote CI/Pages success, live build
-identity, remote candidate-branch failure demonstration, or licensing/visibility
-reconciliation has been verified. No deployment was authorized or performed.
+IR0 remains open because the current dirty checkout is not the published
+candidate. Same-SHA current-candidate evidence, a remote candidate-branch
+failure demonstration, live build identity, and licensing/visibility
+reconciliation remain open. The live audit found superseded confidence/test-
+receipt wording and a 404 for the current claim inventory. No current
+candidate deployment was authorized or performed.
 
 Prioritize one measurement-review workflow. Preserve observed data, provenance,
 missingness, transparent FI and safe comparison. Numeric system ages remain
