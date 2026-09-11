@@ -117,3 +117,11 @@ measurements and performs no cross-cycle joins. This proves joinability and
 missingness behavior only. It does not prove a harmonized longitudinal cohort,
 clinical validity, or E-005 approval. See
 [`RECENT_CATEGORY_OVERLAP_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/RECENT_CATEGORY_OVERLAP_RECEIPT_2026-09-11.json).
+
+The category numeric coverage receipt verifies that all 17 current categories
+have at least one non-missing real numeric source field and a positive
+unique-participant count. It records per-category minimum and maximum field
+counts, keeping sparse cognitive and skin fields visible. It emits no
+identifiers, raw rows, or measurements and remains source coverage only, not a
+harmonized cohort or clinical validation. See
+[`CATEGORY_NUMERIC_COVERAGE_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_NUMERIC_COVERAGE_RECEIPT_2026-09-11.json).
