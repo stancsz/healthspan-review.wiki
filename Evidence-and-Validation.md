@@ -64,11 +64,18 @@ lifestyle/function, and mental-health fields.
 
 The receipt also records what was not collected in the mapped cycle: no BIA
 fluid source, no CFQ cognitive source, and no direct liver elastography. The
-full CDC codebook receipt now covers 66 official documentation/layout sources
+full CDC codebook receipt now covers 81 official documentation/layout sources
 across seven source cycles. These are reproducibility and provenance receipts,
 not a harmonized all-category cohort or clinical validation. The latest local
-verifier passes all 20 engineering checks with 157 Python tests and 28 Node
+verifier passes all 20 engineering checks with 158 Python tests and 28 Node
 tests, while `E-005` remains blocked.
+
+The separate 2017-2018 category receipt adds 15 official files covering 15
+categories. It records body, muscle, bone, joint-history, skin, blood,
+cardiovascular, cardiorespiratory, immune, metabolic, kidney, laboratory liver,
+sleep, lifestyle/function, and mental-health fields. BIA fluid and CFQ cognition
+are explicitly absent from this mapped intake, while direct liver elastography
+remains separately represented by `LUX_J.XPT`.
 
 ## Real-data intake and reproducibility receipts
 
