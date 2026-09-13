@@ -76,6 +76,19 @@ Named reviewers and final publication evidence remain outstanding. A local
 reviewer-first redesign is in progress; no deployment was authorized or
 performed.
 
+## Current local Pages refactor, 2026-09-12
+
+The current local source calls the opening surface **Frailty Measurement
+Review**. It replaces engine-forward, healthspan, and wellness-report language
+with a measurement-first research review: visitors can inspect the synthetic
+example, its FI denominator and missing inputs, the local-only SECA review
+path, and explicit unavailable age-equivalent output. The visual system uses a
+restrained clinical-research palette and a matching FMR identity. This is not a
+clinical or publication milestone. Local `verify_docs.py` and the 29 Node
+Pages/parser tests pass; human accessibility review, IR1 comprehension,
+owner-authorized publication, same-SHA Pages execution, and live identity
+verification remain open.
+
 T1 uses three achievable milestones: M1 local reviewer candidate, M2 verified
 publication, and M3 human-accepted research showcase. Q0-Q4 cover candidate/claim
 freeze, deterministic verification, browser/visual QA, live publication and
