@@ -36,7 +36,7 @@ Do not use this project for diagnosis, treatment decisions, lifespan or
 mortality prediction, or real-person clinical decisions.
 
 The repository source of truth is on
-[GitHub](https://github.com/stancsz/frailty-index-deficit-accumulation-model).
+[GitHub](https://github.com/stancsz/healthspan-review).
 
 ## Product direction
 

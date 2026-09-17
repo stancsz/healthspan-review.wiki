@@ -37,7 +37,7 @@ themselves.
 ## Scientific boundary
 
 The engine uses accumulated-deficit and Gompertz age-equivalent concepts with
-sources listed in [`docs/SOURCES.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/SOURCES.md).
+sources listed in [`docs/SOURCES.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/SOURCES.md).
 Those citations support the method or a review starting point. They do not
 validate this model for a particular clinic, device, population, or use case.
 
@@ -104,9 +104,9 @@ These are data-provenance and software-verification receipts, not clinical
 validation. The latest local verifier passes all 20 engineering checks with
 166 Python tests and 28 Node tests, while `E-005` remains blocked. The local
 repository artifacts are the detailed source for this summary:
-[`REAL_DATA_INTAKE_2026-09-11.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2026-09-11.md),
-[`PRODUCTION_VALUE_EVIDENCE_2026-09-11.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/PRODUCTION_VALUE_EVIDENCE_2026-09-11.md),
-and [`NHANES_CODEBOOK_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/NHANES_CODEBOOK_RECEIPT_2026-09-11.json).
+[`REAL_DATA_INTAKE_2026-09-11.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/REAL_DATA_INTAKE_2026-09-11.md),
+[`PRODUCTION_VALUE_EVIDENCE_2026-09-11.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/PRODUCTION_VALUE_EVIDENCE_2026-09-11.md),
+and [`NHANES_CODEBOOK_RECEIPT_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/NHANES_CODEBOOK_RECEIPT_2026-09-11.json).
 
 ## Recent same-cycle participant overlap
 
@@ -116,7 +116,7 @@ participant intersections of 0 across 15 categories for 2013-2014, 1,095 for
 measurements and performs no cross-cycle joins. This proves joinability and
 missingness behavior only. It does not prove a harmonized longitudinal cohort,
 clinical validity, or E-005 approval. See
-[`RECENT_CATEGORY_OVERLAP_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/RECENT_CATEGORY_OVERLAP_RECEIPT_2026-09-11.json).
+[`RECENT_CATEGORY_OVERLAP_RECEIPT_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/RECENT_CATEGORY_OVERLAP_RECEIPT_2026-09-11.json).
 
 The category numeric coverage receipt verifies that all 17 current categories
 have at least one non-missing real numeric source field and a positive
@@ -124,32 +124,32 @@ unique-participant count. It records per-category minimum and maximum field
 counts, keeping sparse cognitive and skin fields visible. It emits no
 identifiers, raw rows, or measurements and remains source coverage only, not a
 harmonized cohort or clinical validation. See
-[`CATEGORY_NUMERIC_COVERAGE_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_NUMERIC_COVERAGE_RECEIPT_2026-09-11.json).
+[`CATEGORY_NUMERIC_COVERAGE_RECEIPT_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/CATEGORY_NUMERIC_COVERAGE_RECEIPT_2026-09-11.json).
 
 The cycle-separated category matrix reconciles the source boundary by cycle:
 the primary multi-cycle package covers 17 of 17 categories, 2005-2006,
 2013-2014, 2015-2016, and 2017-2018 cover 15 of 17 each, 2007-2008 covers 13 of 17,
 and 2021-2023 covers 12 of 17. Declared
 absences remain explicit, and the matrix performs no cross-cycle joins. See
-[`CATEGORY_CYCLE_MATRIX_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_CYCLE_MATRIX_2026-09-11.json).
+[`CATEGORY_CYCLE_MATRIX_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/CATEGORY_CYCLE_MATRIX_2026-09-11.json).
 
 The category quality summary reports per-category field counts, missingness
 ranges, unique-participant bounds, and candidate special-code counts for all
 17 categories. It does not filter or classify values and emits no identifiers,
 raw rows, or measurements. Observed maximum missingness is 100% for some skin
 fields, 98.5% for some joint fields, and 96.5% for some cognitive fields. See
-[`CATEGORY_QUALITY_SUMMARY_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_QUALITY_SUMMARY_2026-09-11.json).
+[`CATEGORY_QUALITY_SUMMARY_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/CATEGORY_QUALITY_SUMMARY_2026-09-11.json).
 
 The independently receipted 2005-2006 cycle adds 15 official XPT files with
 positive non-missing and unique-participant counts across 15 categories.
 Cognitive CFQ and BIA fluid sources are explicitly unavailable in that cycle.
 See
-[`REAL_DATA_INTAKE_2005_2006_CATEGORY_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2005_2006_CATEGORY_RECEIPT_2026-09-11.json).
+[`REAL_DATA_INTAKE_2005_2006_CATEGORY_RECEIPT_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/REAL_DATA_INTAKE_2005_2006_CATEGORY_RECEIPT_2026-09-11.json).
 
 The independently receipted 2007-2008 cycle adds 13 official XPT files with
 positive non-missing counts across 13 categories. Bone, cognitive, BIA fluid,
 and skin sources are explicitly unavailable in that cycle. See
-[`REAL_DATA_INTAKE_2007_2008_CATEGORY_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/REAL_DATA_INTAKE_2007_2008_CATEGORY_RECEIPT_2026-09-11.json).
+[`REAL_DATA_INTAKE_2007_2008_CATEGORY_RECEIPT_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/REAL_DATA_INTAKE_2007_2008_CATEGORY_RECEIPT_2026-09-11.json).
 
 The runtime category catalog now exposes explicit cycle states for each
 category: `real_source_present` or `not_collected_in_cycle` with a reason.
@@ -160,7 +160,7 @@ The category distribution receipt adds q05, q25, median, q75, q95, and
 unique-participant counts for one representative real field in each of the 17
 categories. Coded public-use fields remain labeled as source distributions,
 not clinical reference intervals. See
-[`CATEGORY_DISTRIBUTION_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CATEGORY_DISTRIBUTION_RECEIPT_2026-09-11.json).
+[`CATEGORY_DISTRIBUTION_RECEIPT_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/CATEGORY_DISTRIBUTION_RECEIPT_2026-09-11.json).
 
 The runtime category catalog now exposes the receipt, source file, and field
 for each representative distribution without embedding participant values.

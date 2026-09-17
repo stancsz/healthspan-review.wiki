@@ -25,7 +25,7 @@ E-005 blocked` until clinical review is complete.
 
 ## Use as an agent skill
 
-The skill is [`skills/frailty-engine/SKILL.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/skills/frailty-engine/SKILL.md).
+The skill is [`skills/frailty-engine/SKILL.md`](https://github.com/stancsz/healthspan-review/blob/main/skills/frailty-engine/SKILL.md).
 Install the repository/package in the agent's runtime, then ask the agent to
 use `$frailty-engine` for assessment, SECA import, serving, or validation work.
 

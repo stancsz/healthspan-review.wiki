@@ -3,7 +3,7 @@
 > Current review, 2026-09-10: research prototype. Latest release verification and Pages failed; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
 
 The detailed runbook is
-[`docs/OPERATIONS.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/OPERATIONS.md).
+[`docs/OPERATIONS.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/OPERATIONS.md).
 
 ## Runtime boundaries
 

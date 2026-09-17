@@ -4,17 +4,17 @@
 **Decision:** publish the bounded measurement-review narrative while keeping
 clinical and production claims blocked
 
-The repository's full report is [`docs/RESEARCH_REPORT.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/RESEARCH_REPORT.md).
+The repository's full report is [`docs/RESEARCH_REPORT.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/RESEARCH_REPORT.md).
 It contains the required executive summary, clinical workflow, 35-feature input
 contract, methods, synthetic example boundary, evidence ledger, public-data
 proof ladder, limitations, readiness gates, practical usage, roadmap,
 references, response schema, status vocabulary, and reproducibility commands.
 
-The IR1 protocol is [`docs/CLINICIAN_WORKFLOW_STUDY.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/CLINICIAN_WORKFLOW_STUDY.md).
+The IR1 protocol is [`docs/CLINICIAN_WORKFLOW_STUDY.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/CLINICIAN_WORKFLOW_STUDY.md).
 It records the task script, proposed pass criteria, and de-identified evidence
 form. No participant sessions have been completed.
 
-[`browser-qa-2026-09-10.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/browser-qa-2026-09-10.json)
+[`browser-qa-2026-09-10.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/browser-qa-2026-09-10.json)
 records local Chrome QA at 360, 768, and 1440 pixel viewports, one document
 heading, synthetic profile switching, the matched-items-only comparison
 warning, an eight-step keyboard focus pass, light/dark modes, effective 2x
@@ -26,7 +26,7 @@ interactive controls named, four landmarks, and five polite live regions.
 Human screen-reader and actual browser 200% zoom UI checks remain open.
 
 The retained manual review checklist is
-[`docs/ACCESSIBILITY_MANUAL_CHECKLIST_2026-09-10.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/ACCESSIBILITY_MANUAL_CHECKLIST_2026-09-10.md).
+[`docs/ACCESSIBILITY_MANUAL_CHECKLIST_2026-09-10.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/ACCESSIBILITY_MANUAL_CHECKLIST_2026-09-10.md).
 It separates human review rows from automated accessibility-tree and layout
 evidence; no human sign-off is claimed yet.
 

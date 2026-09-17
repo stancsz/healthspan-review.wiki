@@ -18,7 +18,7 @@ success, and independently adjudicated quality. Prompts, outputs, credentials,
 identifiers, and raw provider logs must remain outside committed artifacts.
 
 See the repository's
-[`FRONTIER_TOKEN_MEASUREMENT.md`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/FRONTIER_TOKEN_MEASUREMENT.md),
-[`FRONTIER_TOKEN_VALUE_RECEIPT_2026-09-11.json`](https://github.com/stancsz/frailty-index-deficit-accumulation-model/blob/main/docs/FRONTIER_TOKEN_VALUE_RECEIPT_2026-09-11.json),
-and [VALUE-TOKEN-1](https://github.com/stancsz/frailty-index-deficit-accumulation-model/issues/2).
+[`FRONTIER_TOKEN_MEASUREMENT.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/FRONTIER_TOKEN_MEASUREMENT.md),
+[`FRONTIER_TOKEN_VALUE_RECEIPT_2026-09-11.json`](https://github.com/stancsz/healthspan-review/blob/main/docs/FRONTIER_TOKEN_VALUE_RECEIPT_2026-09-11.json),
+and [VALUE-TOKEN-1](https://github.com/stancsz/healthspan-review/issues/2).
 E-005 remains blocked.
