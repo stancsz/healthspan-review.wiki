@@ -24,6 +24,8 @@ age-equivalent healthspan readout.
   unsupported aggregate progress interpretation.
 - [[Frontier-Token-Value-Measurement]] — the paired-run token measurement
   contract and the boundary between synthetic mechanics and real savings.
+- [[Clinician-Flow-Prototype]] — the owner-private synthetic interaction
+  prototype and its non-clinical boundary.
 
 ## Important status
 
@@ -45,9 +47,9 @@ The repository source of truth is on
 
 ## Active execution goal
 
-[VALUE-TOKEN-1](Frontier-Token-Value-Measurement) is the active execution goal.
-The former T1 showcase is retained as historical work. The current token
-receipt verifies mechanics only and reports real paired runs as unavailable.
+[LOCAL-REVIEW-1](Local-Measurement-Review-Pack) is the active execution goal.
+VALUE-TOKEN-1 is completed as a bounded measurement apparatus; its receipt
+verifies mechanics only and reports real paired runs as unavailable.
 
 The [2026-09-11 work log](021-work-log-2026-09-11) records the completed
 engineering changes and fresh verification receipt.
