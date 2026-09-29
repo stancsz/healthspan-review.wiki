@@ -1,25 +1,6 @@
 # Production roadmap
-2026-09-29 LOCAL-REVIEW-1 update: the MiniMax PDF feature is deployed at
-[healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/).
-Latest production deployment: `dpl_3w1E8orAprPUKZc2cV2MRoLGBqYZ` (Ready).
-Live selectable-text and scanned-image PDFs completed candidate review, source
-preview, edit/confirmation, and packet export; malformed, encrypted, and
-oversized files were rejected locally. Multi-value live verification confirmed
-supported unit conversions and explicit same-date conflict selection; export
-retained printed and normalized values with provenance. The live API flags and
-preserves an ambiguous date; deterministic tests cover duplicate classification
-and date-correction guards. The current production API also returned equivalent
-converted glucose candidates as duplicates and flagged/preserved an ambiguous
-HbA1c date. The deployed workbench and review-helper assets return HTTP 200. The
-focused local suite passes 49 tests and the canonical verifier passes 20/20
-with E-005 blocked. The browser completed date correction, conflict
-recalculation, confirmation, and packet-ready state; its download status
-reported local completion, but browser integration did not expose the JSON
-bytes for independent readback.
-Vercel rejected assignment of `healthspan-review.vercel.app` because the alias
-is in use by another page outside the accessible team. Exact-hostname
-assignment, E-005, and IR1 remain open. See [[Local-Measurement-Review-Pack]].
 
+2026-09-29 LOCAL-REVIEW-1 update: the optional AI-assisted PDF feature is live at [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/) as Ready deployment `dpl_7VyvTuSJsRe2hqsxvTXgKY3VwyES`. Selectable, scanned, and multi-value synthetic PDFs completed candidate review, source preview, edit/confirmation, and packet export; malformed, encrypted, and oversized files were rejected locally. Unit conversion and same-date conflict choice passed. A read-only parse of the exact 15,281-byte downloaded JSON confirmed corrected and printed dates, human-confirmed provenance, and no PDF/image payloads. The user-facing workbench describes external AI processing and links the service privacy policy without naming implementation providers. Focused checks pass 49/49, the canonical verifier passes 20/20, and docs verification passes; E-005 remains blocked. Vercel rejected assignment of `healthspan-review.vercel.app` because it is already in use by a page outside the accessible team. Exact-hostname assignment, IR1, patient-data governance, and E-005 remain open. See [[Local-Measurement-Review-Pack]].
 2026-09-10: the dirty-checkout software gate passes locally, but the current
 release remains blocked and clinical E-005 remains blocked.
 

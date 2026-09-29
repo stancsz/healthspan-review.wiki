@@ -1,71 +1,70 @@
-# Local Measurement Review Pack with AI-assisted PDF entry
+# Local Measurement Review Pack v0.1
 
-Status: active LOCAL-REVIEW-1 work; In Progress in GitHub Project #4.
-Last reviewed: 2026-09-29.
+The local-first review workflow turns a SECA TableView CSV into an auditable
+packet without uploading the source file. The visible and downloaded packet
+records the source format and measurement date, each mapped value and unit,
+observed-versus-derived provenance, unmapped rows, unit warnings, derivations,
+and the remaining minimum-viable-vector inputs.
 
-## Current use
+The packet does not calculate an FI from a SECA scan alone. It displays null
+numerator and denominator fields until the existing MVV-gated assessment path
+is completed, and explains that missing FI items are excluded rather than
+imputed. When two dated scans exist, deltas are descriptive matched-label
+equipment measurements only. They are not evidence of improved health or an
+action effect.
 
-The clinician workspace is a research and wellness measurement review tool. It
-keeps the original PDF in the browser and can read selectable text or render
-scanned pages with bundled PDF.js. The user must review the external-processing
-notice and confirm the PDF is de-identified before the browser sends bounded
-page text and images to the same-origin MiniMax-M3 function on Vercel.
+Users can download deterministic JSON or print the packet locally. The packet
+does not contain the raw CSV or a patient identifier. It is for research and
+wellness measurement review only, with no diagnosis, treatment advice, or
+validated biological/system age. E-005 remains blocked.
 
-The model returns candidates in the existing 35-field schema. Each candidate
-retains its source page, nearby evidence, printed value/unit/date, normalized
-value, and validation state. The candidate is not a record value until the user
-checks and confirms it. The accepted value and PDF provenance remain in the
-browser review and local JSON packet; the app does not store the document or
-extracted content.
+This implementation prepares the frozen workflow surface for the five-user IR1
+comparison in `docs/CLINICIAN_WORKFLOW_STUDY.md`. No participant sessions or
+real-user results have been completed.
 
-## Privacy and limits
+## Clinician-flow interaction prototype, 2026-09-19
 
-- Never submit direct identifiers or material you are not authorized to share.
-  This app does not guarantee automatic de-identification.
-- The selected page text and rendered images are sent through Vercel to
-  MiniMax after consent. MiniMax's [API privacy policy](https://platform.minimax.io/protocol/privacy-policy)
-  governs provider handling and retention.
-- The MiniMax API key is a sensitive server-side Vercel environment variable.
-  It is not sent to the browser.
-- The endpoint enforces same-origin checks, 12 MB source limit, 8-page maximum,
-  request size limits, canonical field validation, and a Vercel Firewall limit
-  of 5 POST requests per minute per IP.
-- This is not an authenticated or governed patient-data service. Clinical use
-  remains forbidden; E-005, patient-data governance, and IR1 remain open.
+An owner-private interaction prototype tests one end-user sequence: clinicians
+start with a synthetic measurement ledger, inspect units, provenance and a
+missing-input warning, read the FI numerator/denominator caveat, then request a
+clinician-edited documentation draft. Its AI endpoint accepts only the fixed
+synthetic demo record and rejects every other payload. It is not a
+patient-data service, clinical deployment, usability study, or evidence of
+clinical utility. The five-user IR1 comparison remains required.
 
-## Deployment and verification
+## PDF entry extension
 
-The new Vercel project is live at
-[healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/).
-Current production deployment is `dpl_3w1E8orAprPUKZc2cV2MRoLGBqYZ` (Ready).
-Live synthetic selectable-text and scanned-image PDFs each returned three
-page-cited normalized candidates after consent. The live no-consent API path
-returned HTTP 400. The existing 35/35 synthetic sample still loads, and `/`,
-`/workbench`, and `/manual` return the workspace.
-
-The requested `healthspan-review.vercel.app` alias is already in use; Vercel
-rejected assignment, and its existing deployment remains intact. The live
+The active LOCAL-REVIEW-1 contract now adds optional AI extraction from PDFs
+into the same canonical 35-field review. The PDF stays in the browser; after a
+per-file notice and de-identification confirmation, bounded text and rendered
+page images are sent to an external AI service for processing. The workbench
+links to the service privacy policy without naming implementation providers.
+This is external processing, not a local-only path. AI results remain
+page-cited candidates and require deterministic validation plus individual
+human confirmation before entering the record. The new Vercel project is live
+at `healthspan-review-gules.vercel.app`; selectable and scanned synthetic PDFs
+both returned source-cited candidates through the live function. The live
 workbench completed local inspection, consent, candidate review, page preview,
-edit/confirm, and packet export for selectable input; scanned input returned
-the same candidates and rendered page preview. Malformed, encrypted, and
-oversized PDFs were rejected locally. A live multi-value PDF verified supported
-glucose, creatinine, and albumin conversions, same-date conflict flags and
-exclusive user choice, and packet provenance for printed and normalized
-values. The live API also flags an ambiguous printed date and preserves its raw
-form; deterministic tests cover equivalent duplicates, corrected-date
-regrouping, atomic apply, and blank/invalid value handling. The latest live API
-request returned equivalent converted glucose sources as duplicates and
-flagged/preserved the ambiguous HbA1c date. The deployed workbench and review
-helper return HTTP 200. The focused suite passes 49 tests and the canonical
-verifier passes all 20 checks with E-005 blocked. The live browser completed
-date correction with warning removal, edited-value conflict recomputation,
-human confirmation, and packet-ready state. The app reported local download
-completion, but browser integration did not expose JSON bytes for independent
-readback.
-
-See the [active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md),
-[roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md),
-and [Project #4](https://github.com/users/stancsz/projects/4/views/1) for current
-acceptance state. Software and synthetic checks do not establish clinical
-validity, intended-user value, patient-data governance, or production clinical
-readiness.
+edit/confirm, and packet export for selectable input; the scanned path also
+returned candidates and a rendered page preview. A live multi-value case
+verified supported glucose, creatinine, and albumin conversions, same-date
+conflict marking and exclusive user choice, with both printed and normalized
+values preserved in the export. Malformed, encrypted, and oversized PDFs were
+rejected locally. Vercel rejected assignment of the
+requested `healthspan-review.vercel.app` alias because it is already in use, so
+the existing deployment remains intact. Deterministic tests cover equivalent
+duplicates and ambiguous dates, and the live API flags an ambiguous printed
+date. The current worktree also recomputes duplicate/conflict groups after
+date edits, prepares selected entries transactionally, and excludes blank or
+invalid edits from duplicate warnings; 49 focused Node tests and all 20
+canonical checks pass, with E-005 blocked. These safeguards are live in Ready
+deployment `dpl_7VyvTuSJsRe2hqsxvTXgKY3VwyES`; the workbench and helper assets
+return 200. A synthetic live API request returned equivalent converted glucose
+sources as duplicates and flagged/preserved the ambiguous HbA1c date. The live
+browser completed extraction, date correction with warning removal,
+edited-value conflict recomputation, human confirmation, and packet-ready
+status. A read-only parse of the 15,281-byte downloaded JSON packet confirmed
+the corrected and printed HbA1c dates, confirmed measurement provenance, and
+absence of PDF/image payloads. Exact-hostname assignment remains open. This feature does not
+establish patient-data governance, intended-user value, clinical validity, or
+E-005 approval.
