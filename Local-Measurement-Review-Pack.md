@@ -1,4 +1,7 @@
-# Local Measurement Review Pack v0.1
+# Local Measurement Review Pack with AI-assisted PDF entry
+
+Status: active LOCAL-REVIEW-1 work; In Progress in GitHub Project #4.
+Last reviewed: 2026-09-29.
 
 The local-first review workflow turns a SECA TableView CSV into an auditable
 packet without uploading the source file. The visible and downloaded packet
@@ -58,13 +61,15 @@ date. The current worktree also recomputes duplicate/conflict groups after
 date edits, prepares selected entries transactionally, and excludes blank or
 invalid edits from duplicate warnings; 49 focused Node tests and all 20
 canonical checks pass, with E-005 blocked. These safeguards are live in Ready
-deployment `dpl_7VyvTuSJsRe2hqsxvTXgKY3VwyES`; the workbench and helper assets
+deployment `dpl_1ouEib2kDnGuxcG4amcGyxeY7Gjb`; the workbench and helper assets
 return 200. A synthetic live API request returned equivalent converted glucose
 sources as duplicates and flagged/preserved the ambiguous HbA1c date. The live
 browser completed extraction, date correction with warning removal,
 edited-value conflict recomputation, human confirmation, and packet-ready
 status. A read-only parse of the 15,281-byte downloaded JSON packet confirmed
 the corrected and printed HbA1c dates, confirmed measurement provenance, and
-absence of PDF/image payloads. Exact-hostname assignment remains open. This feature does not
-establish patient-data governance, intended-user value, clinical validity, or
-E-005 approval.
+absence of PDF/image payloads. A live browser visual check also confirmed the
+provider-generic processing notice and no horizontal overflow after hiding the
+clinical CSV file input. Exact-hostname assignment remains open. This
+feature does not establish patient-data governance, intended-user value,
+clinical validity, or E-005 approval.
