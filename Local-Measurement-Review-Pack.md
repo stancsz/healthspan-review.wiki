@@ -1,0 +1,57 @@
+# Local Measurement Review Pack with AI-assisted PDF entry
+
+Status: active LOCAL-REVIEW-1 work; In Progress in GitHub Project #4.
+Last reviewed: 2026-09-28.
+
+## Current use
+
+The clinician workspace is a research and wellness measurement review tool. It
+keeps the original PDF in the browser and can read selectable text or render
+scanned pages with bundled PDF.js. The user must review the external-processing
+notice and confirm the PDF is de-identified before the browser sends bounded
+page text and images to the same-origin MiniMax-M3 function on Vercel.
+
+The model returns candidates in the existing 35-field schema. Each candidate
+retains its source page, nearby evidence, printed value/unit/date, normalized
+value, and validation state. The candidate is not a record value until the user
+checks and confirms it. The accepted value and PDF provenance remain in the
+browser review and local JSON packet; the app does not store the document or
+extracted content.
+
+## Privacy and limits
+
+- Never submit direct identifiers or material you are not authorized to share.
+  This app does not guarantee automatic de-identification.
+- The selected page text and rendered images are sent through Vercel to
+  MiniMax after consent. MiniMax's [API privacy policy](https://platform.minimax.io/protocol/privacy-policy)
+  governs provider handling and retention.
+- The MiniMax API key is a sensitive server-side Vercel environment variable.
+  It is not sent to the browser.
+- The endpoint enforces same-origin checks, 12 MB source limit, 8-page maximum,
+  request size limits, canonical field validation, and a Vercel Firewall limit
+  of 5 POST requests per minute per IP.
+- This is not an authenticated or governed patient-data service. Clinical use
+  remains forbidden; E-005, patient-data governance, and IR1 remain open.
+
+## Deployment and verification
+
+The new Vercel project is live at
+[healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/).
+Live synthetic selectable-text and scanned-image PDFs each returned three
+page-cited normalized candidates after consent. The live no-consent API path
+returned HTTP 400. The existing 35/35 synthetic sample still loads, and `/`,
+`/workbench`, and `/manual` return the workspace.
+
+The requested `healthspan-review.vercel.app` hostname already serves a different
+live Vercel deployment outside the connected account's visible project list.
+It was not overwritten. Assign the requested hostname only after that existing
+deployment is transferred or released by its owner. The actual workbench file
+picker-to-confirmation-to-export path, malformed/encrypted input cases, and
+conflicting-value review still need complete browser verification.
+
+See the [active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md),
+[roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md),
+and [Project #4](https://github.com/users/stancsz/projects/4/views/1) for current
+acceptance state. Software and synthetic checks do not establish clinical
+validity, intended-user value, patient-data governance, or production clinical
+readiness.

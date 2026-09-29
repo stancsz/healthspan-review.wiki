@@ -1,6 +1,6 @@
 # Operations and Safety
 
-> Current review, 2026-09-10: research prototype. Latest release verification and Pages failed; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
+> Current review, 2026-09-28: research-use-only prototype. LOCAL-REVIEW-1's optional PDF feature is deployed at [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/). Exact hostname assignment, full app-level PDF UI verification, patient-data governance, IR1, and E-005 remain open.
 
 The detailed runbook is
 [`docs/OPERATIONS.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/OPERATIONS.md).
@@ -18,10 +18,21 @@ The detailed runbook is
 
 ## Privacy
 
-SECA files and assessment payloads stay local unless an independently reviewed
-deployment explicitly handles them. Do not log request bodies, filenames, raw
-measurements, identifiers, credentials, or free-text notes. Public Pages uses
-synthetic fixtures only.
+SECA and clinical CSV files remain in the browser. The optional PDF AI feature
+also keeps the source PDF in the browser, but after disclosure and explicit
+per-file de-identification confirmation it sends bounded extracted text and
+rendered page images through Vercel to MiniMax. The app does not persist PDF
+content. Do not send direct identifiers or documents without authorization;
+the app cannot guarantee automatic de-identification. MiniMax's API privacy
+policy governs provider processing and retention. The MiniMax key is held only
+in a sensitive server-side Vercel environment variable.
+
+The PDF endpoint validates same-origin requests, limits source size/pages and
+request size, validates canonical fields, and uses a Vercel Firewall rate limit
+of five POST requests per minute per IP. This is an abuse/cost control, not user
+authentication or patient-data governance. Application code must never log
+request or response bodies, filenames, raw measurements, identifiers,
+credentials, or free-text notes.
 
 ## Monitoring and rollback
 
@@ -39,4 +50,5 @@ smoke, and only then restores traffic.
 
 The wellness report gives reference ranges and conservative discussion prompts.
 It does not estimate action effects or promise changes in biological age,
-lifespan, diagnosis, treatment, or clinical outcome.
+lifespan, diagnosis, treatment, or clinical outcome. PDF extraction proposes
+measurements; it does not assess a patient's health.

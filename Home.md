@@ -1,6 +1,6 @@
 # Frailty Engine
 
-> Current review, 2026-09-11: research prototype. The local software gate passes 20/20 checks with 176 Python and 28 Node tests, but the latest remote release verification and Pages identity remain unreconciled; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. See [[Release-Verification-2026-09-10]] for retained historical evidence and its limits. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
+> Current review, 2026-09-28: research-use-only prototype. LOCAL-REVIEW-1 adds optional, consent-gated PDF extraction to the 35-field browser review. The new Vercel project is live at [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/). The requested `healthspan-review.vercel.app` remains attached to a different live Vercel deployment outside the connected account's project list and was not overwritten. Full app-level PDF picker-to-export verification and exact-hostname assignment remain open; E-005 and IR1 remain blocked.
 
 The Frailty Engine is a research-use-only Python package and agent skill for a
 deterministic deficit-accumulation score, BIA calibration plumbing, and an
@@ -14,10 +14,12 @@ age-equivalent healthspan readout.
   production-usable client integration.
 - [[Evidence and Validation]] — what is verified, what is synthetic, and what
   still requires external clinical review.
+- [[Local-Measurement-Review-Pack]] — PDF-assisted measurement entry,
+  deployment state, and privacy/acceptance boundary.
 - [[System-Specific Age Report]] — the target system-by-system report shape,
   measurement map, terminology, and numeric-age evidence gate.
 - [[Operations and Safety]] — serving, readiness, privacy, rollback, and the
-  SECA handoff boundary.
+  SECA/PDF handoff boundaries.
 - [[Research Report]] — the clinician-first measurement-review narrative,
   evidence ledger, limitations, readiness gates, and practical usage.
 - [[Comparison Integrity]] — how item coverage and provenance prevent an
@@ -29,21 +31,19 @@ age-equivalent healthspan readout.
 
 ## Important status
 
-The software verification surface is substantial, but `E-005` remains blocked.
-There is no approved external cohort, clinically approved cutoff/reference
-panel, validated uncertainty package, or human production-model approval in
-this repository. The built-in predictor and BIA panel are development fixtures.
-
-Do not use this project for diagnosis, treatment decisions, lifespan or
-mortality prediction, or real-person clinical decisions.
+`E-005` remains blocked. There is no approved external cohort, clinically
+approved cutoff/reference panel, validated uncertainty package, or human
+production-model approval in this repository. Do not use this project for
+diagnosis, treatment decisions, lifespan or mortality prediction, or real-person
+clinical decisions.
 
 The repository source of truth is on
 [GitHub](https://github.com/stancsz/healthspan-review).
 
 ## Product direction
 
-- [[North Star|North-Star]]: clinician-first measurement review, success targets, and decision principles.
-
+- [[North Star|North-Star]]: clinician-first measurement review, success
+targets, and decision principles.
 
 ## Active execution goal
 
@@ -51,5 +51,6 @@ The repository source of truth is on
 VALUE-TOKEN-1 is completed as a bounded measurement apparatus; its receipt
 verifies mechanics only and reports real paired runs as unavailable.
 
-The [2026-09-11 work log](021-work-log-2026-09-11) records the completed
-engineering changes and fresh verification receipt.
+The [2026-09-11 work log](021-work-log-2026-09-11) records earlier engineering
+changes and verification evidence; the active contract/roadmap contain newer
+PDF and deployment state.

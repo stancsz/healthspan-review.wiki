@@ -62,3 +62,8 @@ homeostatic deviation, data quality, uncertainty state, reference-panel state,
 and a range-based wellness report. The development response is not a lifespan,
 mortality, diagnostic, or treatment-effect prediction. A numeric uncertainty
 interval is withheld unless an approved predictor supplies validated uncertainty.
+## Deployed clinician workspace
+
+The Vercel-hosted [clinician measurement review workspace](https://healthspan-review-gules.vercel.app/) includes the existing local CSV/manual paths and optional MiniMax-assisted PDF entry. The source PDF is inspected in the browser; after disclosure and explicit consent, selected text and page images are sent to MiniMax. Review each value and source citation before confirming it into the local review packet. See [[Local-Measurement-Review-Pack]] for limits and current acceptance status.
+
+The PDF workflow requires a de-identified document. Do not use patient-identifying material; this app is not a governed clinical data service. The Vercel function needs a server-side `MINIMAX_API_KEY`. A current deployment uses an IP rate limit; it still does not authenticate users or establish clinical readiness.

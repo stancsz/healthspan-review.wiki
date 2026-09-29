@@ -1,4 +1,12 @@
 # Production roadmap
+2026-09-28 LOCAL-REVIEW-1 update: the MiniMax PDF feature is deployed at
+[healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/).
+Live selectable-text and scanned-image PDFs returned page-cited candidates
+after consent. The requested `healthspan-review.vercel.app` remains attached
+to a different live Vercel deployment outside the connected account's visible
+projects and was not overwritten. Full app-level PDF picker-to-confirmation-
+to-export verification and malformed/conflicting PDF cases remain open; E-005
+and IR1 remain blocked. See [[Local-Measurement-Review-Pack]].
 
 2026-09-10: the dirty-checkout software gate passes locally, but the current
 release remains blocked and clinical E-005 remains blocked.
