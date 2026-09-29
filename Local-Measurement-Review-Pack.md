@@ -1,7 +1,7 @@
 # Local Measurement Review Pack with AI-assisted PDF entry
 
 Status: active LOCAL-REVIEW-1 work; In Progress in GitHub Project #4.
-Last reviewed: 2026-09-28.
+Last reviewed: 2026-09-29.
 
 ## Current use
 
@@ -37,7 +37,7 @@ extracted content.
 
 The new Vercel project is live at
 [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/).
-Current production deployment is `dpl_DQ36ygdcXJDJDufQ4JK46UzpuSff` (Ready).
+Current production deployment is `dpl_3w1E8orAprPUKZc2cV2MRoLGBqYZ` (Ready).
 Live synthetic selectable-text and scanned-image PDFs each returned three
 page-cited normalized candidates after consent. The live no-consent API path
 returned HTTP 400. The existing 35/35 synthetic sample still loads, and `/`,
@@ -56,9 +56,12 @@ form; deterministic tests cover equivalent duplicates, corrected-date
 regrouping, atomic apply, and blank/invalid value handling. The latest live API
 request returned equivalent converted glucose sources as duplicates and
 flagged/preserved the ambiguous HbA1c date. The deployed workbench and review
-helper return HTTP 200. The focused suite passes 48 tests and the canonical
-verifier passes all 20 checks with E-005 blocked. Full browser date-correction-
-to-export verification remains open.
+helper return HTTP 200. The focused suite passes 49 tests and the canonical
+verifier passes all 20 checks with E-005 blocked. The live browser completed
+date correction with warning removal, edited-value conflict recomputation,
+human confirmation, and packet-ready state. The app reported local download
+completion, but browser integration did not expose JSON bytes for independent
+readback.
 
 See the [active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md),
 [roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md),
