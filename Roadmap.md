@@ -1,17 +1,21 @@
 # Production roadmap
 2026-09-29 LOCAL-REVIEW-1 update: the MiniMax PDF feature is deployed at
 [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/).
+Latest production deployment: `dpl_DQ36ygdcXJDJDufQ4JK46UzpuSff` (Ready).
 Live selectable-text and scanned-image PDFs completed candidate review, source
 preview, edit/confirmation, and packet export; malformed, encrypted, and
 oversized files were rejected locally. Multi-value live verification confirmed
 supported unit conversions and explicit same-date conflict selection; export
 retained printed and normalized values with provenance. The live API flags and
 preserves an ambiguous date; deterministic tests cover duplicate classification
-and date-correction guards. Full browser correction-to-export evidence remains
-open. Vercel rejected assignment of
-`healthspan-review.vercel.app` because the alias is already in use; the existing
-deployment remains intact. Exact-hostname assignment, E-005, and IR1 remain
-open. See [[Local-Measurement-Review-Pack]].
+and date-correction guards. The current production API also returned equivalent
+converted glucose candidates as duplicates and flagged/preserved an ambiguous
+HbA1c date. The deployed workbench and review-helper assets return HTTP 200. The
+focused local suite passes 48 tests and the canonical verifier passes 20/20
+with E-005 blocked. Full browser correction-to-export evidence remains open.
+Vercel rejected assignment of `healthspan-review.vercel.app` because the alias
+is in use by another page outside the accessible team. Exact-hostname
+assignment, E-005, and IR1 remain open. See [[Local-Measurement-Review-Pack]].
 
 2026-09-10: the dirty-checkout software gate passes locally, but the current
 release remains blocked and clinical E-005 remains blocked.

@@ -37,6 +37,7 @@ extracted content.
 
 The new Vercel project is live at
 [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/).
+Current production deployment is `dpl_DQ36ygdcXJDJDufQ4JK46UzpuSff` (Ready).
 Live synthetic selectable-text and scanned-image PDFs each returned three
 page-cited normalized candidates after consent. The live no-consent API path
 returned HTTP 400. The existing 35/35 synthetic sample still loads, and `/`,
@@ -51,8 +52,13 @@ oversized PDFs were rejected locally. A live multi-value PDF verified supported
 glucose, creatinine, and albumin conversions, same-date conflict flags and
 exclusive user choice, and packet provenance for printed and normalized
 values. The live API also flags an ambiguous printed date and preserves its raw
-form; deterministic tests cover equivalent duplicates and date-correction
-guards. Full browser date-correction-to-export verification remains open.
+form; deterministic tests cover equivalent duplicates, corrected-date
+regrouping, atomic apply, and blank/invalid value handling. The latest live API
+request returned equivalent converted glucose sources as duplicates and
+flagged/preserved the ambiguous HbA1c date. The deployed workbench and review
+helper return HTTP 200. The focused suite passes 48 tests and the canonical
+verifier passes all 20 checks with E-005 blocked. Full browser date-correction-
+to-export verification remains open.
 
 See the [active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md),
 [roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md),
