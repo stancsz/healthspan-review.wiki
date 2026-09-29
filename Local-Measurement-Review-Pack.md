@@ -42,12 +42,13 @@ page-cited normalized candidates after consent. The live no-consent API path
 returned HTTP 400. The existing 35/35 synthetic sample still loads, and `/`,
 `/workbench`, and `/manual` return the workspace.
 
-The requested `healthspan-review.vercel.app` hostname already serves a different
-live Vercel deployment outside the connected account's visible project list.
-It was not overwritten. Assign the requested hostname only after that existing
-deployment is transferred or released by its owner. The actual workbench file
-picker-to-confirmation-to-export path, malformed/encrypted input cases, and
-conflicting-value review still need complete browser verification.
+The requested `healthspan-review.vercel.app` alias is already in use; Vercel
+rejected assignment, and its existing deployment remains intact. The live
+workbench completed local inspection, consent, candidate review, page preview,
+edit/confirm, and packet export for selectable input; scanned input returned
+the same candidates and rendered page preview. Malformed, encrypted, and
+oversized PDFs were rejected locally. Duplicate/ambiguous/conflicting
+candidates and unit conversion remain open.
 
 See the [active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md),
 [roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md),

@@ -1,6 +1,6 @@
 # Frailty Engine
 
-> Current review, 2026-09-28: research-use-only prototype. LOCAL-REVIEW-1 adds optional, consent-gated PDF extraction to the 35-field browser review. The new Vercel project is live at [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/). The requested `healthspan-review.vercel.app` remains attached to a different live Vercel deployment outside the connected account's project list and was not overwritten. Full app-level PDF picker-to-export verification and exact-hostname assignment remain open; E-005 and IR1 remain blocked.
+> Current review, 2026-09-29: research-use-only prototype. LOCAL-REVIEW-1 adds optional, consent-gated PDF extraction to the 35-field browser review. The live project is at [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/). The selectable and scanned PDF workflows have been exercised through source preview, candidate edit/confirmation, and packet export; malformed, encrypted, and oversized PDFs were rejected locally. Vercel reports that the requested `healthspan-review.vercel.app` alias is already in use, and its existing deployment remains intact. Exact-hostname assignment and conflict/ambiguity handling remain open; E-005 and IR1 remain blocked.
 
 The Frailty Engine is a research-use-only Python package and agent skill for a
 deterministic deficit-accumulation score, BIA calibration plumbing, and an
