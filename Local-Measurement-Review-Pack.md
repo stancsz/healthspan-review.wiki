@@ -47,8 +47,10 @@ rejected assignment, and its existing deployment remains intact. The live
 workbench completed local inspection, consent, candidate review, page preview,
 edit/confirm, and packet export for selectable input; scanned input returned
 the same candidates and rendered page preview. Malformed, encrypted, and
-oversized PDFs were rejected locally. Duplicate/ambiguous/conflicting
-candidates and unit conversion remain open.
+oversized PDFs were rejected locally. A live multi-value PDF verified supported
+glucose, creatinine, and albumin conversions, same-date conflict flags and
+exclusive user choice, and packet provenance for printed and normalized
+values. Equivalent duplicate candidates and ambiguous/non-ISO dates remain open.
 
 See the [active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md),
 [roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md),

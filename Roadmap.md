@@ -3,8 +3,10 @@
 [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/).
 Live selectable-text and scanned-image PDFs completed candidate review, source
 preview, edit/confirmation, and packet export; malformed, encrypted, and
-oversized files were rejected locally. Duplicate/ambiguous/conflicting
-candidates and unit conversion remain open. Vercel rejected assignment of
+oversized files were rejected locally. Multi-value live verification confirmed
+supported unit conversions and explicit same-date conflict selection; export
+retained printed and normalized values with provenance. Equivalent duplicate
+and ambiguous/non-ISO date handling remain open. Vercel rejected assignment of
 `healthspan-review.vercel.app` because the alias is already in use; the existing
 deployment remains intact. Exact-hostname assignment, E-005, and IR1 remain
 open. See [[Local-Measurement-Review-Pack]].

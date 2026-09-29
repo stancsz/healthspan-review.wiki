@@ -1,6 +1,6 @@
 # Operations and Safety
 
-> Current review, 2026-09-29: research-use-only prototype. LOCAL-REVIEW-1's optional PDF feature is deployed at [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/). The live selectable/scanned file-to-packet workflow and malformed, encrypted, and oversized input rejection are verified with synthetic data. The requested exact alias is already in use and Vercel rejected assignment. Duplicate/conflicting/ambiguous candidate handling, exact hostname, patient-data governance, IR1, and E-005 remain open.
+> Current review, 2026-09-29: research-use-only prototype. LOCAL-REVIEW-1's optional PDF feature is deployed at [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/). The live selectable/scanned/multi-value file-to-packet workflow and malformed, encrypted, and oversized input rejection are verified with synthetic data. Supported glucose/creatinine/albumin conversion and explicit same-date conflict choice passed. The requested exact alias is already in use and Vercel rejected assignment. Equivalent duplicates, ambiguous dates, exact hostname, patient-data governance, IR1, and E-005 remain open.
 
 The detailed runbook is
 [`docs/OPERATIONS.md`](https://github.com/stancsz/healthspan-review/blob/main/docs/OPERATIONS.md).
