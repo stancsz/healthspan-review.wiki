@@ -1,7 +1,7 @@
 # Local Measurement Review Pack with AI-assisted PDF entry
 
 Status: active LOCAL-REVIEW-1 work; In Progress in GitHub Project #4.
-Last reviewed: 2026-09-30.
+Last reviewed: 2026-09-29.
 
 The local-first review workflow turns a SECA TableView CSV into an auditable
 packet without uploading the source file. The visible and downloaded packet
@@ -76,7 +76,7 @@ clinical validity, or E-005 approval.
 
 ### PDF page capacity, 2026-09-29
 
-The source file limit is now 24 pages and 12 MiB. The browser sends at most six
+At this historical checkpoint, the source file limit was 24 pages and 12 MiB. The browser sent at most six
 pages per sequential request, preflights each UTF-8 request size, retains
 full-resolution source-page previews locally, and keeps each candidate's
 original PDF page citation. A synthetic 24-page production API run completed
@@ -97,17 +97,36 @@ gate. The full local Node suite passes 56/56 and the canonical verifier passes
 existing manual Vercel deployment is independent of this source checkpoint;
 the Vercel project has no connected Git repository. Source publication does
 not close the 24-page browser-flow gap, the IR1 comparison, or E-005.
+Remote CI at `74e91af` omitted the `data` extra. The dependency repair at
+`f56dba8` exposed workstation-specific raw-file paths in six receipt tests.
+Portable synthetic builder checks now always run; three exact raw-data
+comparisons require `HEALTHSPAN_NHANES_DATA_ROOT` and explicitly skip if their
+external files are absent. Scientific receipts are unchanged; those skips
+are not evidence of exact raw-data regeneration.
 
-### Remote CI follow-up, 2026-09-30
+### 50-page capacity acceptance, 2026-09-30
 
-The first remote runs at documentation commit `74e91af` failed at Python test
-collection because CI omitted the declared `data` extra needed by pandas receipt
-tests. CI repair commit `f56dba8` added that extra. Its remote verification run
-[`36737451552`](https://github.com/stancsz/healthspan-review/actions/runs/36737451552)
-then failed on Linux and Windows: NHANES receipt tests could not find their
-expected XPT inputs in the runner temporary directories, so the later PDF and
-workbench checks did not run. The Pages run
-[`36737451472`](https://github.com/stancsz/healthspan-review/actions/runs/36737451472)
-failed at its verification step and skipped deployment. The three affected
-receipt modules passed six tests locally, but this does not establish a remote
-pass. Repairing and rerunning these gates remains open.
+The current limit is 50 pages / 12 MiB, sent in nine six-page-or-smaller
+batches with at least 12.2 seconds between request starts. Throttling permits
+two automatic retries, honors Retry-After across manual restarts, and limits
+automatic waits to 120 seconds. Consent withdrawal, file replacement, or
+reset cancels requests and waits. Larger documents can take several minutes.
+
+Ready deployment `dpl_AtSVJq3KXqnZmmv3uxNfy9zDHNtR` completed the live synthetic
+50-page picker → consent → nine HTTP-200 batches → six cited candidates →
+page-50 preview → confirmation → JSON export workflow. Candidates retained
+source pages 1, 7, 13, 19, 49, and 50; the downloaded 15,721-byte packet retained
+three human-confirmed values from pages 1/49/50 without PDF/image payloads.
+Consent withdrawal stopped a pacing wait; a 51-page file was rejected locally
+with no POST. This supersedes the historical multi-page browser gap for this
+selectable-text fixture. Scanned-only 50-page input and live 429 recovery were
+not separately exercised. Deterministic tests cover retry/cooldown behavior.
+The prepared snapshot passes 68 Node tests, 176 Python tests with three
+external-data skips, and all 20 canonical checks. Screenshots and receipts are
+in `docs/reviews/pdf-capacity-50-2026-09-30/`. The broader goal remains active;
+IR1 participation and E-005 are unchanged.
+Published capacity code commit `c899c94` passed remote Linux/Windows verify
+`36740473800` and Pages verification/deployment `36740473857`. Ready Vercel
+deployment `dpl_9QhSvPvdDKBzpfED3b4ZkcUYsbQW` has matching Git commit metadata
+and live UI/helper hashes. `publication.json` records this publication checkpoint;
+`boundary-network.json` retains the separate cancellation/rejection observations.
