@@ -59,9 +59,9 @@ the existing deployment remains intact. Deterministic tests cover equivalent
 duplicates and ambiguous dates, and the live API flags an ambiguous printed
 date. The current worktree also recomputes duplicate/conflict groups after
 date edits, prepares selected entries transactionally, and excludes blank or
-invalid edits from duplicate warnings; 49 focused Node tests and all 20
+invalid edits from duplicate warnings; 55 Node tests and all 20
 canonical checks pass, with E-005 blocked. These safeguards are live in Ready
-deployment `dpl_1ouEib2kDnGuxcG4amcGyxeY7Gjb`; the workbench and helper assets
+deployment at `https://healthspan-review-gules.vercel.app/`; the workbench and helper assets
 return 200. A synthetic live API request returned equivalent converted glucose
 sources as duplicates and flagged/preserved the ambiguous HbA1c date. The live
 browser completed extraction, date correction with warning removal,
@@ -73,3 +73,16 @@ provider-generic processing notice and no horizontal overflow after hiding the
 clinical CSV file input. Exact-hostname assignment remains open. This
 feature does not establish patient-data governance, intended-user value,
 clinical validity, or E-005 approval.
+
+### PDF page capacity, 2026-09-29
+
+The source file limit is now 24 pages and 12 MiB. The browser sends at most six
+pages per sequential request, preflights each UTF-8 request size, retains
+full-resolution source-page previews locally, and keeps each candidate's
+original PDF page citation. A synthetic 24-page production API run completed
+four batches and returned source-cited candidates on pages 1, 7, 13, and 19;
+the same-date glucose values on pages 1 and 13 were included in cross-batch
+conflict-classification tests. The run exercised the production extraction
+endpoint directly, not the complete 24-page browser picker-to-export flow;
+that live UI sequence remains open. This change is engineering evidence only
+and does not affect E-005 or intended-use boundaries.
