@@ -1,7 +1,7 @@
 # Local Measurement Review Pack with AI-assisted PDF entry
 
 Status: active LOCAL-REVIEW-1 work; In Progress in GitHub Project #4.
-Last reviewed: 2026-09-29.
+Last reviewed: 2026-09-30.
 
 The local-first review workflow turns a SECA TableView CSV into an auditable
 packet without uploading the source file. The visible and downloaded packet
@@ -59,7 +59,7 @@ the existing deployment remains intact. Deterministic tests cover equivalent
 duplicates and ambiguous dates, and the live API flags an ambiguous printed
 date. The current worktree also recomputes duplicate/conflict groups after
 date edits, prepares selected entries transactionally, and excludes blank or
-invalid edits from duplicate warnings; 55 Node tests and all 20
+invalid edits from duplicate warnings; 56 Node tests and all 20
 canonical checks pass, with E-005 blocked. These safeguards are live in Ready
 deployment at `https://healthspan-review-gules.vercel.app/`; the workbench and helper assets
 return 200. A synthetic live API request returned equivalent converted glucose
@@ -86,3 +86,28 @@ conflict-classification tests. The run exercised the production extraction
 endpoint directly, not the complete 24-page browser picker-to-export flow;
 that live UI sequence remains open. This change is engineering evidence only
 and does not affect E-005 or intended-use boundaries.
+
+### Source publication checkpoint, 2026-09-30
+
+Feature commit `b03b5fc` includes the PDF intake source, synthetic fixtures,
+pinned upstream PDF.js/license, binary PDF handling, deployment exclusions,
+and 27 PDF/workbench checks in Linux/Windows CI and the Pages publication
+gate. The full local Node suite passes 56/56 and the canonical verifier passes
+20/20. Missing or malformed Origin headers now fail closed in source. The
+existing manual Vercel deployment is independent of this source checkpoint;
+the Vercel project has no connected Git repository. Source publication does
+not close the 24-page browser-flow gap, the IR1 comparison, or E-005.
+
+### Remote CI follow-up, 2026-09-30
+
+The first remote runs at documentation commit `74e91af` failed at Python test
+collection because CI omitted the declared `data` extra needed by pandas receipt
+tests. CI repair commit `f56dba8` added that extra. Its remote verification run
+[`36737451552`](https://github.com/stancsz/healthspan-review/actions/runs/36737451552)
+then failed on Linux and Windows: NHANES receipt tests could not find their
+expected XPT inputs in the runner temporary directories, so the later PDF and
+workbench checks did not run. The Pages run
+[`36737451472`](https://github.com/stancsz/healthspan-review/actions/runs/36737451472)
+failed at its verification step and skipped deployment. The three affected
+receipt modules passed six tests locally, but this does not establish a remote
+pass. Repairing and rerunning these gates remains open.

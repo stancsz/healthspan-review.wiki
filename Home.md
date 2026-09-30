@@ -1,6 +1,6 @@
 # Frailty Engine
 
-> Current review, 2026-09-29: research-use-only prototype. LOCAL-REVIEW-1 adds consent-gated PDF extraction to the 35-field browser review. Ready deployment `dpl_1ouEib2kDnGuxcG4amcGyxeY7Gjb` is live at [healthspan-review-gules.vercel.app](https://healthspan-review-gules.vercel.app/). Selectable, scanned, and multi-value synthetic PDFs completed candidate review and packet export; supported unit conversion and same-date conflict choice passed; malformed, encrypted, and oversized PDFs were rejected locally. The live browser completed corrected-date warning removal, conflict recomputation, human confirmation, and packet-ready export. A read-only parse of the 15,281-byte downloaded JSON confirmed corrected and printed dates, human-confirmed provenance, and no PDF/image payloads. A fresh visual check confirmed no horizontal overflow. The focused suite passes 49 tests; the canonical verifier passes 20/20 with E-005 blocked. The requested `healthspan-review.vercel.app` alias remains in use by a different Vercel deployment outside this account. Exact-hostname assignment, E-005, and IR1 remain open.
+> Current review, 2026-09-30: research-use-only prototype. LOCAL-REVIEW-1 allows consent-gated, source-cited PDF entry for files up to 24 pages / 12 MiB using sequential six-page requests. Synthetic 24-page API verification completed four batches with candidates on original pages 1, 7, 13, and 19; the full 24-page browser picker-to-export flow remains unverified (prior live interactive evidence covers single-page PDFs). Source commit `b03b5fc`, docs commit `74e91af`, and CI repair commit `f56dba8` are on `main`. Local checks: 56/56 Node tests, 20/20 canonical checks, and six tests across the three affected receipt modules. Remote verification for `f56dba8` failed because NHANES receipt tests could not find required XPT inputs; PDF checks were skipped, and the Pages verification failed before deployment (deploy job skipped). No remote pass is established. Vercel remains manually deployed with no connected Git repository, so this source checkpoint is not same-SHA live verification. IR1, patient-data governance, and E-005 remain open; the requested exact hostname remains in use.
 
 The Frailty Engine is a research-use-only Python package and agent skill for a
 deterministic deficit-accumulation score, BIA calibration plumbing, and an
@@ -16,6 +16,7 @@ age-equivalent healthspan readout.
   still requires external clinical review.
 - [[Local-Measurement-Review-Pack]] — PDF-assisted measurement entry,
   deployment state, and privacy/acceptance boundary.
+- [[Vercel Clinician Workspace|Vercel-Clinician-Workspace]] — workspace usage, PDF page limits, and deployment/source verification boundaries.
 - [[System-Specific Age Report]] — the target system-by-system report shape,
   measurement map, terminology, and numeric-age evidence gate.
 - [[Operations and Safety]] — serving, readiness, privacy, rollback, and the
