@@ -312,3 +312,14 @@ suggested clarifying the evidence library description to avoid inferring private
 retrieval architecture; that wording is now source-qualified. Application tests
 and release checks are outside this
 documentation-only refresh; no product behavior changed.
+
+October 8 synchronization closeout: the five-page Wiki refresh was published
+at Wiki commit `379a7b8` and confirmed by remote Git and public Markdown readback.
+Project #4 readback verified the same 26 items, with LOCAL-REVIEW-1 In Progress
+first, FRM-0 Done second, and FRM-1 through FRM-4 Todo in order; all six bodies
+contain the October 8 checkpoint. Priorities and dependencies remain in bodies.
+Documentation verification and root/Wiki whitespace checks passed. The proposed
+sequence and current blockers agree across GOAL, ROADMAP, Wiki and the board;
+the explicitly recorded L7/heuristic-age conflict remains unresolved. Main-source
+documentation edits remain local for review; no app deployment or new release
+verification was performed.
