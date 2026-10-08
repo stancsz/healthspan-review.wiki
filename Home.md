@@ -59,3 +59,7 @@ verifies mechanics only and reports real paired runs as unavailable.
 The [2026-09-11 work log](021-work-log-2026-09-11) records earlier engineering
 changes and verification evidence; the active contract/roadmap contain newer
 PDF and deployment state.
+
+- [Clinic Companion Preview](Clinic-Companion-Preview): local synthetic clinic workflow.
+- [Estimated Age Signals](Estimated-Age-Signals): numeric outputs withheld pending evidence.
+

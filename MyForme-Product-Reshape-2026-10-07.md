@@ -2,7 +2,7 @@
 
 Reviewed: 2026-10-07. Source baseline: `5c505e9e319f1f1dd50230fb5d6b84264e649526`.
 Refreshed: 2026-10-08 against the live public site and the same source baseline.
-Status: completed strategy study and ordered implementation proposal; no product behavior changed.
+Status: strategy study completed; local synthetic clinic companion prototype and FRM-1 age-output correction are under implementation QA.
 Author/decision integrator: Codex. Product owner: repository owner.
 Execution authority: LOCAL-REVIEW-1 remains the single active goal. The current
 research/wellness boundary and E-005 blocker remain in force.
@@ -323,3 +323,11 @@ sequence and current blockers agree across GOAL, ROADMAP, Wiki and the board;
 the explicitly recorded L7/heuristic-age conflict remains unresolved. Main-source
 documentation edits remain local for review; no app deployment or new release
 verification was performed.
+
+
+## Implementation checkpoint, 2026-10-08
+
+The local /clinic-companion prototype demonstrates measurement provenance, clinician-authored draft and approval, patient Today with check-in, and follow-up export. Approval binds to the synthetic HSR-042 revision and plan version; edit, expiry, or revocation closes patient access. The tab does not persist state and makes no network calls. The homepage and measurement workspace link to the prototype.
+
+FRM-1 removes heuristic category-age generation and caller-supplied age pass-through from browser and MCP outputs. Focused parser/workbench/MCP tests pass; independent UI QA and follow-up export readback remain in progress. E-005, intended-user value, patient hosting and clinical use are unchanged and remain open/unapproved. See [Clinic Companion Preview](Clinic-Companion-Preview) and [Estimated Age Signals](Estimated-Age-Signals).
+
