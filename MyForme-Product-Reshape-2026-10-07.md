@@ -2,7 +2,7 @@
 
 Reviewed: 2026-10-07. Source baseline: `5c505e9e319f1f1dd50230fb5d6b84264e649526`.
 Refreshed: 2026-10-08 against the live public site and the same source baseline.
-Status: strategy study completed; local synthetic clinic companion prototype and FRM-1 age-output correction are under implementation QA.
+Status: strategy study completed; FRM-1 age-output correction verified; FRM-2 synthetic clinic companion core workflow implemented and independently reviewed.
 Author/decision integrator: Codex. Product owner: repository owner.
 Execution authority: LOCAL-REVIEW-1 remains the single active goal. The current
 research/wellness boundary and E-005 blocker remain in force.
@@ -111,10 +111,10 @@ changes nor intervention-attribution claims. Source:
 | Clinic service | Browser-local review and a bounded extraction endpoint | Authentication, clinic isolation, role authorization, consent, retention/deletion, auditable approval and operations |
 | Wearables | No live connectors evidenced | One consented connector with units, timezone, freshness, gaps and disconnect/deletion behavior after workflow value is established |
 
-Source anchors: [product intent](https://github.com/stancsz/healthspan-review/blob/main/docs/product-specs/PRODUCT_INTENT.md),
-[architecture](https://github.com/stancsz/healthspan-review/blob/main/ARCHITECTURE.md), [packet implementation](https://github.com/stancsz/healthspan-review/blob/main/docs/workbench.js),
-[clinical parser](https://github.com/stancsz/healthspan-review/blob/main/docs/clinical-parser.js), and
-[active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md).
+Source anchors: [product intent](../product-specs/PRODUCT_INTENT.md),
+[architecture](../../ARCHITECTURE.md), [packet implementation](../workbench.js),
+[clinical parser](../clinical-parser.js), and
+[active contract](../../goals/active/local-measurement-review-pack/GOAL.md).
 The Python development predictor is an integration fixture, not a validated
 longevity model. It can return development numeric point estimates while
 category reports withhold ages; this differs from the browser/MCP heuristic
@@ -192,7 +192,7 @@ full EMR replacement and many device connectors are outside the first increment.
 
 ## Ordered implementation proposal
 
-The canonical status/dependency/owner table is in [ROADMAP.md](https://github.com/stancsz/healthspan-review/wiki/Roadmap).
+The canonical status/dependency/owner table is in [ROADMAP.md](../../ROADMAP.md).
 Project #4 mirrors FRM-0 through FRM-4. Role owners are proposed; named human
 owners and review dates are unassigned until explicitly accepted.
 
@@ -327,7 +327,6 @@ verification was performed.
 
 ## Implementation checkpoint, 2026-10-08
 
-The local /clinic-companion prototype demonstrates measurement provenance, clinician-authored draft and approval, patient Today with check-in, and follow-up export. Approval binds to the synthetic HSR-042 revision and plan version; edit, expiry, or revocation closes patient access. The tab does not persist state and makes no network calls. The homepage and measurement workspace link to the prototype.
+The local `/clinic-companion` prototype now demonstrates four linked views: measurement provenance, clinician-authored draft and explicit approval, patient Today with check-in, and next-visit summary/export. Approval binds to a synthetic measurement snapshot and plan version; edits and revocation close the patient view, and expired review dates are rejected. No real records are imported, no network service is called by the prototype, and the tab does not persist state.
 
-FRM-1 removes heuristic category-age generation and caller-supplied age pass-through from browser and MCP outputs. Focused parser/workbench/MCP tests pass; independent UI QA and follow-up export readback remain in progress. E-005, intended-user value, patient hosting and clinical use are unchanged and remain open/unapproved. See [Clinic Companion Preview](Clinic-Companion-Preview) and [Estimated Age Signals](Estimated-Age-Signals).
-
+The homepage and measurement workspace link to the preview. FRM-1 removes heuristic system ages and caller-supplied age pass-through from browser and MCP outputs; visible copy states the evidence gate. The Python and Node suites, canonical repository verifier, independent desktop/mobile UI QA, expiry/revocation/version checks, and synthetic JSON download readback passed. The Wiki and Project #4 were reconciled to this checkpoint. This does not advance IR1, E-005, clinical use, hosting, or paid-pilot readiness; clinic inbox, hosted service, and customer-value evidence remain open.
