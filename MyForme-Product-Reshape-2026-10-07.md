@@ -1,6 +1,7 @@
 # 026 — MyForme comparison and recommended product reshape
 
 Reviewed: 2026-10-07. Source baseline: `5c505e9e319f1f1dd50230fb5d6b84264e649526`.
+Refreshed: 2026-10-08 against the live public site and the same source baseline.
 Status: completed strategy study and ordered implementation proposal; no product behavior changed.
 Author/decision integrator: Codex. Product owner: repository owner.
 Execution authority: LOCAL-REVIEW-1 remains the single active goal. The current
@@ -40,17 +41,62 @@ wearables and follow-up through a clinic. Biological-age displays include an
 illustrative example. Its RLHF and intervention-attribution language does not
 establish model-training methods or causal effects.
 
-The [privacy policy](https://www.myforme.ai/privacy), dated March 2026, describes
+The October 7 review of the [privacy policy](https://www.myforme.ai/privacy), dated March 2026, recorded
 retained account/coaching data, AI processing of summaries by two named providers,
-and wearable integration through Vital. Deleting uploaded originals does not
+and wearable integration through Vital. This policy observation is historical:
+the October 8 web/HTTP reader returned only `Loading...`, and the hidden browser
+open timed out. The policy contents were not freshly verified. Deleting uploaded originals does not
 mean deleting structured health information; account deletion allows up to
 30 days and legal exceptions. Processor behavior was not independently tested.
 
-We directly read the rendered home, clinic, patient, methodology and privacy
-pages. Search initially returned an older homepage; several new routes failed
+At the October 7 checkpoint we directly read the rendered home, clinic, patient,
+methodology and privacy pages. Search initially returned an older homepage; several new routes failed
 in the web reader but loaded in the browser. The live clinic/methodology pages
 take precedence. We did not create an account, access the portal, submit forms,
 contact the company, inspect private implementation, or verify integrations.
+The October 8 refresh read the home, clinic, patient, methodology and FAQ pages
+through their public links; independent public HTML readback also recovered the
+clinic, patient and methodology text. Private product behavior remains unknown.
+
+### How the product and buying loop fit together
+
+Forme's public description is a clinic-supervised service:
+
+1. A clinic books a walkthrough and subscribes; staff share a clinic invite.
+2. A patient completes intake, uploads reports and optionally connects devices.
+3. Structured measurements, approved evidence and clinic protocols inform a
+   draft plan; a practitioner reviews it before the patient can see it.
+4. Approved protocol rules execute deterministically. The coach explains the
+   plan, turns goals into daily actions, answers from clinic instructions and
+   uses check-ins/device context within that scope.
+5. Progress, questions and alerts return to the practitioner; corrections
+   become clinic-specific rules. New plan versions require review.
+
+Steps 1–5 summarize the [clinic offer](https://www.myforme.ai/clinics),
+[FAQ](https://www.myforme.ai/faq) and
+[methodology](https://www.myforme.ai/how-it-works). Version review in the last
+sentence is our proposed explicit control, not a publicly verified Forme
+implementation detail. The clinic is buyer and supervisor; daily patient use
+is the engagement loop. The proposed business benefit is extending follow-up
+capacity and adherence. Neither staffing savings nor clinical outcomes have
+been independently established by this review. The FAQ says the EMR remains
+the source of care records; an equivalent companion should preserve that boundary.
+
+The evidence library is described as grounding cited recommendations; it is not evidence
+of a proprietary trained longevity model. Similarly, clinic corrections becoming
+rules do not demonstrate weight-level RLHF, online learning or causal inference.
+The public pages do not reveal private architecture, model evaluations, support
+performance, integration reliability or patient outcomes.
+
+There are material tensions in the public copy. The patient page says a
+supplement stack updates automatically, while the methodology routes medication
+and supplement changes back to the prescribing clinician. It also associates
+an LDL reduction with cardio adherence without establishing causality. Use the
+more restrictive clinician-controlled contract in our proposal; report measured
+change and reported adherence separately. Copy neither automated supplement
+changes nor intervention-attribution claims. Source:
+[patient page](https://www.myforme.ai/patients),
+[methodology](https://www.myforme.ai/how-it-works).
 
 ## Our actual starting point
 
@@ -69,6 +115,11 @@ Source anchors: [product intent](https://github.com/stancsz/healthspan-review/bl
 [architecture](https://github.com/stancsz/healthspan-review/blob/main/ARCHITECTURE.md), [packet implementation](https://github.com/stancsz/healthspan-review/blob/main/docs/workbench.js),
 [clinical parser](https://github.com/stancsz/healthspan-review/blob/main/docs/clinical-parser.js), and
 [active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md).
+The Python development predictor is an integration fixture, not a validated
+longevity model. It can return development numeric point estimates while
+category reports withhold ages; this differs from the browser/MCP heuristic
+age path described below. Anchors: `src/frailty_engine/model.py`,
+`pipeline.py`, and `body_reports.py`. No layer supplies validated age parity.
 The external AI feature extracts candidate fields; it is not a plan generator.
 The firewall is an abuse control, not patient authentication or governance.
 
@@ -106,6 +157,38 @@ conditions, permitted effect, precedence, version and reviewer. The language
 model may explain approved content; deterministic code enforces eligibility
 and state. Clinical corrections should become reviewed, scoped versioned rules,
 not silently retrain a model or change other clinics' behavior.
+
+### Product modules to build around the existing engine
+
+These are proposed boundaries, not a description of Forme's private stack or
+an implemented architecture change. Keep the measurement parser, provenance
+ledger, deterministic FI engine and PDF candidate review as the foundation.
+Build the synthetic loop locally before choosing a hosted stack.
+
+| Module / surface | Responsibility | First acceptance evidence |
+|---|---|---|
+| Measurement workspace | Existing sources and human-confirmed values become a dated snapshot; show missingness and eligible descriptive deltas | Exported values, units, dates and source references read back exactly; browser FI remains explicit |
+| Practitioner review queue | Show draft plans, changes since review, pending questions and the responsible practitioner | A draft never enters the patient view; edits, expired approval and revocation remove eligibility |
+| Plan and protocol registry | Version clinic-authored goals/actions, evidence, conditions, limits and approvals | Approval binds exact snapshot/plan/rule versions; clinic corrections remain scoped and reviewed |
+| Patient Today view | Explain current approved actions; record completion, difficulty and a question | Each check-in names its plan version; unsupported questions become a visible pending review request |
+| Next-visit summary | Join adherence reports, open questions and comparable measurements | One readable export preserves distinctions and history without inferring treatment effect |
+
+Authority should flow through deterministic checks before text generation:
+approved intended-use/safety limits → current patient-plan approval → approved
+clinic rules → reviewed defaults. This is our proposed precedence. A clinic
+rule cannot override the product's safety boundary. Conflicting rules,
+insufficient inputs, stale wearable data, expired/revoked approval or an
+unavailable service fail closed to explanation or pending practitioner review.
+The language model may draft or explain permitted content; it must not approve
+a plan, decide access, silently expand an action or activate an unreviewed clinical rule.
+
+For a future hosted version, authorization must bind clinic, user role and
+patient membership server-side; selecting a practitioner/patient tab in a
+local demo is not authentication. The minimum records are clinic membership,
+measurement snapshot, plan version, reviewed evidence/rule version, approval,
+check-in, review request and append-only audit event. Keep approval audit separate
+from clinical-model approval. Native mobile, genetics, imaging interpretation,
+full EMR replacement and many device connectors are outside the first increment.
 
 ## Ordered implementation proposal
 
@@ -150,6 +233,23 @@ their actual manual workflow. We have no measured demand, retention, staffing
 savings or unit economics. Do not promise age reversal, treatment effects,
 replacement staffing, broad integration parity or a graded clinical library we
 have not built and reviewed.
+
+The first commercial experiment should target an owner-operated longevity or
+wellness clinic already using SECA/body-composition and functional measures.
+Show a source-confirmed review, a practitioner-entered goal, a week's synthetic
+check-ins and a next-visit summary. Ask the buyer to compare it with the existing
+spreadsheet/PDF and follow-up process. Test review effort, unresolved questions,
+approval errors, repeated use and willingness to pay. Count practitioner review,
+support, inference, extraction and connector costs when testing a subscription;
+an included patient allowance does not imply unlimited affordable coaching.
+FRM-3 owns actual evidence; no recruitment or outreach is performed here.
+
+The achievable first equivalent is **workflow parity for one clinic use case**.
+Commercial service parity adds identity, clinic isolation, governed records,
+support and one reliable integration. Scientific parity requires independently
+reviewed evidence for each offered claim. A synthetic prototype proves the first
+workflow's software behavior only. Broad feature parity would hide the riskiest
+assumption: whether clinics return to this loop because it makes their work easier.
 
 ## Known contradictions and remaining evidence
 
@@ -198,3 +298,17 @@ local for review. No UI deployment or new release verification was performed.
 Tracker learning: the CLI draft-body-only edit failed with a blank-title error.
 Passing the existing title with the body succeeded; use that form for draft
 updates and verify content/status/order by readback. No item was duplicated.
+
+October 8 refresh checkpoint: reused the October 7 study and FRM items rather
+than starting a second plan. Live public pages support the core clinic loop and
+current price; privacy refresh is unavailable, so its prior observation remains
+dated. Explicitly resolved the patient-page/methodology tension in favor of
+practitioner control. Next action remains FRM-1, then the synthetic FRM-2 loop;
+the request is a strategy comparison, not execution of those implementation items.
+Independent nonauthor review on October 8 returned READY for strategy content:
+source distinctions, actual capability, module boundaries, ordered acceptance
+and alignment across the local authority documents were inspected. The reviewer
+suggested clarifying the evidence library description to avoid inferring private
+retrieval architecture; that wording is now source-qualified. Application tests
+and release checks are outside this
+documentation-only refresh; no product behavior changed.

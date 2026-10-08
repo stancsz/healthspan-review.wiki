@@ -1,5 +1,7 @@
 # Local Measurement Review Pack with AI-assisted PDF entry
 
+> 2026-10-08 strategy refresh: the same [MyForme study](https://github.com/stancsz/healthspan-review/wiki/MyForme-Product-Reshape-2026-10-07) now specifies the clinic buying loop, proposed modules, approval/rule precedence and narrow commercial experiment. Independent strategy review is READY; implementation is unchanged. FRM-1 through FRM-4 remain Todo, LOCAL-REVIEW-1 remains active and E-005 blocked. The prior privacy-policy observation was not freshly verified. Patient hosting/coaching and clinical/commercial readiness remain unapproved or unverified.
+
 > 2026-10-07 strategy checkpoint: [MyForme comparison and clinic-companion proposal](https://github.com/stancsz/healthspan-review/wiki/MyForme-Product-Reshape-2026-10-07) is complete for planning only. FRM-1 through FRM-4 remain Todo: repair unsupported heuristic-age output, prototype a synthetic approved-plan/check-in loop, obtain actual workflow-value evidence, then review hosted governance and later one wearable connector. LOCAL-REVIEW-1 remains active and E-005 blocked. Existing heuristic system ages contradict the governing withholding policy; browser FI is not computed. Code is unchanged. Patient coaching/hosting is not approved, and no clinical/commercial readiness is established. See [the ordered roadmap](https://github.com/stancsz/healthspan-review/wiki/Roadmap).
 
 Status: active LOCAL-REVIEW-1 work; In Progress in GitHub Project #4.

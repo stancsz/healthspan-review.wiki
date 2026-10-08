@@ -9,6 +9,11 @@ software check is green.
 
 ### MyForme product reshape proposal, 2026-10-07
 
+Refreshed 2026-10-08: retain the same ordered items. The study now specifies
+the buying loop, proposed module boundaries and authority precedence, vendor
+copy conflicts and the narrow clinic experiment. Source/strategy refresh only;
+the privacy-policy reread remains unverified and no implementation gate advances.
+
 The [comparison and proposed clinic companion](https://github.com/stancsz/healthspan-review/wiki/MyForme-Product-Reshape-2026-10-07)
 connects measurement review to clinician-owned wellness plans, bounded patient
 follow-through and next-visit review. This is a planning deliverable; no new
@@ -18,9 +23,9 @@ roles below are unassigned. The existing IR gates and study thresholds remain.
 
 | Order / ID | Priority | Status | Owner role | Depends on | Exit evidence |
 |---|---|---|---|---|---|
-| 0 / FRM-0 | P1 | Complete (study only) | Codex integrator; independent reviewer | Current source and live competitor pages | Source-cited comparison and ordered proposal independently reviewed READY on 2026-10-07; local links and docs verification pass. Wiki reader mirror and Project #4 FRM-0 Done / FRM-1–4 Todo synchronized and read back at closeout. No implementation or clinical gate passed. |
+| 0 / FRM-0 | P1 | Complete (study only) | Codex integrator; independent reviewer | Current source and live competitor pages | Source-cited comparison and ordered proposal independently reviewed READY on 2026-10-07 and refreshed strategy content on 2026-10-08; docs verification passes. Wiki reader mirror and Project #4 FRM-0 Done / FRM-1–4 Todo are verified separately at synchronization closeout. No implementation or clinical gate passed. |
 | 1 / FRM-1 | P0 | Todo | Implementation owner + independent QA; steward resolves active L7 | Existing withholding policy; before FRM-2 | Unsupported numeric ages withheld across browser/manual/export/MCP; missing age stays missing; absent domain measurements cannot produce ages. Reconcile active L7 and Wiki 025; independent checks prove affected behavior. |
-| 2 / FRM-2 | P1 | Todo (proposed increment) | Implementation owner + product steward + independent QA | FRM-1; steward-approved synthetic scope | Import/review → clinician-entered plan → explicit version-bound approval → bounded synthetic check-in → follow-up export. Edit/revoke invalidates approval; unauthorized advice is withheld; packet readback passes. |
+| 2 / FRM-2 | P1 | Todo (proposed increment) | Implementation owner + product steward + independent QA | FRM-1; steward-approved synthetic scope | Import/review → clinician-entered plan → explicit version-bound approval → bounded synthetic check-in → follow-up export. Draft/edit/expired/revoked plans cannot enter the patient view; approved rules stay clinic-scoped and cannot override safety limits. Pending practitioner requests and exact snapshot/plan/check-in packet readback pass. |
 | 3 / FRM-3 | P1 | Todo | Product owner + qualified clinician reviewers | Existing IR1 package; FRM-2 for plan-loop study | Existing five-user IR1/manual comparison retained; separate preregistered plan-loop study with actual review burden, errors and scope-comprehension results. Named people/dates and pass/stop rules before sessions. |
 | 4 / FRM-4 | P2 | Todo (downstream) | Clinical/governance/security/operations owners | FRM-3 value evidence; approved scope and applicable IR6/IR7 | Permitted use, tenant isolation, authenticated roles, consent/deletion including processors, approval audit, escalation and limited-pilot review. One wearable connector only after prerequisites. E-005 remains required for age/model claims. |
 
