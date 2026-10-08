@@ -251,14 +251,15 @@ reviewed evidence for each offered claim. A synthetic prototype proves the first
 workflow's software behavior only. Broad feature parity would hide the riskiest
 assumption: whether clinics return to this loop because it makes their work easier.
 
-## Known contradictions and remaining evidence
+## Known contradictions at the October 7 study checkpoint
 
-The inspected source still emits 17 heuristic `estimated_ages` in the browser
+At the October 7 study checkpoint, the inspected source still emitted 17 heuristic `estimated_ages` in the browser
 packet. `estimateAgeSignals` substitutes age 45 when age is missing; bone, skin
 and cognitive rules have no domain adjustment fields. This contradicts the
 root goal/product-intent/architecture withholding policy. Active L7 and Wiki
 025 document the heuristic feature; they are not evidence of domain validation.
-FRM-1 is open. This documentation update does not repair runtime behavior.
+FRM-1 was open at that checkpoint; the October 8 implementation checkpoint
+below records its subsequent repair and verification.
 
 Wiki 008 retains older distribution and P0/P1 completion language; its new
 notice marks that baseline as historical. Root GOAL and ROADMAP also retain
@@ -267,10 +268,10 @@ release states as current; the latest dated publication checkpoint and active
 contract govern that slice. No full historical-document audit or new release
 verification was performed in this strategy task.
 
-All new strategy surfaces must agree that LOCAL-REVIEW-1 is active, FRM-1 through
-FRM-4 are unimplemented, intended-user value remains unverified, actual patient
-processing/coaching is not approved, and E-005 is blocked. No claim of complete
-runtime/documentation reconciliation is warranted while FRM-1 remains open.
+At that study checkpoint, FRM-1 through FRM-4 were unimplemented. Current status
+is recorded in the dated implementation checkpoint below. Intended-user value
+remains unverified, actual patient processing/coaching is not approved, and
+E-005 is blocked.
 
 ## Skill learning and acceptance record
 
@@ -313,16 +314,17 @@ retrieval architecture; that wording is now source-qualified. Application tests
 and release checks are outside this
 documentation-only refresh; no product behavior changed.
 
-October 8 synchronization closeout: the five-page Wiki refresh was published
+October 8 initial study synchronization closeout: the five-page Wiki refresh was published
 at Wiki commit `379a7b8` and confirmed by remote Git and public Markdown readback.
 Project #4 readback verified the same 26 items, with LOCAL-REVIEW-1 In Progress
 first, FRM-0 Done second, and FRM-1 through FRM-4 Todo in order; all six bodies
 contain the October 8 checkpoint. Priorities and dependencies remain in bodies.
 Documentation verification and root/Wiki whitespace checks passed. The proposed
 sequence and current blockers agree across GOAL, ROADMAP, Wiki and the board;
-the explicitly recorded L7/heuristic-age conflict remains unresolved. Main-source
-documentation edits remain local for review; no app deployment or new release
-verification was performed.
+the L7/heuristic-age conflict remained unresolved at that study synchronization
+checkpoint. The later implementation checkpoint below supersedes that status.
+Main-source documentation edits remain local for review; no app deployment or
+new release verification was performed.
 
 
 ## Implementation checkpoint, 2026-10-08
