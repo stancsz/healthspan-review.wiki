@@ -1,3 +1,5 @@
+> Current publication, 2026-10-08: [the complete research app](https://healthspan-review-gules.vercel.app/) is published and independently accepted for synthetic workflows. [Publication details](https://github.com/stancsz/healthspan-review/wiki/App-Revamp-2026-10-08) record source `55722fc`, Linux/Windows CI, Pages, Vercel asset readback, 85 app Node tests and 20 canonical checks. APP-REVAMP-1 and FRM-2 are Done for this bounded synthetic increment; LOCAL-REVIEW-1 remains active. Numeric system ages are withheld and browser FI is not computed. E-005, five-user value study, real-patient governance, exact requested hostname, native mobile keyboards and human screen-reader acceptance remain open. Older dated checkpoints below are retained history.
+
 # 026 — MyForme comparison and recommended product reshape
 
 Reviewed: 2026-10-07. Source baseline: `5c505e9e319f1f1dd50230fb5d6b84264e649526`.
@@ -111,10 +113,10 @@ changes nor intervention-attribution claims. Source:
 | Clinic service | Browser-local review and a bounded extraction endpoint | Authentication, clinic isolation, role authorization, consent, retention/deletion, auditable approval and operations |
 | Wearables | No live connectors evidenced | One consented connector with units, timezone, freshness, gaps and disconnect/deletion behavior after workflow value is established |
 
-Source anchors: [product intent](../product-specs/PRODUCT_INTENT.md),
-[architecture](../../ARCHITECTURE.md), [packet implementation](../workbench.js),
-[clinical parser](../clinical-parser.js), and
-[active contract](../../goals/active/local-measurement-review-pack/GOAL.md).
+Source anchors: [product intent](https://github.com/stancsz/healthspan-review/blob/main/docs/product-specs/PRODUCT_INTENT.md),
+[architecture](https://github.com/stancsz/healthspan-review/blob/main/ARCHITECTURE.md), [packet implementation](https://github.com/stancsz/healthspan-review/blob/main/docs/workbench.js),
+[clinical parser](https://github.com/stancsz/healthspan-review/blob/main/docs/clinical-parser.js), and
+[active contract](https://github.com/stancsz/healthspan-review/blob/main/goals/active/local-measurement-review-pack/GOAL.md).
 The Python development predictor is an integration fixture, not a validated
 longevity model. It can return development numeric point estimates while
 category reports withhold ages; this differs from the browser/MCP heuristic
@@ -192,7 +194,7 @@ full EMR replacement and many device connectors are outside the first increment.
 
 ## Ordered implementation proposal
 
-The canonical status/dependency/owner table is in [ROADMAP.md](../../ROADMAP.md).
+The canonical status/dependency/owner table is in [ROADMAP.md](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md).
 Project #4 mirrors FRM-0 through FRM-4. Role owners are proposed; named human
 owners and review dates are unassigned until explicitly accepted.
 

@@ -1,15 +1,13 @@
+> Current publication, 2026-10-08: [the complete research app](https://healthspan-review-gules.vercel.app/) is published and independently accepted for synthetic workflows. [Publication details](https://github.com/stancsz/healthspan-review/wiki/App-Revamp-2026-10-08) record source `55722fc`, Linux/Windows CI, Pages, Vercel asset readback, 85 app Node tests and 20 canonical checks. APP-REVAMP-1 and FRM-2 are Done for this bounded synthetic increment; LOCAL-REVIEW-1 remains active. Numeric system ages are withheld and browser FI is not computed. E-005, five-user value study, real-patient governance, exact requested hostname, native mobile keyboards and human screen-reader acceptance remain open. Older dated checkpoints below are retained history.
+
 # Vercel clinician workspace
-
-> 2026-10-08 strategy refresh: the same [MyForme study](https://github.com/stancsz/healthspan-review/wiki/MyForme-Product-Reshape-2026-10-07) now specifies the clinic buying loop, proposed modules, approval/rule precedence and narrow commercial experiment. Independent strategy review is READY; implementation is unchanged. FRM-1 through FRM-4 remain Todo, LOCAL-REVIEW-1 remains active and E-005 blocked. The prior privacy-policy observation was not freshly verified. Patient hosting/coaching and clinical/commercial readiness remain unapproved or unverified.
-
-> 2026-10-07 strategy checkpoint: [MyForme comparison and clinic-companion proposal](https://github.com/stancsz/healthspan-review/wiki/MyForme-Product-Reshape-2026-10-07) is complete for planning only. FRM-1 through FRM-4 remain Todo: repair unsupported heuristic-age output, prototype a synthetic approved-plan/check-in loop, obtain actual workflow-value evidence, then review hosted governance and later one wearable connector. LOCAL-REVIEW-1 remains active and E-005 blocked. Existing heuristic system ages contradict the governing withholding policy; browser FI is not computed. Code is unchanged. Patient coaching/hosting is not approved, and no clinical/commercial readiness is established. See [the ordered roadmap](https://github.com/stancsz/healthspan-review/wiki/Roadmap).
 
 ## What changed
 
 The repository now includes a focused static workspace at
-[`docs/workbench.html`](../workbench.html). `vercel.json` routes the Vercel
+[`docs/workbench.html`](https://github.com/stancsz/healthspan-review/blob/main/docs/workbench.html). `vercel.json` routes the Vercel
 root (`/`) and `/workbench` to that workspace. The original evidence showcase
-remains available at [`docs/index.html`](../index.html).
+remains available at [`docs/index.html`](https://github.com/stancsz/healthspan-review/blob/main/docs/index.html).
 
 The workspace follows the clinician's first review sequence:
 

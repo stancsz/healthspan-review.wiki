@@ -1,9 +1,11 @@
+> Current publication, 2026-10-08: [the complete research app](https://healthspan-review-gules.vercel.app/) is published and independently accepted for synthetic workflows. [Publication details](https://github.com/stancsz/healthspan-review/wiki/App-Revamp-2026-10-08) record source `55722fc`, Linux/Windows CI, Pages, Vercel asset readback, 85 app Node tests and 20 canonical checks. APP-REVAMP-1 and FRM-2 are Done for this bounded synthetic increment; LOCAL-REVIEW-1 remains active. Numeric system ages are withheld and browser FI is not computed. E-005, five-user value study, real-patient governance, exact requested hostname, native mobile keyboards and human screen-reader acceptance remain open. Older dated checkpoints below are retained history.
+
 # 008 — Product and release decisions
 
 > 2026-10-07 scope notice: the dated distribution and P0/P1 completion wording
 > below is retained historical baseline, not current release status or verified
 > private-source visibility. Root GOAL, the active LOCAL-REVIEW-1 contract and
-> ROADMAP govern current state. [The MyForme study](026-forme-product-reshape-2026-10-07.md)
+> ROADMAP govern current state. [The MyForme study](https://github.com/stancsz/healthspan-review/blob/main/docs/wiki/026-forme-product-reshape-2026-10-07.md)
 > records the proposed clinic-companion direction and the later closure of the
 > FRM-1 runtime-output conflict. E-005 remains
 > blocked; no patient service or fully reconciled release is established here.
@@ -19,7 +21,7 @@
 
 1. **Distribution:** private/proprietary for now. The repository grants no
    open-source or external-use license; external distribution requires a
-   separate written agreement. See [`LICENSE.md`](../../LICENSE.md).
+   separate written agreement. See [`LICENSE.md`](https://github.com/stancsz/healthspan-review/blob/main/LICENSE.md).
 2. **Intended use:** research and wellness/healthspan development only. The
    project is not a diagnostic device, treatment recommender, mortality
    predictor, or approved clinical decision-support system.
