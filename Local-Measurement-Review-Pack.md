@@ -3,7 +3,18 @@
 # Local Measurement Review Pack with AI-assisted PDF entry
 
 Status: active LOCAL-REVIEW-1 work; In Progress in GitHub Project #4.
-Last reviewed: 2026-09-29.
+Last reviewed: 2026-10-19.
+
+> Current report update, 2026-10-19: the current local generator produces a
+> multi-page PDF from the confirmed packet; live verification of this revision
+> is pending. It shows the full 35-field
+> profile, including missing fields, and 17 domain coverage cards with full
+> recorded/missing field lists. Supplied age and recorded sex are context only.
+> Numeric domain ages remain withheld, and age/sex-specific reference ranges
+> are marked unavailable because no approved category-specific model or panel
+> is available in this workflow. The report distinguishes supplied-field
+> presence from source verification and does not embed source documents. See
+> [[OpenCode-Measurement-Review-and-PDF]] for scope and limitations.
 
 The local-first review workflow turns a SECA TableView CSV into an auditable
 packet without uploading the source file. The visible and downloaded packet

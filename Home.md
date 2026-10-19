@@ -2,6 +2,8 @@
 
 > Current 2026-10-19: [the OpenCode file workspace](https://github.com/stancsz/healthspan-review/wiki/OpenCode-Research-File-Workspace) is live at [the production app](https://healthspan-review-gules.vercel.app/agent). CSV, PDF, screenshot, and mixed PDF/image synthetic runs passed through OpenCode, including a real browser picker, consent, and submit flow. API consent is enforced; the provider key remains server-side. Feature acceptance is READY for the documented bounded synthetic/de-identified scope. Production feature deployment `dpl_FWWst1FSjvuiEaCFvcf2RnQuS2fs`; source commits `efd678d` and `6ba8164` are pushed and Project #4 OCA-1 is Done. This does not approve patient data or clinical use.
 
+> Current report, 2026-10-19: [the downloadable measurement PDF](https://github.com/stancsz/healthspan-review/wiki/OpenCode-Measurement-Review-and-PDF) includes 17 domain coverage cards and the full 35-field profile. The requested per-domain numeric-age and age/sex reference work is tracked as BIOAGE-DOMAIN-1; no validated domain-age model or approved patient panel is currently available. The current local five-page PDF revision still needs live verification. This is not clinical validation or approval to submit identifiable health data.
+
 > Current publication, 2026-10-08: [the complete research app](https://healthspan-review-gules.vercel.app/) is published and independently accepted for synthetic workflows. [Publication details](https://github.com/stancsz/healthspan-review/wiki/App-Revamp-2026-10-08) record source `55722fc`, Linux/Windows CI, Pages, Vercel asset readback, 85 app Node tests and 20 canonical checks. APP-REVAMP-1 and FRM-2 are Done for this bounded synthetic increment; LOCAL-REVIEW-1 remains active. Numeric system ages are withheld and browser FI is not computed. E-005, five-user value study, real-patient governance, exact requested hostname, native mobile keyboards and human screen-reader acceptance remain open. Older dated checkpoints below are retained history.
 
 
@@ -25,6 +27,9 @@ age-equivalent healthspan readout.
   still requires external clinical review.
 - [[Local-Measurement-Review-Pack]] — PDF-assisted measurement entry,
   deployment state, and privacy/acceptance boundary.
+- [[OpenCode-Research-File-Workspace]] — opt-in, bounded OpenCode file analysis.
+- [[OpenCode-Measurement-Review-and-PDF]] — confirmed file measurements,
+  domain-age status, and the downloadable report.
 - [[Vercel Clinician Workspace|Vercel-Clinician-Workspace]] — workspace usage, PDF page limits, and deployment/source verification boundaries.
 - [[System-Specific Age Report]] — the target system-by-system report shape,
   measurement map, terminology, and numeric-age evidence gate.

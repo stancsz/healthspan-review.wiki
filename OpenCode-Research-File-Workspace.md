@@ -16,6 +16,8 @@ Use synthetic or de-identified material only. Do not submit identifiable health 
 
 The output may be wrong or incomplete. Check it against the source. This is research-use-only software; it is not approved for identifiable health data or clinical decisions and does not diagnose, recommend treatment, or establish a validated health measure. E-005, user-value research, patient-data governance, and clinical approval remain open.
 
+For health measurement review, confirmed values can be sent from the agent workspace into the browser-local 35-field workflow. The downloadable report and its age/reference limitations are described in [[OpenCode-Measurement-Review-and-PDF]]. Numeric domain ages are withheld; age/sex-specific reference ranges are unavailable in the current workflow.
+
 ## Verification
 
 Fourteen API tests pass. Production synthetic CSV, PDF-only, screenshot-only, and combined PDF/screenshot uploads returned useful results. The PDF's instruction-like test string was treated as untrusted data. Missing or false consent returned HTTP 400. Production feature deployment `dpl_FWWst1FSjvuiEaCFvcf2RnQuS2fs` serves the workspace. Live page/CSS/JS match source hashes and contain no OpenRouter key; a GET to the API returns 405 without key exposure. The 5 requests/minute/IP Vercel Firewall rule covers both AI POST routes.

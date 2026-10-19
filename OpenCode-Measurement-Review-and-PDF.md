@@ -1,0 +1,56 @@
+# OpenCode measurement review and PDF report
+
+The measurement workbench can send user-selected, bounded files through the
+separate OpenCode workspace after per-run consent. Only synthetic or
+de-identified information may be submitted. The agent proposes candidates;
+each value must be reviewed and confirmed before it enters the browser-local
+35-field measurement record. Unsupported or ambiguous values remain out of the
+record.
+
+## What the PDF contains
+
+The downloadable PDF is generated locally from the current review packet. It
+includes a completeness summary, selected confirmed clinical entries, the full
+canonical field table (including missing fields), source-citation information
+when available, and review limitations. The profile's recorded/missing status
+describes whether a value was supplied; it does not verify the source document.
+The source file itself is not embedded in the PDF.
+
+The domain page shows age/sex context as supplied, measurement coverage, and
+age-report status for 17 supported domains: body composition; fluid and
+cellular health; muscle; joints; bone; skin; blood; cardiovascular;
+cardiorespiratory; immune and inflammatory; brain and cognitive; metabolic;
+kidney; liver; sleep and recovery; lifestyle and function; and mental-health
+history.
+
+## Age estimates and reference ranges
+
+Numeric domain-age estimates are withheld. This workflow has no approved
+category-specific age models, uncertainty methods, and reference panels.
+Chronological age and recorded sex are context only; they are not independently
+verified or recalculated. Age/sex-specific reference ranges are labeled
+unavailable where no approved applicable panel is available. The report does
+not relabel a score, percentile, engineering threshold, or synthetic range as
+an age estimate or age-matched reference.
+
+The requested per-category numeric ages remain an open research/model task
+(`BIOAGE-DOMAIN-1`). The repository has no runnable validated category-age
+model or approved patient reference panel. Some published organ clocks require
+specialized assays that the 35-field intake does not contain; for example,
+the UK Biobank 11-organ protein clocks were trained on 2,916 Olink
+measurements in 44,526 participants. A whole-body blood clock cannot be
+renamed as a joint, kidney, liver, or other domain age. Unsupported outputs
+will remain null until the model, matched reference cohort, uncertainty,
+external validation, subgroup support, and approvals are in place.
+
+The current local report generator produces five pages for a complete
+35-field/17-domain packet. The deployed two-page PDF is older acceptance
+evidence and does not verify this local revision. Live PDF readback and visual
+review are still required before this report revision is accepted.
+
+This feature is for research and wellness measurement review only. It does not
+diagnose, recommend treatment, or establish clinical readiness. E-005,
+patient-data governance, and user-value research remain open. See
+[[System-Specific Age Report]] for the evidence and output contract.
+
+Research references: [UK Biobank organ-specific plasma proteomics clocks](https://pmc.ncbi.nlm.nih.gov/articles/PMC11195058/) and [BioAge methods for published whole-body aging algorithms](https://pmc.ncbi.nlm.nih.gov/articles/PMC8602613/).
