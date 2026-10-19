@@ -64,8 +64,11 @@ in the measurement ledger with filename and source-line evidence. The resulting
 six-page PDF (42,932 bytes) was reopened and rendered; the 35-field table
 included both values and the two domain pages clearly showed supplied age
 context, coverage counts, withheld estimates, and unavailable age/sex-matched
-ranges. Batch-merge UI acceptance is complete. Provider-backed sustained
-concurrency remains unverified.
+ranges. Batch-merge UI acceptance is complete. A subsequent live endpoint
+burst sent five synthetic research requests simultaneously; all returned
+HTTP 200 from MiniMax M3 via OpenRouter in 14 seconds. This is one successful
+five-way burst under the five-requests/minute firewall, not sustained-load
+reliability.
 Production deployment
 `dpl_8KaLS7mtzUMXQyEXRqvWxUpk5vBP` and runtime acceptance are tracked in the
 repository roadmap.
