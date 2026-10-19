@@ -23,7 +23,7 @@ external/subgroup validation are available.
 
 Sources: [Zheng et al. 2026 NHANES KDM study](https://www.nature.com/articles/s41538-026-00799-3), [Levine et al. clinical PhenoAge](https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/), [BioAge toolkit paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8602613/), [BioAge KDM implementation](https://github.com/dayoonkwon/BioAge/blob/master/R/kdm_calc.R).
 
-> Current review, 2026-10-19: the file-to-measurement report is live, but numeric system ages and age/sex-matched category reference intervals remain withheld. The production PDF download was reopened and visually reviewed: six letter-size pages, with the cover and model-gap page readable. Batch-merge UI acceptance remains open. The 35-field contract is incompatible with candidate NHANES KDM panels. E-005 remains blocked; OCA-2 remains open. [[Industry-Readiness]] supersedes historical completion and sequencing claims below.
+> Current review, 2026-10-19: the file-to-measurement report is live, but numeric system ages and age/sex-matched category reference intervals remain withheld. The production PDF download was reopened and visually reviewed: six letter-size pages, with readable measurement and domain pages. A two-file synthetic upload-to-confirmation-to-PDF batch was verified in production. Batch-merge UI acceptance is complete; provider-backed sustained concurrency remains unverified. The 35-field contract is incompatible with candidate NHANES KDM panels. E-005 remains blocked; OCA-2 remains open. [[Industry-Readiness]] supersedes historical completion and sequencing claims below.
 
 This is the target product shape for the finished healthspan report. It is not
 evidence that the current development model can produce numeric ages for these
