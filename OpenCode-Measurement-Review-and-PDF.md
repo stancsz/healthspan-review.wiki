@@ -55,9 +55,10 @@ heart, kidney, liver, or joint age without its own validated construct.
 The current report generator produces six pages for a complete 35-field/17-
 domain packet, including a candidate-algorithm input-gap page. Production now
 serves `report-pdf-v2`; the built-in complete synthetic case was opened in the
-browser and the PDF download action was exercised. Independent page-count and
-content readback of that downloaded production PDF, plus batch-merge UI
-verification, remain open. Production deployment
+browser and the PDF download action was exercised. The downloaded artifact was
+reopened and verified as six letter-size pages (41,762 bytes); the cover and
+age-model audit page render cleanly. Batch-merge UI verification remains open.
+Production deployment
 `dpl_8KaLS7mtzUMXQyEXRqvWxUpk5vBP` and runtime acceptance are tracked in the
 repository roadmap.
 

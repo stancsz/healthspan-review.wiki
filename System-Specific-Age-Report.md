@@ -2,9 +2,11 @@
 
 ## Current model compatibility decision (2026-10-19)
 
-A literature audit identified a 2026 NHANES study reporting sex-stratified
+A literature audit identified 2025/2026 NHANES studies reporting sex-stratified
 Klemera–Doubal Method (KDM) estimates for whole-body, heart, liver, and kidney
-age. The app's current 35-feature contract cannot run any of those panels.
+age. The app's current 35-feature contract cannot run any of those panels, and
+the 2026 study's fitted coefficients and analysis code are not public. Rebuilding
+from NHANES would be new model work that needs independent validation.
 The exact input gaps, reproducibility limitations, and uncertainty/reference
 requirements are tracked in the repository's
 [domain-age compatibility matrix](https://github.com/stancsz/healthspan-review/blob/main/docs/DOMAIN_AGE_MODEL_COMPATIBILITY_2026-10-19.md).
@@ -12,14 +14,16 @@ requirements are tracked in the repository's
 The study's cohort-level MAE is not a patient's uncertainty interval. Its
 positive/negative biological-age gap is not an age/sex-matched clinical
 reference range. The study's whole-body model uses blood measurements but is
-not a blood-age construct, and it includes no joint-age model. Keep age estimates
-null until the complete protocol-compatible inputs, reproducible frozen
-model, patient-level uncertainty, separately established reference
-distribution, external/subgroup validation, and required review are available.
+not a blood-age construct, and it includes no joint-age model. Clinical
+PhenoAge is a whole-person candidate, but the current schema lacks lymphocyte
+percentage and MCV; it is not a blood or organ age. Keep age estimates null
+until complete protocol-compatible inputs, a reproducible frozen model,
+calibrated patient-level uncertainty, a separate reference distribution, and
+external/subgroup validation are available.
 
-Sources: [Zheng et al. 2026 NHANES KDM study](https://www.nature.com/articles/s41538-026-00799-3), [BioAge toolkit paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8602613/), [BioAge KDM implementation](https://github.com/dayoonkwon/BioAge/blob/master/R/kdm_calc.R).
+Sources: [Zheng et al. 2026 NHANES KDM study](https://www.nature.com/articles/s41538-026-00799-3), [Levine et al. clinical PhenoAge](https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/), [BioAge toolkit paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8602613/), [BioAge KDM implementation](https://github.com/dayoonkwon/BioAge/blob/master/R/kdm_calc.R).
 
-> Current review, 2026-10-19: the file-to-measurement report is live, but numeric system ages and age/sex-matched category reference intervals remain withheld. The current 35-field contract is incompatible with the candidate NHANES KDM panels, which lack public fitted coefficients and patient-level uncertainty. E-005 remains blocked; OCA-2 remains open for production PDF readback and batch-merge UI verification. [[Industry-Readiness]] supersedes historical completion and sequencing claims below.
+> Current review, 2026-10-19: the file-to-measurement report is live, but numeric system ages and age/sex-matched category reference intervals remain withheld. The production PDF download was reopened and visually reviewed: six letter-size pages, with the cover and model-gap page readable. Batch-merge UI acceptance remains open. The 35-field contract is incompatible with candidate NHANES KDM panels. E-005 remains blocked; OCA-2 remains open. [[Industry-Readiness]] supersedes historical completion and sequencing claims below.
 
 This is the target product shape for the finished healthspan report. It is not
 evidence that the current development model can produce numeric ages for these
