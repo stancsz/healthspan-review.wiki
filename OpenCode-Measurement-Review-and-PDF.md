@@ -52,10 +52,14 @@ feature-by-feature compatibility decision is recorded in the
 In particular, a whole-body blood-based estimate cannot be labeled as blood,
 heart, kidney, liver, or joint age without its own validated construct.
 
-The current local report generator produces six pages for a complete
-35-field/17-domain packet, including a candidate-algorithm input-gap page. The deployed two-page PDF is older acceptance
-evidence and does not verify this local revision. Live PDF readback and visual
-review are still required before this report revision is accepted.
+The current report generator produces six pages for a complete 35-field/17-
+domain packet, including a candidate-algorithm input-gap page. Production now
+serves `report-pdf-v2`; the built-in complete synthetic case was opened in the
+browser and the PDF download action was exercised. Independent page-count and
+content readback of that downloaded production PDF, plus batch-merge UI
+verification, remain open. Production deployment
+`dpl_8KaLS7mtzUMXQyEXRqvWxUpk5vBP` and runtime acceptance are tracked in the
+repository roadmap.
 
 This feature is for research and wellness measurement review only. It does not
 diagnose, recommend treatment, or establish clinical readiness. E-005,

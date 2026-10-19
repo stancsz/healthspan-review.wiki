@@ -11,14 +11,15 @@ requirements are tracked in the repository's
 
 The study's cohort-level MAE is not a patient's uncertainty interval. Its
 positive/negative biological-age gap is not an age/sex-matched clinical
-reference range. The study includes no joint-age model. Keep age estimates
+reference range. The study's whole-body model uses blood measurements but is
+not a blood-age construct, and it includes no joint-age model. Keep age estimates
 null until the complete protocol-compatible inputs, reproducible frozen
 model, patient-level uncertainty, separately established reference
 distribution, external/subgroup validation, and required review are available.
 
 Sources: [Zheng et al. 2026 NHANES KDM study](https://www.nature.com/articles/s41538-026-00799-3), [BioAge toolkit paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8602613/), [BioAge KDM implementation](https://github.com/dayoonkwon/BioAge/blob/master/R/kdm_calc.R).
 
-> Current review, 2026-09-10: research prototype. Latest release verification and Pages failed; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
+> Current review, 2026-10-19: the file-to-measurement report is live, but numeric system ages and age/sex-matched category reference intervals remain withheld. The current 35-field contract is incompatible with the candidate NHANES KDM panels, which lack public fitted coefficients and patient-level uncertainty. E-005 remains blocked; OCA-2 remains open for production PDF readback and batch-merge UI verification. [[Industry-Readiness]] supersedes historical completion and sequencing claims below.
 
 This is the target product shape for the finished healthspan report. It is not
 evidence that the current development model can produce numeric ages for these
