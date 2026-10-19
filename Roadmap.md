@@ -15,12 +15,14 @@ software check is green.
 ### PWA-1 — Installable browser app, 2026-10-19
 
 Priority: P2 app delivery. Status: Done for the installable-shell increment.
-Source commit `a005515ef6dcb84782d28d9511ad4aea83f82c5b` is served by Vercel
-deployment `dpl_Bj9F2Mh36fGK3j8u784buMSDgBtW`; Pages run `39339457917` passed
-for the same commit. Manifest, both PNG icons, and worker return HTTP 200 on
-both hosts with expected MIME types. Browser acceptance verified the header
-button and menu fallback on both routes. The embedded browser did not expose
-the native `beforeinstallprompt` event. See [installation usage and
+PWA source commit `a005515ef6dcb84782d28d9511ad4aea83f82c5b` passed Pages run
+`39339457917`. Documentation sync commit
+`c0b7df06fb10dfb2de1d6ad9147faa2213ebe8bb` passed Pages run `39339780834` and
+is served by the latest Ready Vercel deployment
+`dpl_54cikkAcqtLeVPoC7b1pxUDii4aP`. Manifest, both PNG icons, and worker return
+HTTP 200 on both hosts with expected MIME types. Browser acceptance verified
+the header button and menu fallback on both routes. The embedded browser did
+not expose the native `beforeinstallprompt` event. See [installation usage and
 acceptance](Installable-Browser-App).
 
 ### APP-REVAMP-1 — Complete app revamp and publication, 2026-10-08
