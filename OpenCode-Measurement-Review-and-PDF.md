@@ -52,8 +52,8 @@ feature-by-feature compatibility decision is recorded in the
 In particular, a whole-body blood-based estimate cannot be labeled as blood,
 heart, kidney, liver, or joint age without its own validated construct.
 
-The current local report generator produces five pages for a complete
-35-field/17-domain packet. The deployed two-page PDF is older acceptance
+The current local report generator produces six pages for a complete
+35-field/17-domain packet, including a candidate-algorithm input-gap page. The deployed two-page PDF is older acceptance
 evidence and does not verify this local revision. Live PDF readback and visual
 review are still required before this report revision is accepted.
 
