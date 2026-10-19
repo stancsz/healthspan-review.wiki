@@ -1,1 +1,71 @@
-C:\Users\stanc
+# Frailty Engine
+
+> Current 2026-10-19: [the OpenCode file workspace](https://github.com/stancsz/healthspan-review/wiki/OpenCode-Research-File-Workspace) is live at [the production app](https://healthspan-review-gules.vercel.app/agent). It uses MiniMax M3 through OpenRouter inside a disposable Vercel Sandbox, with a brokered server-side key and 5 requests/minute/IP limit. A synthetic production run returned 3 data rows and mean 20. Use synthetic or de-identified files only. This does not approve patient data or clinical use; OCA-1 remains in progress pending independent acceptance and repository publication.
+
+> Current publication, 2026-10-08: [the complete research app](https://healthspan-review-gules.vercel.app/) is published and independently accepted for synthetic workflows. [Publication details](https://github.com/stancsz/healthspan-review/wiki/App-Revamp-2026-10-08) record source `55722fc`, Linux/Windows CI, Pages, Vercel asset readback, 85 app Node tests and 20 canonical checks. APP-REVAMP-1 and FRM-2 are Done for this bounded synthetic increment; LOCAL-REVIEW-1 remains active. Numeric system ages are withheld and browser FI is not computed. E-005, five-user value study, real-patient governance, exact requested hostname, native mobile keyboards and human screen-reader acceptance remain open. Older dated checkpoints below are retained history.
+
+
+> 2026-10-08 strategy refresh: the same [MyForme study](https://github.com/stancsz/healthspan-review/wiki/MyForme-Product-Reshape-2026-10-07) now specifies the clinic buying loop, proposed modules, approval/rule precedence and narrow commercial experiment. Independent strategy review is READY; implementation is unchanged. FRM-1 through FRM-4 remain Todo, LOCAL-REVIEW-1 remains active and E-005 blocked. The prior privacy-policy observation was not freshly verified. Patient hosting/coaching and clinical/commercial readiness remain unapproved or unverified.
+
+> 2026-10-07 strategy checkpoint: [MyForme comparison and clinic-companion proposal](https://github.com/stancsz/healthspan-review/wiki/MyForme-Product-Reshape-2026-10-07) is complete for planning only. FRM-1 through FRM-4 remain Todo: repair unsupported heuristic-age output, prototype a synthetic approved-plan/check-in loop, obtain actual workflow-value evidence, then review hosted governance and later one wearable connector. LOCAL-REVIEW-1 remains active and E-005 blocked. Existing heuristic system ages contradict the governing withholding policy; browser FI is not computed. Code is unchanged. Patient coaching/hosting is not approved, and no clinical/commercial readiness is established. See [the ordered roadmap](https://github.com/stancsz/healthspan-review/wiki/Roadmap).
+
+> Current review, 2026-09-30: research-use-only prototype. LOCAL-REVIEW-1 accepts consent-gated, source-cited PDF input up to 50 pages / 12 MiB. A live synthetic selectable-text fixture completed nine paced batches, surfaced citations on pages 1, 7, 13, 19, 49, and 50, supported page-50 preview and confirmation, and produced a 15,721-byte JSON readback with confirmed values from pages 1/49/50 and no PDF/image payload. Consent withdrawal cancelled a pacing wait; 51-page input was rejected locally without a POST. Capacity commit `c899c94` passed Linux/Windows verification ([36740473800](https://github.com/stancsz/healthspan-review/actions/runs/36740473800)) and Pages verification/deployment ([36740473857](https://github.com/stancsz/healthspan-review/actions/runs/36740473857)). Ready production deployment `dpl_9QhSvPvdDKBzpfED3b4ZkcUYsbQW` reports the exact source SHA and matching deployed UI/helper asset hashes; docs-only commit `5c505e9e319f1f1dd50230fb5d6b84264e649526` passed Linux/Windows verification ([36740981343](https://github.com/stancsz/healthspan-review/actions/runs/36740981343)) and Pages verification/deployment ([36740981356](https://github.com/stancsz/healthspan-review/actions/runs/36740981356)). Latest Ready deployment `dpl_2cjUYne56RprWGGCe1FS3ucwrWyF` reports that exact source SHA; `/` returned 200, the 50-page notice was visible, and `GET /api/extract-pdf` returned the expected 405 guard. Local checks: 68 Node tests, 176 Python tests with three external-data skips, and 20/20 canonical checks. This establishes the tested synthetic selectable-text flow; scanned-only 50-page input and live 429 recovery were not separately exercised. The five-user IR1 workflow comparison and patient-data governance remain open; E-005 remains blocked. Synthetic engineering results do not establish clinical validity or permission to process patient data.
+
+The Frailty Engine is a research-use-only Python package and agent skill for a
+deterministic deficit-accumulation score, BIA calibration plumbing, and an
+age-equivalent healthspan readout.
+
+## Start here
+
+- [[Getting Started]] — install the package, run a sample assessment, and use
+  the agent skill.
+- [[Roadmap]] — the ordered path from this engineering prototype to a
+  production-usable client integration.
+- [[Evidence and Validation]] — what is verified, what is synthetic, and what
+  still requires external clinical review.
+- [[Local-Measurement-Review-Pack]] — PDF-assisted measurement entry,
+  deployment state, and privacy/acceptance boundary.
+- [[Vercel Clinician Workspace|Vercel-Clinician-Workspace]] — workspace usage, PDF page limits, and deployment/source verification boundaries.
+- [[System-Specific Age Report]] — the target system-by-system report shape,
+  measurement map, terminology, and numeric-age evidence gate.
+- [[Operations and Safety]] — serving, readiness, privacy, rollback, and the
+  SECA/PDF handoff boundaries.
+- [[Research Report]] — the clinician-first measurement-review narrative,
+  evidence ledger, limitations, readiness gates, and practical usage.
+- [[Comparison Integrity]] — how item coverage and provenance prevent an
+  unsupported aggregate progress interpretation.
+- [[Frontier-Token-Value-Measurement]] — the paired-run token measurement
+  contract and the boundary between synthetic mechanics and real savings.
+- [[Clinician-Flow-Prototype]] — the owner-private synthetic interaction
+  prototype and its non-clinical boundary.
+
+## Important status
+
+`E-005` remains blocked. There is no approved external cohort, clinically
+approved cutoff/reference panel, validated uncertainty package, or human
+production-model approval in this repository. Do not use this project for
+diagnosis, treatment decisions, lifespan or mortality prediction, or real-person
+clinical decisions.
+
+The repository source of truth is on
+[GitHub](https://github.com/stancsz/healthspan-review).
+
+## Product direction
+
+- [[North Star|North-Star]]: clinician-first measurement review, success
+targets, and decision principles.
+
+## Active execution goal
+
+[LOCAL-REVIEW-1](Local-Measurement-Review-Pack) is the active execution goal.
+VALUE-TOKEN-1 is completed as a bounded measurement apparatus; its receipt
+verifies mechanics only and reports real paired runs as unavailable.
+
+The [2026-09-11 work log](021-work-log-2026-09-11) records earlier engineering
+changes and verification evidence; the active contract/roadmap contain newer
+PDF and deployment state.
+
+- [Clinic Companion Preview](Clinic-Companion-Preview): local synthetic clinic workflow.
+- [Estimated Age Signals](Estimated-Age-Signals): numeric outputs withheld pending evidence.
+
+
