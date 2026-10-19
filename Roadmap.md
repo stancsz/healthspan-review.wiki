@@ -12,6 +12,16 @@ software check is green.
 
 ## Current position
 
+### PWA-1 — Installable browser app, 2026-10-19
+
+Priority: P2 app delivery. Status: In Progress; local implementation is ready
+for deployment acceptance. Depends on shared app-shell routing. A header
+Install app control, standalone manifest, 192/512 PNG icons, and app-shell
+service worker are implemented. The worker bypasses API and non-GET requests.
+Verify the install/fallback behavior, manifest/icon delivery, worker scope on
+Vercel and repository-prefixed Pages, and API cache bypass before marking Done.
+See [installation usage and acceptance](Installable-Browser-App).
+
 ### APP-REVAMP-1 — Complete app revamp and publication, 2026-10-08
 
 Priority: P0 for the authorized publication slice. Owner: Codex integrator;
