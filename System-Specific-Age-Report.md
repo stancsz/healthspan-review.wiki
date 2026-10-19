@@ -1,5 +1,23 @@
 # System-Specific Age Report
 
+## Current model compatibility decision (2026-10-19)
+
+A literature audit identified a 2026 NHANES study reporting sex-stratified
+Klemera–Doubal Method (KDM) estimates for whole-body, heart, liver, and kidney
+age. The app's current 35-feature contract cannot run any of those panels.
+The exact input gaps, reproducibility limitations, and uncertainty/reference
+requirements are tracked in the repository's
+[domain-age compatibility matrix](https://github.com/stancsz/healthspan-review/blob/main/docs/DOMAIN_AGE_MODEL_COMPATIBILITY_2026-10-19.md).
+
+The study's cohort-level MAE is not a patient's uncertainty interval. Its
+positive/negative biological-age gap is not an age/sex-matched clinical
+reference range. The study includes no joint-age model. Keep age estimates
+null until the complete protocol-compatible inputs, reproducible frozen
+model, patient-level uncertainty, separately established reference
+distribution, external/subgroup validation, and required review are available.
+
+Sources: [Zheng et al. 2026 NHANES KDM study](https://www.nature.com/articles/s41538-026-00799-3), [BioAge toolkit paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8602613/), [BioAge KDM implementation](https://github.com/dayoonkwon/BioAge/blob/master/R/kdm_calc.R).
+
 > Current review, 2026-09-10: research prototype. Latest release verification and Pages failed; E-005 remains blocked. [[Industry-Readiness]] supersedes historical completion and sequencing claims below. Numeric system ages remain withheld. The IR0-IR7 plan prioritizes a useful measurement workflow, reproducible release and independent evidence.
 
 This is the target product shape for the finished healthspan report. It is not

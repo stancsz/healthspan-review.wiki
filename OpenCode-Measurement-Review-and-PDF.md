@@ -43,6 +43,15 @@ renamed as a joint, kidney, liver, or other domain age. Unsupported outputs
 will remain null until the model, matched reference cohort, uncertainty,
 external validation, subgroup support, and approvals are in place.
 
+The 2026 NHANES KDM paper is a candidate for whole-body, heart, liver, and
+kidney models, but no panel is runnable from the current schema. The paper does
+not publish its fitted coefficients or analysis code and does not provide
+patient-level uncertainty or age/sex-specific reference intervals. A detailed
+feature-by-feature compatibility decision is recorded in the
+[domain-age compatibility matrix](https://github.com/stancsz/healthspan-review/blob/main/docs/DOMAIN_AGE_MODEL_COMPATIBILITY_2026-10-19.md).
+In particular, a whole-body blood-based estimate cannot be labeled as blood,
+heart, kidney, liver, or joint age without its own validated construct.
+
 The current local report generator produces five pages for a complete
 35-field/17-domain packet. The deployed two-page PDF is older acceptance
 evidence and does not verify this local revision. Live PDF readback and visual
