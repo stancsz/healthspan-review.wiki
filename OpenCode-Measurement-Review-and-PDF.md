@@ -85,9 +85,12 @@ when extraction is blank or removal fails, and maps replacements by exact
 workspace path. Deployment `dpl_84BNxkZmNr9VZT7cZpbbQRbSnuSq` passed the same
 targeted 51-page synthetic PDF in 109.4 seconds, returning six candidates with
 locations/evidence and no key pattern. The independent reviewer found no
-concrete defect in that cleanup flow. The original two-window pressure result
-remains 9/10; the targeted pass is not a reliability guarantee. OCA-2 is done
-for bounded synthetic/de-identified file-to-report delivery. Numeric category
+concrete defect in that cleanup flow. A second production detail rerun returned
+the same six fixture values and page citations (pages 1, 7, 13, 19, 49, and 50)
+in 87.2 seconds, but marked one item unreadable while the previous response
+marked none. The original two-window pressure result remains 9/10; these
+targeted runs are not a reliability guarantee. OCA-2 is done for bounded
+synthetic/de-identified file-to-report delivery. Numeric category
 ages, age/sex-matched reference ranges, and clinical use remain blocked. See
 OCA-2 and BIOAGE-DOMAIN-1 in the repository roadmap.
 Production deployment
