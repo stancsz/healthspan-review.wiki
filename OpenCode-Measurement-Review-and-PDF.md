@@ -69,6 +69,27 @@ burst sent five synthetic research requests simultaneously; all returned
 HTTP 200 from MiniMax M3 via OpenRouter in 14 seconds. This is one successful
 five-way burst under the five-requests/minute firewall, not sustained-load
 reliability.
+
+A later two-window production pressure check covered DOCX, PDF, PNG, CSV, and
+TXT synthetic fixtures: 9/10 requests returned HTTP 200. The 51-page PDF first
+hit the earlier 90-second sandbox cap. A bounded text companion and 150/180-
+second sandbox/function configuration were deployed; the first targeted retry
+still returned a bounded 502 after 106.6 seconds. A follow-up directed OpenCode
+to use the numbered text companion without reopening the original and passed
+the same synthetic 51-page case in 100.9 seconds, returning six candidates
+with source locations and evidence. The response contained no OpenRouter-key
+pattern. Independent review later found the source file was still physically
+available in the sandbox. Final commit `5d8fe7b` uses the Vercel SDK's
+`sandbox.fs.unlink` after successful companion creation, retains source files
+when extraction is blank or removal fails, and maps replacements by exact
+workspace path. Deployment `dpl_84BNxkZmNr9VZT7cZpbbQRbSnuSq` passed the same
+targeted 51-page synthetic PDF in 109.4 seconds, returning six candidates with
+locations/evidence and no key pattern. The independent reviewer found no
+concrete defect in that cleanup flow. The original two-window pressure result
+remains 9/10; the targeted pass is not a reliability guarantee. OCA-2 is done
+for bounded synthetic/de-identified file-to-report delivery. Numeric category
+ages, age/sex-matched reference ranges, and clinical use remain blocked. See
+OCA-2 and BIOAGE-DOMAIN-1 in the repository roadmap.
 Production deployment
 `dpl_8KaLS7mtzUMXQyEXRqvWxUpk5vBP` and runtime acceptance are tracked in the
 repository roadmap.
