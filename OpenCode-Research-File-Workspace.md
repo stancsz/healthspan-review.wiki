@@ -20,4 +20,5 @@ The output may be wrong or incomplete. Check it against the source. This is rese
 
 Fourteen API tests pass. Production synthetic CSV, PDF-only, screenshot-only, and combined PDF/screenshot uploads returned useful results. The PDF's instruction-like test string was treated as untrusted data. Missing or false consent returned HTTP 400. Production feature deployment `dpl_HDmK8u53YNuYv5VQQ9o453q9rgRg` serves the workspace. Live page/CSS/JS match source hashes and contain no OpenRouter key; a GET to the API returns 405 without key exposure. The 5 requests/minute/IP Vercel Firewall rule covers both AI POST routes.
 
-The user-facing feature is independently accepted for the bounded scope above. Repository commit/push is being completed. This feature does not change the E-005, IR1, patient-data governance, or clinical-use status.
+The user-facing feature is independently accepted for the bounded scope above. Source commit `efd678d` is pushed to `main`, and Project #4 item OCA-1 is Done. This feature does not change the E-005, IR1, patient-data governance, or clinical-use status.
+
