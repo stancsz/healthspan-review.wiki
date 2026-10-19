@@ -1,8 +1,9 @@
 # Frailty Engine
 
 > Current 2026-10-19: PWA-1 adds an **Install app** action to the shared app
-> header with a standalone manifest and bounded app-shell service worker.
-> Browser and deployment acceptance is pending. See [[Installable Browser App|Installable-Browser-App]]
+> header with a standalone manifest and bounded app-shell service worker. It is
+> live on Vercel and GitHub Pages; the browser-menu fallback passed acceptance.
+> See [[Installable Browser App|Installable-Browser-App]]
 > and the current [repository roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md).
 
 > Current 2026-10-19: [the OpenCode file workspace](https://github.com/stancsz/healthspan-review/wiki/OpenCode-Research-File-Workspace) is live at [the production app](https://healthspan-review-gules.vercel.app/agent). CSV, PDF, screenshot, and mixed PDF/image synthetic runs passed through OpenCode, including a real browser picker, consent, and submit flow. API consent is enforced; the provider key remains server-side. Feature acceptance is READY for the documented bounded synthetic/de-identified scope. Production feature deployment `dpl_FWWst1FSjvuiEaCFvcf2RnQuS2fs`; source commits `efd678d` and `6ba8164` are pushed and Project #4 OCA-1 is Done. This does not approve patient data or clinical use.

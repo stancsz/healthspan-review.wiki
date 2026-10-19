@@ -1,7 +1,9 @@
 # Install the Healthspan Review browser app
 
-**Status (2026-10-19):** implementation is local; browser and deployment
-acceptance are pending. Follow PWA-1 in the [repository roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md).
+**Status (2026-10-19):** Done for this installable-shell increment. The feature
+is live in the [Vercel app](https://healthspan-review-gules.vercel.app/workbench)
+and [GitHub Pages app](https://stancsz.github.io/healthspan-review/workbench.html).
+Follow PWA-1 in the [repository roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md).
 
 The app places an **Install app** button in its header. Chromium browsers that
 expose the web install prompt open it from that button. Safari on iPhone/iPad
@@ -22,8 +24,13 @@ models and reference evidence are approved.
 
 ## Acceptance
 
-The feature is ready only after the header control and browser-menu fallback
-are exercised in-browser; the manifest and both icons load; the service worker
-controls the app route on Vercel and the repository-prefixed Pages deployment;
-and API requests remain outside the cache. See PWA-1 in the repository
-roadmap for release evidence.
+The header control and browser-menu fallback were exercised in-browser on both
+hosts. Manifest, 192/512 PNG icons, and service-worker endpoints returned HTTP
+200 with expected MIME types. Vercel serves `Service-Worker-Allowed: /` for the
+root worker; Pages serves the worker within the repository prefix. Source
+commit `a005515ef6dcb84782d28d9511ad4aea83f82c5b` passed Pages run
+`39339457917` and is served by Vercel deployment
+`dpl_Bj9F2Mh36fGK3j8u784buMSDgBtW`. The worker bypasses API, non-GET, range,
+and cross-origin requests. The embedded browser did not expose
+`beforeinstallprompt`; the native prompt path was not exercised, while the
+menu-instruction fallback was verified. See PWA-1 in the repository roadmap.
