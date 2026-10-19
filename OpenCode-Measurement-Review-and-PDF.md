@@ -102,6 +102,14 @@ returned six candidates. This is additional bounded mixed-format evidence, not
 sustained-load evidence. The long-PDF endpoint path passed; its browser
 candidate-confirmation and report-download path has not yet been verified end
 to end.
+
+Additional production acceptance (2026-10-19): one mixed request containing
+synthetic DOCX, small PDF, PNG, CSV, and TXT returned 17 evidence-bearing
+candidates across all five files with zero unreadable files. A separate XLSX
+request returned fasting glucose 98 mg/dL and HbA1c 5.6% with source sheet,
+row, and cell citations. The candidates match the known synthetic workbook.
+This confirms those tested inputs at the agent endpoint, while the full
+confirmation/download flow for the long PDF remains unverified.
 Production deployment
 `dpl_8KaLS7mtzUMXQyEXRqvWxUpk5vBP` and runtime acceptance are tracked in the
 repository roadmap.

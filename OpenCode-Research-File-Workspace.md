@@ -6,7 +6,7 @@
 
 The workspace runs the actual OpenCode CLI with agent tools in a Vercel Sandbox and uses MiniMax M3 through OpenRouter. It can summarize documents, inspect screenshots, explain tables, compare files, and prepare research notes.
 
-Supported extensions: PDF, PNG, JPG/JPEG, WebP, GIF, CSV/TSV, TXT, Markdown, JSON. Limits: six files, 2 MB each, 3 MB total, 4,000-character task, 16,000-character answer, 150-second sandbox maximum, 180-second Vercel function maximum, one vCPU. The shared Vercel Firewall rule limits POSTs to both AI endpoints to five per IP per 60 seconds.
+Verified extensions: PDF, PNG, JPG/JPEG, WebP, GIF, CSV/TSV, TXT, Markdown, JSON, DOCX, and XLSX. Other extensions can be uploaded within the same bounds, but may be reported unreadable. Limits: six files, 2 MB each, 3 MB total, 4,000-character task, 16,000-character answer, 150-second sandbox maximum, 180-second Vercel function maximum, one vCPU. The shared Vercel Firewall rule limits POSTs to both AI endpoints to five per IP per 60 seconds.
 
 The measurement workbench remains a separate path: its SECA and clinical CSV parsing stays in the browser. Files enter the agent workspace only when the user chooses them and confirms the per-request disclosure. Both UI and API require consent.
 
@@ -35,5 +35,14 @@ does not replace the earlier 9/10 sample or establish sustained reliability.
 The full browser candidate-confirmation and PDF-download path is verified for
 synthetic DOCX and small-text inputs; it has not been run end to end with the
 51-page PDF.
+
+Additional production acceptance (2026-10-19): a single request containing
+synthetic DOCX, small PDF, PNG, CSV, and TXT returned 17 evidence-bearing
+candidates across all five files, with zero unreadable files. A separate
+synthetic XLSX request returned fasting glucose 98 mg/dL from row 2/cells
+A2:C2 and HbA1c 5.6% from row 3/cells A3:C3. Both responses used MiniMax M3 via
+OpenRouter without key-pattern exposure. These checks cover mixed-file intake
+and workbook cell provenance for these fixtures, not universal file support
+or the untested 51-page PDF UI flow.
 
 
