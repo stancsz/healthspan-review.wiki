@@ -26,4 +26,14 @@ The user-facing feature is independently accepted for the bounded scope above. T
 
 For OCA-2 reliability, two five-request synthetic production windows returned 9/10 HTTP 200 across DOCX, PDF, PNG, CSV, and TXT. The initial 51-page PDF exceeded the old 90-second sandbox cap. Deployment `dpl_84BNxkZmNr9VZT7cZpbbQRbSnuSq` applies the 150-second sandbox and 180-second function limits and removes a successfully extracted source PDF before OpenCode starts. Its targeted 51-page retry returned HTTP 200 in 109.4 seconds with six source-located candidates. A second detail rerun returned the same six values and page citations as the known synthetic fixture (pages 1, 7, 13, 19, 49, and 50) in 87.2 seconds, but marked one item unreadable while the earlier response marked none. An independent reviewer rechecked the SDK cleanup and fallback tests and found no remaining concrete defect. These targeted results are not a general reliability guarantee; category-age and clinical gates remain open.
 
+A fresh production five-request window against the final deployment then tested
+synthetic DOCX, the same 51-page PDF, screenshot, CSV, and TXT. All five
+returned HTTP 200 in 33.3, 66.4, 14.0, 11.8, and 14.9 seconds, with source
+locations/evidence, zero unreadable files, and no key-pattern exposure. The PDF
+returned six candidates. This adds a current-deployment mixed-format pass, but
+does not replace the earlier 9/10 sample or establish sustained reliability.
+The full browser candidate-confirmation and PDF-download path is verified for
+synthetic DOCX and small-text inputs; it has not been run end to end with the
+51-page PDF.
+
 

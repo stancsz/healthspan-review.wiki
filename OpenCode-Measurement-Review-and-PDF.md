@@ -93,6 +93,15 @@ targeted runs are not a reliability guarantee. OCA-2 is done for bounded
 synthetic/de-identified file-to-report delivery. Numeric category
 ages, age/sex-matched reference ranges, and clinical use remain blocked. See
 OCA-2 and BIOAGE-DOMAIN-1 in the repository roadmap.
+
+A fresh five-request production window against the final deployment tested
+synthetic DOCX, the same 51-page PDF, screenshot, CSV, and TXT. All five
+returned HTTP 200 in 33.3, 66.4, 14.0, 11.8, and 14.9 seconds, with source
+locations/evidence, zero unreadable files, and no key-pattern exposure. The PDF
+returned six candidates. This is additional bounded mixed-format evidence, not
+sustained-load evidence. The long-PDF endpoint path passed; its browser
+candidate-confirmation and report-download path has not yet been verified end
+to end.
 Production deployment
 `dpl_8KaLS7mtzUMXQyEXRqvWxUpk5vBP` and runtime acceptance are tracked in the
 repository roadmap.
