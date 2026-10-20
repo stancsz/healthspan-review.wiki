@@ -20,7 +20,8 @@ PWA source commit `a005515ef6dcb84782d28d9511ad4aea83f82c5b` passed Pages run
 `c0b7df06fb10dfb2de1d6ad9147faa2213ebe8bb` passed Pages run `39339780834` and
 is served by the latest Ready Vercel deployment
 `dpl_54cikkAcqtLeVPoC7b1pxUDii4aP`. Manifest, both PNG icons, and worker return
-HTTP 200 on both hosts with expected MIME types. Browser acceptance verified
+HTTP 200 on both hosts with expected MIME types. Current source directly links
+the app manifest and declares the header action on all app pages. Browser acceptance verified
 the header button and menu fallback on both routes. The embedded browser did
 not expose the native `beforeinstallprompt` event. See [installation usage and
 acceptance](Installable-Browser-App).
@@ -1440,3 +1441,15 @@ documented in the public wiki, and supported by approved external evidence.
 The definition is not met by passing software tests alone. It is not met until
 
 P5/E-005 is approved and P6 deployment controls are in place.
+
+### Current READY 20-request pressure and browser/PDF acceptance (2026-10-20 UTC)
+
+The published alias serves READY deployment `dpl_4EnREyuVB8ti5hCsqyzCKkdxufFT`. A fresh 20-request provider-backed acceptance run passed 20/20 across four concurrent five-request windows beginning at 09:36:15, 09:37:25, 09:38:35, and 09:39:45 UTC, spaced beyond the five-POST-per-IP-per-minute firewall. The matrix covered PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, XML, a six-format DOCX/PDF/PNG/CSV/XLSX/opaque batch, selectable 51-page and scanned PDFs, an exact 2 MiB text file, a six-file 3 MiB batch, a clipped workbook, conflicting readings, instruction-like content, filename-collision rejection, and one-byte-over-limit rejection. All 18 analysis requests returned HTTP 200 with exact expected candidates or explicit partial/unreadable status; both invalid requests returned expected HTTP 400. Every successful upload was accounted for with no unaccounted files; the instruction-like false value was excluded and no OpenRouter-key pattern appeared.
+
+Sanitized Vercel records correlate all 20 request IDs: 18 analysis requests have outer HTTP 200 plus completion events whose candidate/unreadable/unaccounted counts match the receipt; the two preflight rejections have outer HTTP 400 and correctly have no analysis-completion event. The raw log artifact contains only request/runtime diagnostics and synthetic fixture results. Pressure artifacts are `.tmp/oca2-sustained-pressure-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT.json` and `.tmp/oca2-sustained-pressure-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT-vercel-logs.jsonl`.
+
+A fresh production browser run on the same deployment returned three grounded candidates from the synthetic `current-e2e-labs.txt`: fasting glucose 98 mg/dL (line 2), HbA1c 5.6% (line 3), and albumin 4.3 g/dL (line 4). Each candidate was individually selected and confirmed before local review; the report shows 3/35 recorded and 32 missing fields. The browser downloaded the actual eight-page US-letter PDF (49,099 bytes, SHA-256 `28CB4BF22AE8B62BA7046E573A53537E8CED482615F54F6D52C0FED03BFB54F4`). Its text and all rendered pages were independently checked for selected values, source evidence, explicit missingness, withheld category ages/matched ranges, and layout; no clipping or overlap was found. The artifact and receipt are local acceptance files and are not published in this Wiki. Independent review passed. The receipt has no provider request ID; the browser confirmation sequence and matching downloaded artifact establish the round trip. No patient data was used.
+
+Local checks: Node suite 197/197; documentation verifier passed (179 Python plus 29 Node checks in its receipt); `git diff --check` passed. The canonical project verifier passed 19/20: its only failure is `serving-contract-smoke`, which requires running from an installed distribution. `verify_package_install.py` also cannot import `frailty_engine` from the current uninstalled interpreter, so the installed-wheel smoke remains unverified. Do not present this as a fully green canonical gate.
+
+Keep `OCA-2-R` In Progress. This 20-request run and one complete browser/PDF flow are bounded synthetic evidence, not proof of sustained availability, universal file compatibility, or future uptime; earlier provider/schema/timeout failures remain part of the record. `BIOAGE-DOMAIN-1` remains open because category-specific ages and age/sex-matched reference ranges still lack approved models, compatible panels, uncertainty, and validation. E-005 remains blocked.

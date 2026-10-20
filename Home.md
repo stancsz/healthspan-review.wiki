@@ -1,7 +1,7 @@
 # Frailty Engine
 
-> Current 2026-10-19: PWA-1 adds an **Install app** action to the shared app
-> header with a standalone manifest and bounded app-shell service worker. It is
+> Current 2026-10-20: PWA-1 adds an **Install app** action to each app header,
+> with a directly linked standalone manifest and bounded app-shell service worker. It is
 > live on Vercel and GitHub Pages; the browser-menu fallback passed acceptance.
 > See [[Installable Browser App|Installable-Browser-App]]
 > and the current [repository roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md).
