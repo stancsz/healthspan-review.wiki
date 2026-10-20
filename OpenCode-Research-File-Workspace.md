@@ -351,3 +351,13 @@ Five-way same-name XML browser acceptance (2026-10-20 UTC): on READY deployment 
 This fresh single-file flow and the prior bounded five-way XML burst do not establish universal compatibility or sustained reliability. OCA-2-R remains In Progress; BIOAGE-DOMAIN-1 remains open and E-005 blocked.
 
 Consolidated canary receipt: .tmp/published-xml-canary-receipt.json.
+
+## Five-way mixed-format browser-to-PDF acceptance (2026-10-20 UTC)
+
+On READY deployment `dpl_AjnvCrN4yzLh7r73T7Wzfu93Hknp`, five concurrent measurement-workbench contexts each uploaded a synthetic PDF, screenshot PNG, CSV, XLSX, DOCX, and XML file. Filenames were held constant between contexts while each case had its own values. All five returned HTTP 200 in 18.998–24.185 seconds with exactly six candidates matching the case values and format-specific evidence locations. No cross-case value leakage occurred. All five requests accounted for their six files; rejected, unreadable, unaccounted, and cited-source-excerpt-mismatch counts were zero.
+
+All six candidates in every context were individually selected and confirmed. Each local record contained 6/35 fields, retained the other fields as missing, and withheld domain-age estimates. Five eight-page US Letter PDFs were downloaded; all 40 pages were rendered and visually checked, with no clipping or overlap observed. Each PDF retained only its case values, source trace, missingness, and age-model limitations. Exact browser request IDs match one production Vercel POST log each, all HTTP 200 with six accepted candidates and no provider-key pattern. Independent acceptance audit passed.
+
+Receipt and evidence: `.tmp/oca2-five-way-six-format-mixed/acceptance-receipt.json`, `browser-captures.json`, `production-logs-sanitized.json`, five case reports and rendered pages, and `five-report-contact-sheet.png`.
+
+This bounded synthetic burst covers one simple example of each tested format. It does not establish sustained availability, universal file compatibility, validated category-age algorithms, age/sex-matched reference ranges, or clinical readiness. OCA-2-R remains In Progress; BIOAGE-DOMAIN-1 remains open and E-005 blocked.
