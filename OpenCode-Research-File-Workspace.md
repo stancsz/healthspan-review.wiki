@@ -213,3 +213,7 @@ visual extraction under load, universal file compatibility, or sustained
 provider availability. Category-specific ages and age/sex-matched ranges also
 remain withheld under BIOAGE-DOMAIN-1 pending approved models, compatible
 reference panels, uncertainty, and validation.
+
+### Current production image-label acceptance (2026-10-20 UTC)
+
+READY deployment `dpl_AZHxsnGy8QUA6T2mL8X6HxTi3sAA` serves the current alias. The live workbench shows the top-header **Install app** action; manifest, both icons, and root-scoped service worker return HTTP 200 with expected content types. One synthetic image with four clear rows returned all four expected candidates and no unreadable or unaccounted files. Sanitized completion telemetry recorded four candidates accepted and zero rejected. The earlier image failures rejected “Fasting plasma glucose” and “Hemoglobin A1c” because those exact source labels were missing from the matcher; matching now includes these variants and normalizes an exact trailing unit duplicated inside the value. Client HTTP 200 and completion-event status 200 conflicted with Vercel's outer `responseStatusCode: 0`, so platform-level completion accounting remains ambiguous. Local checks pass 193/193 Node tests and the 20-check canonical verifier (E-005 blocked). This is an isolated image result only; mixed-format/concurrent reliability remains open under OCA-2-R. Category ages and matched reference ranges remain withheld under BIOAGE-DOMAIN-1.
