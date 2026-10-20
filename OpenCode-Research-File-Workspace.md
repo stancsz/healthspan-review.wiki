@@ -68,3 +68,38 @@ Deployment `dpl_32K3nDHCPGhuF6Qz1N6iaFCBdvEK` adds a prominent `/agent` handoff 
 Two corrected-origin five-request production bursts covered a mixed six-file DOCX/PDF/PNG/CSV/XLSX/opaque upload, standalone DOCX and XLSX, a 50-page selectable PDF, and screenshot plus CSV. The mixed file, DOCX, XLSX, and screenshot/CSV cases returned grounded candidates and accounted for every file; the opaque file was marked unreadable. The 50-page PDF returned one schema-invalid 502 and, in the second window, HTTP 200 with zero candidates and an explicit unreadable status. An isolated repeat passed with six original-page candidates in 109 seconds. No key-pattern exposure appeared. A separate five-request harness run without the required `Origin` header was correctly rejected with HTTP 403; the corrected windows included the app origin.
 
 The scanned-PDF-to-confirmed-PDF browser path is now verified on the current published alias. Long selectable-PDF results remain variable under concurrency, so OCA-2-R stays In Progress and sustained reliability/universal file support are not claimed. Local verification passes 159/159 Node tests, the 20-check canonical verifier, docs verification, and the Vercel build; E-005 remains blocked.
+
+### Bounded OpenCode profile and current production pressure (2026-10-20 UTC)
+
+Independent review identified unbounded tool work as an application-level
+pressure amplifier. Deployment `dpl_HhdPWd8cMqdACkwpVAjoQhNyhgFS` writes an
+ephemeral `opencode.json` into the disposable workspace and runs a dedicated
+primary `healthspan-review` profile with 12 model steps per run. It denies
+file edits, subagents, and web access while retaining OpenCode read/search and
+file-inspection tools. Provider-error recovery and schema correction share a
+two-command budget; the 150-second sandbox cap is unchanged. Deployment
+`dpl_GeZBUHutJtBpGHSdM8ETKSGwZ3Yj` also marks every upload for manual
+completeness review if the final run reaches its 12-step limit.
+
+Two corrected-origin five-request production windows passed 5/5 each. The
+first completed in 20.1–59.8 seconds across a 50-page selectable PDF, scanned
+PDF plus CSV, a six-file DOCX/PDF/PNG/CSV/XLSX/opaque batch, a mixed
+DOCX/XLSX/image/opaque batch, and a CSV control. The second completed in
+12.5–62.9 seconds across a six-file mixed batch (18 grounded candidates and an
+explicit opaque-file unreadable status), a 51-page PDF (six original-page
+candidates), a clipped 1,800-row XLSX (no fabricated candidate and an explicit
+unreviewed-remainder warning), a mixed DOCX/XLSX/image/opaque batch (10
+candidates), and a scanned PDF (three page-cited candidates). Every upload
+was accounted for, candidates carried source locations and evidence, and no
+response exposed an OpenRouter-key pattern. Sanitized Vercel telemetry shows
+2–10 model steps and 1–9 tool uses per request, within the new bound.
+
+The latest deployment is READY on the production alias. Local verification
+passes 163/163 Node tests, 20/20 canonical checks with E-005 blocked, and docs
+verification. The scanned-PDF confirmation-to-downloadable-PDF browser flow
+was verified on preceding deployment `dpl_32K3nDHCPGhuF6Qz1N6iaFCBdvEK`; it
+was not repeated after these server-side-only agent-policy changes. Keep
+OCA-2-R In Progress: these two bounded windows do not erase earlier provider
+529/schema/timeout failures or establish sustained reliability or universal
+file support. Numeric category ages and age/sex-matched ranges remain
+unimplemented under BIOAGE-DOMAIN-1.
