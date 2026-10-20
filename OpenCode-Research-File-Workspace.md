@@ -410,3 +410,33 @@ A 20-request mixed-format production matrix on prior deployment `dpl_McmEbXoN56V
 The exact two-PDF batch passed five replays on READY deployment `dpl_FkHahRgcKDayBFkVsAiGkrRhEHA3`, which serves the production alias: all seven expected candidates, both files accounted for, zero unreadable/unaccounted items, and no key pattern. Exact request IDs reconcile 5/5 to production POST logs with HTTP 200, seven accepted candidates, and zero rejected/unreadable/unaccounted. Local Node tests passed 232/232, docs verification passed, and independent review passed for this focused fixture. Evidence: `.tmp/oca2-current-matrix-dpl_McmEbXoN56VHRjmUuLqUXKS5Zjj9.json`, `.tmp/oca2-same-line-pdf-mix-dpl_FkHahRgcKDayBFkVsAiGkrRhEHA3.json`, `.tmp/oca2-same-line-pdf-mix-vercel-logs.jsonl`, and `.tmp/oca2-current-release-log-reconciliation.json`.
 
 The two PDFs share three values, so tuple matching alone does not prove which file supplied each shared value; date extraction varied and was not asserted. The replay tested a more specific prompt but does not isolate its effect from other deployment changes, prove broad cross-file source isolation, or establish sustained reliability. The evidence-repair continuation was not exercised. OCA-2-R remains In Progress. Numeric category ages and age/sex-matched ranges remain withheld pending compatible validated models and reference panels; E-005 remains blocked.
+### Current production scan, mixed-format, and PDF acceptance (2026-10-20 UTC)
+
+The published alias serves READY deployment `dpl_FkHahRgcKDayBFkVsAiGkrRhEHA3`.
+Five concurrent two-page raster-only synthetic PDFs returned their own
+fasting-glucose value from page 1 and HbA1c from page 2. Exact-ID production
+logs match all five requests. A five-way batch with PDF, screenshot, CSV,
+XLSX, DOCX, and XML files first had three requests exit at the 150-second
+sandbox limit. A repeat five-way batch passed in 15.2–17.8 seconds with six
+unique candidates per request, complete file accounting, zero parser
+rejections/unreadable/unaccounted files, and exact-ID production-log matches.
+The initial timeouts remain recorded; these bounded bursts do not establish
+sustained reliability or universal format support.
+
+A fresh browser flow uploaded a synthetic lab PDF and portal screenshot. The
+agent returned two source-grounded candidates, both initially unchecked.
+After individual confirmation, fasting glucose 90 mg/dL and HbA1c 5.0% entered
+the local review. The downloaded report was eight US Letter pages (48,746
+bytes); all pages were reopened and rendered without an observed layout
+defect. It preserves evidence and missingness, reports 2/35 fields present,
+and explains why category ages and age/sex-matched ranges are unavailable.
+Numeric domain ages remain open under BIOAGE-DOMAIN-1. Install app remains
+available in the published top header. Evidence receipts and reconciled logs
+are in the repository's `.tmp/oca2-latest-*` acceptance files.
+
+
+### Current production scan, mixed-format, and PDF acceptance (2026-10-20 UTC)
+
+The published alias serves READY deployment `dpl_FkHahRgcKDayBFkVsAiGkrRhEHA3`. Five concurrent two-page raster-only synthetic PDFs returned their own fasting-glucose value from page 1 and HbA1c from page 2. Exact-ID production logs match all five requests. A five-way batch with PDF, screenshot, CSV, XLSX, DOCX, and XML files first had three requests exit at the 150-second sandbox limit. A repeat five-way batch passed in 15.2–17.8 seconds with six unique candidates per request, complete file accounting, zero parser rejections/unreadable/unaccounted files, and exact-ID production-log matches. The initial timeouts remain recorded; these bounded bursts do not establish sustained reliability or universal format support.
+
+A fresh browser flow uploaded a synthetic lab PDF and portal screenshot. The agent returned two source-grounded candidates, both initially unchecked. After individual confirmation, fasting glucose 90 mg/dL and HbA1c 5.0% entered the local review. The downloaded report was eight US Letter pages (48,746 bytes); all pages were reopened and rendered without an observed layout defect. It preserves evidence and missingness, reports 2/35 fields present, and explains why category ages and age/sex-matched ranges are unavailable. Numeric domain ages remain open under BIOAGE-DOMAIN-1. The published top-header Install app control remains available. Evidence receipts and reconciled logs are in `.tmp/oca2-latest-*` acceptance files.
