@@ -183,3 +183,30 @@ Deployment `dpl_HRGJFe5iyMCvzzS62rvZTEtQYV6o` passed two concurrent five-request
 ### Format-breadth production acceptance (2026-10-20 UTC)
 
 A third concurrent five-request window on deployment `dpl_HRGJFe5iyMCvzzS62rvZTEtQYV6o` exercised synthetic JSON, TSV, HTML, XML, and CSV records. All five returned HTTP 200 in 10.0–31.0 seconds with exact expected field/value/unit results, source locations, and evidence excerpts. The HTML contained an instruction-like false glucose value (`999 mg/dL`); the agent ignored it and returned only the two table measurements. Every upload was accounted for and no provider-key pattern appeared. This broadens format coverage but does not establish universal compatibility or sustained reliability; OCA-2-R remains In Progress.
+
+## Installable app and latest reliability check (2026-10-20 UTC)
+
+The production app exposes **Install app** in the shared header. The manifest,
+root-scoped service worker, and both app icons return HTTP 200 with expected
+content types; a live browser observed the worker in the activated state. The
+button triggers `beforeinstallprompt` where the browser offers it and provides
+browser-menu instructions elsewhere. The production PDF button was exercised
+from a synthetic, human-confirmed review; its eight-page Letter PDF preserved
+the four confirmed values, source provenance, 4/35 completeness, and the
+withheld category-age/reference status.
+
+Deployment `dpl_FVuFVMDdtpZyPjxgXvymKhxQk9yW` strengthens image and scanned-page
+transcription guidance in both the server agent instructions and the
+workbench's normal request. Two five-request windows on the preceding
+deployment returned 4/5 each. The latest five-request concurrent window on the
+current deployment returned 3/5: scanned-PDF evidence was rejected and the
+mixed-format batch omitted several expected candidates. A separate isolated
+scanned-PDF request returned all three expected dated, page-grounded values.
+No provider-key pattern appeared. Local checks pass 76/76 focused API tests,
+187/187 Node tests, and all 20 canonical checks with E-005 blocked.
+
+Keep OCA-2-R In Progress. The isolated scan success does not erase the
+concurrent failures; stable visual extraction, universal file compatibility,
+and sustained provider availability remain unverified. Category-specific ages
+and age/sex-matched ranges also remain withheld under BIOAGE-DOMAIN-1 pending
+approved models, compatible reference panels, uncertainty, and validation.
