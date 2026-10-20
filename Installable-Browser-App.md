@@ -62,3 +62,7 @@ Consolidated canary receipt: .tmp/published-xml-canary-receipt.json.
 ### PWA-1 live installability confirmation (2026-10-20 UTC)
 
 The production alias now serves READY deployment `dpl_McmEbXoN56VHRjmUuLqUXKS5Zjj9`. On the published `/agent` page, the top header exposes the **Install app** button. The embedded browser shows the browser-menu guidance because it does not expose `beforeinstallprompt`; the native prompt itself remains browser-dependent and unverified here. The live agent route, manifest, scoped service worker, and 192/512 PNG icons returned HTTP 200 with the expected content types. The manifest opens the installed app at the measurement workbench. PWA-1 remains Done for the installable-shell increment; offline analysis and native prompt acceptance are not claimed.
+
+### Current production header check (2026-10-20 UTC)
+
+READY deployment `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` serves the public alias. A fresh live `/workbench` session confirms the **Install app** button remains in the top header. The embedded browser shows the browser-menu instructions; it does not expose `beforeinstallprompt`, so native prompt firing remains browser-dependent and is not claimed.
