@@ -366,8 +366,7 @@ This bounded synthetic burst covers one simple example of each tested format. It
 
 Twenty synthetic requests ran in four five-request windows, with at least 75 seconds between window starts, on READY deployment `dpl_AjnvCrN4yzLh7r73T7Wzfu93Hknp`. Nineteen of 20 client responses returned all six expected candidates from PDF, screenshot PNG, CSV, XLSX, DOCX, and XML. One HTTP 200 response omitted the HbA1c value visible in its PNG, returned five candidates, and marked the screenshot unreadable for manual verification. The client marked the screenshot unreadable for manual verification, matching the production log; the file was accounted for but did not yield a candidate. All 20 request IDs matched exactly one same-deployment POST log, all statuses were HTTP 200, no retry was sent, and no provider-key pattern appeared. This is a bounded short-horizon sample and exposes one screenshot omission with explicit unreadable status; it does not prove sustained reliability. Evidence is recorded in `.tmp/oca2-five-way-six-format-mixed/repeated-pressure-client-receipt.json` and `.tmp/oca2-five-way-six-format-mixed/repeated-pressure-production-logs-sanitized.json`.
 
-OCA-2-R remains In Progress. Investigate the screenshot omission and inconsistent unreadable accounting. Numeric domain-age estimates and age/sex-matched reference ranges remain open under BIOAGE-DOMAIN-1; E-005 remains blocked.
+OCA-2-R remains In Progress. Investigate the screenshot omission and unreadable status as expected. Numeric domain-age estimates and age/sex-matched reference ranges remain open under BIOAGE-DOMAIN-1; E-005 remains blocked.
 
 
 Independent review confirmed 20/20 exact-ID matches and a 19/20 outcome. The Vercel query returned 26 records; six unrelated records are not part of the run's exact-ID reconciliation. Some failed-request parser counters are unavailable in the sanitized summary. The 5/6 result remains a failed case.
-
