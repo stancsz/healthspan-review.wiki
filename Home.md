@@ -68,9 +68,13 @@ targets, and decision principles.
 
 ## Active execution goal
 
-[LOCAL-REVIEW-1](Local-Measurement-Review-Pack) is the active execution goal.
-VALUE-TOKEN-1 is completed as a bounded measurement apparatus; its receipt
-verifies mechanics only and reports real paired runs as unavailable.
+[OCA-2-R](OpenCode-Research-File-Workspace) is the current published-agent and
+file-to-PDF production-reliability goal. [BIOAGE-DOMAIN-1](System-Specific-Age-Report)
+remains In Progress; numeric category ages and matched ranges are withheld pending
+approved model, reference, and validation evidence. [LOCAL-REVIEW-1](Local-Measurement-Review-Pack)
+is the underlying measurement contract. VALUE-TOKEN-1 is completed as a bounded
+measurement apparatus; its receipt verifies mechanics only and real paired runs
+remain unavailable.
 
 The [2026-09-11 work log](021-work-log-2026-09-11) records earlier engineering
 changes and verification evidence; the active contract/roadmap contain newer
@@ -78,5 +82,3 @@ PDF and deployment state.
 
 - [Clinic Companion Preview](Clinic-Companion-Preview): local synthetic clinic workflow.
 - [Estimated Age Signals](Estimated-Age-Signals): numeric outputs withheld pending evidence.
-
-
