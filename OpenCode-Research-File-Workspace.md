@@ -20,6 +20,14 @@ For health measurement review, confirmed values can be sent from the agent works
 
 ## Verification
 
+### Latest mixed scanned-PDF and screenshot browser flow (2026-10-20 UTC)
+
+A fresh production browser run uploaded a two-page raster-only synthetic PDF and a synthetic screenshot, then individually confirmed fasting glucose 141 mg/dL (PDF page 1), HbA1c 5.1% (PDF page 2), and albumin 4.0 g/dL (screenshot). The review showed 3/35 fields present and retained the remaining fields as missing. The downloaded eight-page PDF was independently reviewed across all pages. It preserves the source evidence, makes missing inputs clear, and withholds category ages and age/sex-matched ranges. The displayed albumin value is normalized to 4 g/dL while the source evidence records 4.0 g/dL.
+
+The matching time-window log on READY deployment `dpl_AjnvCrN4yzLh7r73T7Wzfu93Hknp` reports HTTP 200, two files, three accepted candidates, zero rejected/unreadable/unaccounted, and no provider-key pattern. The browser harness did not retain the response request ID, so this correlation is by deployment, route, time window, and counters rather than exact ID. Independent review passed the source and report pages. Receipt and artifacts are recorded as `.tmp/oca2-current-pdf-screenshot-mixed-browser-e2e.json`, `.tmp/oca2-current-pdf-screenshot-mixed-browser-report.pdf`, the sanitized log JSON, and eight rendered PNG pages.
+
+This single synthetic flow does not resolve the previously observed 19/20 mixed-format completeness result or establish sustained reliability. OCA-2-R remains In Progress; domain ages, matched ranges, and clinical readiness remain gated.
+
 Fourteen API tests pass. Production synthetic CSV, PDF-only, screenshot-only, and combined PDF/screenshot uploads returned useful results. The PDF's instruction-like test string was treated as untrusted data. Missing or false consent returned HTTP 400. Production feature deployment `dpl_FWWst1FSjvuiEaCFvcf2RnQuS2fs` serves the workspace. Live page/CSS/JS match source hashes and contain no OpenRouter key; a GET to the API returns 405 without key exposure. The 5 requests/minute/IP Vercel Firewall rule covers both AI POST routes.
 
 The user-facing feature is independently accepted for the bounded scope above. The browser file-picker → consent → submit flow was verified; workspace tools extracted PDF text and summarized the screenshot. The embedded instruction-like PDF text was treated as untrusted. Source commits `efd678d` and `6ba8164` are pushed to `main`, and Project #4 item OCA-1 is Done. This feature does not change the E-005, IR1, patient-data governance, or clinical-use status.
