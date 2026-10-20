@@ -46,3 +46,5 @@ and workbook cell provenance for these fixtures, not universal file support
 or the untested 51-page PDF UI flow.
 
 
+
+Follow-up production acceptance (2026-10-19): deployment `dpl_G1AidvYzRZisKpJQWnvjMDPDfTZW` returned HTTP 200 for a synthetic DOCX and opaque binary. Four DOCX candidates carried source locations/evidence; the binary was explicitly marked unreadable; no upload was unaccounted and no key-pattern exposure occurred. The API derives a manual-review status for omitted files and rejects filename collisions after workspace normalization. The deployed workbench header includes **Install app**. Declined measurement alternatives stay out of calculations and confirmed counts but remain in PDF evidence with a clear unselected label. Local verification passes 124 Node tests and the 20-check canonical verifier; E-005 stays blocked.
