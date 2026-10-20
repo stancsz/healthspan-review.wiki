@@ -209,3 +209,27 @@ accounting, and no range leakage. This fix remains local and has not been
 deployed or model-tested. The earlier staged production request omitted all 35
 prior dates, and timeout recovery remains unverified. Keep OCA-2-R In
 Progress.
+
+## Corrected candidate timeout-recovery failure (2026-10-20 UTC)
+
+The local timepoint-scoping fix passed the 241-test suite, passed independent
+review, and replayed the saved actual MiniMax M3 output at 70/70. A fresh
+candidate deployment `dpl_9Ak2RJcbs13MUCnJ5Ws1cXH3zxUP` then received one
+request with the same six synthetic 3000×2500 JPEGs (45 MP; 1,247,643 bytes;
+70 expected current/prior candidates). It returned HTTP 502 `analysis_timeout`
+after 148.042 seconds with no candidates. Exact request
+`jx8rr-1792530597998-3dccd907a0ce` reconciles to one production POST log on
+this deployment. The initial OpenCode run exited 137 after 95.146 seconds; the
+same-session continuation exited 137 after 48.637 seconds. No key pattern
+appeared.
+
+Because no model output reached parsing, this request does not validate
+prior-date acceptance. The 60-second recovery cap is reduced to about 48 seconds
+by remaining sandbox lifetime after the 95-second initial timeout. The
+candidate was not promoted, and the public alias remains on
+`dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh`. Timeout recovery is still a demonstrated
+failure. Do not send another production model request until the initial and
+recovery budgets are revised; keep OCA-2-R In Progress.
+
+Receipt: `.tmp/oca2-prior-date-candidate-9Ak2RJ-2026-10-20/production-retest-response.json`;
+headers and exact-ID log are in the same directory.
