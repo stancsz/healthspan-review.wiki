@@ -4,6 +4,30 @@
 **Status:** bounded release evidence; broader reliability acceptance remains open  
 **Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
 
+## Exact-column image prompt passes one-page and 45 MP Preview checks (2026-10-20 UTC)
+
+Preview deployment `dpl_Cv9x5riKAjGvtVFvMthQZPt2rnFk` received two bounded
+synthetic image runs after a code-owned prompt correction required each
+candidate to cite exactly one dated result column. The 7.5 MP one-page case
+returned 12/12 expected field/value/unit/date/file tuples in 17.770 seconds.
+The six-page 45 MP case returned 70/70 exact tuples in 109.130 seconds. All
+six files were accounted for; no range distractors, unreadable or unaccounted
+files, parser rejections, evidence/date conflicts, or provider-key pattern
+appeared. Exact six-page request `dftzl-1792535708627-69e001271691` matches one
+same-deployment Preview POST log. That log reports 70 accepted candidates,
+zero rejections, `evidenceRepairStatus: not_needed`, and one initial OpenCode
+attempt exiting zero. Receipts and exact log are under
+`.tmp/oca2-one-page-column-prompt-preview-2026-10-20/` and
+`.tmp/oca2-six-page-column-prompt-preview-2026-10-20/`.
+
+This closes the targeted synthetic image grounding and 45 MP Preview cases.
+It does not establish general image reliability, arbitrary file compatibility,
+production timeout recovery, or sustained pressure tolerance. OCA-2-R remains
+In Progress; the production alias remains unchanged. Actual PDF save and page
+rendering remain unverified because the browser-control surface cannot capture
+Blob downloads. Category-age estimates and age-matched ranges remain
+unsupported and must not be fabricated.
+
 ## Latest Preview browser acceptance: file review confirmed; PDF save unverified (2026-10-20 UTC)
 
 Preview deployment `dpl_4QZNRoXm9zdxASpghsgcmfTRfvMN`
