@@ -162,7 +162,9 @@ unsupported domain ages and matched ranges. Workbench, manifest, and service
 worker returned HTTP 200; API GET returned 405. A new endpoint-level regression
 exercises a valid candidate at the OpenCode 12-step limit and confirms that the
 candidate stays reviewable while every upload is marked incomplete for manual
-review. Focused API tests pass 58/58 and the full Node suite passes 168/168.
+review. The `steps` limit caps agentic iterations, not the exact number of tool
+calls; the separate 150-second sandbox limit and two-run budget remain. Focused
+API tests pass 58/58 and the full Node suite passes 168/168.
 This closes the CSV → human confirmation → report download path on the current
 deployment; it does not establish sustained provider reliability or universal
 file support. OCA-2-R remains In Progress. The sandbox-provided OpenCode CLI
