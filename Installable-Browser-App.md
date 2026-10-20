@@ -55,3 +55,5 @@ Production fallback refinement (2026-10-20): shared navigation recognizes iPadOS
 
 
 Production cache refresh (2026-10-20): after observing a stale cached workbench script in an existing installed-shell session, the release moved the shell cache to v4 and workbench script URL to v5. A new public browser session confirmed the filename now updates when a file is selected; the Install app header and PWA assets remain live. The deployed version is dpl_AjnvCrN4yzLh7r73T7Wzfu93Hknp. Native prompt behavior remains browser-dependent.
+
+Consolidated canary receipt: .tmp/published-xml-canary-receipt.json.
