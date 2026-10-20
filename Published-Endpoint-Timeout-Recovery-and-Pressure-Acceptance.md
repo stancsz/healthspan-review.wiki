@@ -4,6 +4,43 @@
 **Status:** bounded release evidence; broader reliability acceptance remains open  
 **Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
 
+## Latest candidate diagnostic: current/prior column citation (2026-10-20 UTC)
+
+The six-image 45 MP candidate run on `dpl_GfpvDvqKAmG6w7EDuiVPz4DZBeEC`
+returned HTTP 200 after 267.913 seconds but accepted 0/70 expected current/prior
+measurements and marked all six files unreadable. Two evidence-repair passes
+did not resolve the excerpt mismatch; the second repair exited 137. This is a
+failed extraction and does not establish successful timeout recovery. Receipt
+and exact-ID log:
+`.tmp/oca2-timeout-budget-candidate-GfpvD-2026-10-20/production-acceptance.json`
+and `production-exact-id-log.jsonl`.
+
+A one-page, four-category synthetic diagnostic then returned HTTP 200 on
+Preview deployment `dpl_3VQLCjhGSaT78hEoTpRbkswiser9` with eight model
+candidates, but the parser rejected all eight because their locations omitted
+the unique dated result-column locator. The exact log reported eight
+`column_date_missing` rejections, then eight `column_locator_ambiguous`
+rejections in the repair. A code-owned prompt instruction now requires every
+current/prior candidate to cite exactly one role-and-date column in both its
+location and evidence; parser gates did not change.
+
+The follow-up Preview deployment `dpl_GyaFJgJDbwew18uKwXtV5asm79i1` passed
+the same bounded case: eight of eight expected field/value/unit/date/file
+tuples accepted, including identical current/prior `Hypertension: No`
+values; no range distractors, unreadable files, unaccounted files, or key
+patterns. The client completed in 33.429 seconds. Exact request
+`4wc6f-1792533071080-84469e24debb` matches one Preview POST log with HTTP 200.
+Receipt, request body, and matching log are under
+`.tmp/oca2-four-candidate-diagnostic-2026-10-20/`.
+
+The first keyed Preview deployment returned 503 before starting the agent
+because Preview had no `OPENROUTER_API_KEY`. The key is now configured as a
+sensitive Preview-only Vercel variable; the value was not printed. Production
+alias `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` remains unchanged. The latest
+244/244 Node suite and Preview build pass. This bounded diagnostic does not
+prove 45 MP reliability, arbitrary-format coverage, current UI/PDF acceptance,
+or paced pressure. OCA-2-R stays In Progress.
+
 ## Previous bounded command timeout behavior (superseded)
 
 The earlier staged handler configured a temporary Vercel Sandbox with a
