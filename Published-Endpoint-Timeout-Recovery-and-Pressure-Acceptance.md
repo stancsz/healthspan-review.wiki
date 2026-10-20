@@ -1,29 +1,35 @@
 # 031 — Published endpoint timeout recovery and pressure acceptance
 
-## Production UI follow-through (2026-10-20 UTC)
+## Production promotion and UI PDF acceptance (2026-10-20 UTC)
 
-Ready deployment `dpl_88yxCKy8vH1ie175Satebjdw12S9` serves
-`https://healthspan-review-gules.vercel.app`. A real synthetic screenshot upload
-through the published workbench returned 12/12 grounded candidates; exact
-production request `j2dgw-1792539477452-2829ac2f4945` reconciles to HTTP 200,
-12 accepted, zero rejected/date omissions/conflicts, and zero unreadable or
-unaccounted files.
+The Ready production deployment `dpl_TYta3n2uuHbruYmQkpKgZmEHSXuz` serves
+`https://healthspan-review-gules.vercel.app` with service-worker cache v7 and
+workbench asset v7. The production browser flow used the same synthetic
+screenshot that carries the current/prior date regression evidence. Exact
+request `t4554-1792540089819-1bfa99e180d2` matches one same-deployment runtime
+record: HTTP 200, 12 candidates and 12 accepted, zero rejected/date
+omissions/conflicts, zero unreadable/unaccounted files, evidence repair not
+needed, and one initial OpenCode attempt exiting zero.
 
-The user confirmed six current measurements into a 6/35 packet. On the export
-screen, the interface showed “Review packet ready” but left the PDF download
-link disabled (`href="#"`, `aria-disabled="true"`) and showed no status. The
-production PDF UI gate therefore failed. The successful Preview PDF flow and
-page inspection below apply only to Preview; they do not verify production
-downloads. Receipt and runtime logs: `.tmp/oca2-production-ui-pdf-2026-10-20/`.
+Six current values were confirmed into a 6/35 local review. The published PDF
+link enabled, Chrome saved a 63,916-byte, 10-page US Letter report, and all ten
+pages were rendered and visually inspected. The report preserves the confirmed
+values, prior values as unselected alternatives, source evidence, explicit
+missingness, and withheld domain ages/ranges. No clipping or overlap was
+observed. Poppler logged font-substitution warnings, but every page rendered
+legibly. Receipt, saved report, renders, and exact log:
+`.tmp/oca2-production-ui-pdf-2026-10-20/`.
 
-Fix the production export and repeat actual download, saved-file, and rendered
-page inspection before closing OCA-2-R. Domain-age models and ranges remain
-unsupported, and general arbitrary-file or sustained-load reliability is not
-established.
+The first production UI attempt exposed a disabled PDF link after packet
+rebuild. Packet creation now prepares the PDF directly, and the shell/workbench
+asset versions advance to invalidate stale installable-app caches. The new
+production browser flow passes. This closes only the bounded synthetic
+production PDF gate; arbitrary-document and sustained-load reliability remain
+open. Domain-age methods and matched ranges remain unsupported.
 
 **Date:** 2026-10-20 UTC  
 **Status:** bounded release evidence; broader reliability acceptance remains open  
-**Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
+**Current deployment:** `dpl_TYta3n2uuHbruYmQkpKgZmEHSXuz` on the production alias
 
 
 ## Preview browser-to-PDF acceptance update (2026-10-20 UTC)
@@ -67,13 +73,9 @@ unsupported and must not be fabricated. OCA-2-R remains In Progress.
 
 ### Ordered remaining gates
 
-1. Verify an actually saved PDF and inspect every page after individually
-   confirming candidates in the browser.
-2. Deploy the local exact-column prompt correction to a separate candidate and
-   verify production candidate date grounding; keep the production alias unchanged.
-3. Continue varied visual, mixed-format, and timeout-recovery acceptance with
+1. Continue varied visual, mixed-format, and timeout-recovery acceptance with
    exact runtime-log reconciliation.
-4. Validate evidence-backed per-domain age algorithms and age-specific
+2. Validate evidence-backed per-domain age algorithms and age-specific
    reference populations before displaying category-age estimates.
 
 ## Exact-column image prompt passes one-page and 45 MP Preview checks (2026-10-20 UTC)
