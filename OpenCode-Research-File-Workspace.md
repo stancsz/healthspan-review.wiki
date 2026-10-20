@@ -169,3 +169,9 @@ This closes the CSV → human confirmation → report download path on the curre
 deployment; it does not establish sustained provider reliability or universal
 file support. OCA-2-R remains In Progress. The sandbox-provided OpenCode CLI
 version is not pinned or captured in current request telemetry.
+
+## Published report provenance repair — 2026-10-20 UTC
+
+The current production deployment is `dpl_HRGJFe5iyMCvzzS62rvZTEtQYV6o`, READY and aliased at the healthspan-review production URL. A browser upload of a synthetic scanned PDF returned three page-cited candidates. After separate user confirmation, the downloaded report contained the original filename, page, printed values, date, and evidence excerpts. The eight-page Letter PDF was rendered page by page and visually inspected. The report clearly states 3/35 inputs and withholds unsupported domain ages and matched reference ranges. The repair maps top-level JSON provenance in the PDF renderer and cache-busts the relevant assets.
+
+A current-alias synthetic CSV request also passed (four line-grounded candidates in 13.4 seconds, no unaccounted files, and no provider-key pattern). The API rejects GET with 405. Local verification passes 175/175 Node tests and all 20 project checks; E-005 remains blocked. OCA-2-R remains In Progress because this bounded synthetic acceptance does not establish sustained provider reliability or universal file support. Numeric category ages and age/sex-matched ranges remain unimplemented pending a reproducible validated model and matched reference data.
