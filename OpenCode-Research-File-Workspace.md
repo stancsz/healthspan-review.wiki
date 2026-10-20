@@ -141,3 +141,11 @@ files were accounted for, source evidence was grounded, expected clipped and
 unreadable warnings were present, and no provider-key pattern appeared. These
 two post-alias-fix windows pass 10/10; they remain short synthetic samples and
 do not establish long-term provider reliability or universal file support.
+
+Current `/workbench` report acceptance loaded the complete synthetic 35-field
+case and downloaded a 47,619-byte, seven-page Letter PDF. Visual inspection of
+pages 1–3 confirmed a readable cover, 35/35 canonical fields, age/sex context,
+and explicit withheld category-age/matched-range status because no approved
+domain models and reference panels are available. This demo report path is
+separate from the previously accepted 51-page source extraction → human
+confirmation → PDF export flow on the live alias.
