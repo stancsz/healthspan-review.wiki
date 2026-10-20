@@ -66,3 +66,5 @@ The production alias now serves READY deployment `dpl_McmEbXoN56VHRjmUuLqUXKS5Zj
 ### Current production header check (2026-10-20 UTC)
 
 READY deployment `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` serves the public alias. A fresh live `/workbench` session confirms the **Install app** button remains in the top header. The embedded browser shows the browser-menu instructions; it does not expose `beforeinstallprompt`, so native prompt firing remains browser-dependent and is not claimed.
+
+Current-release asset check: requests to `/workbench`, `/agent`, `/manifest.webmanifest`, `/service-worker.js`, `/icons/app-icon-192.png`, and `/icons/app-icon-512.png` returned HTTP 200. Content types were HTML, `application/manifest+json`, JavaScript, and PNG as expected; the worker sets `Service-Worker-Allowed: /`.
