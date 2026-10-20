@@ -236,13 +236,13 @@ A fresh production browser round trip then uploaded a synthetic conflict record,
 
 Local acceptance passes 196/196 Node tests, docs verification (179 Python plus 29 Node checks in its receipt), and canonical 20/20 with E-005 blocked. OCA-2-R remains In Progress: short bounded windows do not establish sustained provider availability or universal file support. Numeric category ages and age/sex-matched ranges remain withheld under BIOAGE-DOMAIN-1 pending approved models, panels, uncertainty, and validation.
 
-## HTML ingestion and current published endpoint acceptance (2026-10-20 UTC)
+## Previous HTML ingestion and published endpoint acceptance (2026-10-20 UTC)
 
 The current READY deployment is `dpl_G14Yrt9sXcZwmhAo5wpvyrrMCvbp`. Minimal `.html`/`.htm` measurement tables now pass through bounded, inert text preparation: hidden head/script/style/template blocks and tags are removed, common and numeric entities are decoded, and original physical line numbers are retained. Uploaded markup and visible instructions remain untrusted and are never executed. A focused regression check retains fasting glucose 96 mg/dL and HbA1c 5.1% while rejecting the injected 999 value. A public synthetic request returned those two source-supported candidates, no unreadable/unaccounted upload, and no provider-key pattern.
 
 The fresh 20-request acceptance matrix passed 20/20 over four concurrent five-request windows at least 70 seconds apart. It covered five common formats, five structured formats (including HTML), mixed batches, a 51-page PDF, a scanned PDF, exact 2 MiB/3 MiB boundaries, clipping, opaque content, filename collisions, and oversize preflight. Eighteen valid analyses returned HTTP 200; two expected preflight cases returned HTTP 400. Independent Vercel log correlation matched every request and candidate/unreadable/accounting totals. The reviewer marked this bounded synthetic set PASS. It does not prove universal file compatibility, provider uptime, or sustained load.
 
-## Current READY 20-request pressure acceptance (2026-10-20 UTC)
+## Previous READY 20-request pressure acceptance (2026-10-20 UTC)
 
 READY `dpl_BGD2hcZquDahT5RP9ULgcz2Crr2x` received 20 synthetic requests across four concurrent five-request windows starting at 12:44:26, 12:45:36, 12:46:46, and 12:47:56 UTC. Eighteen analyses returned HTTP 200; the two expected filename-collision and one-byte-over-limit preflights returned HTTP 400. Coverage included PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, XML, a six-format batch with opaque input, selectable and scanned PDFs, a 51-page PDF, exact 2 MiB and 3 MiB boundaries, a clipped workbook, conflicts, instruction-like content, and invalid filename/size cases.
 
@@ -253,3 +253,34 @@ Receipts: `.tmp/oca2-sustained-pressure-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x-2026-10
 ### XML namespace source-grounding hardening (2026-10-20 UTC)
 
 READY production deployment `dpl_B732YGjzYor2qAw5nG8r7x93EUSr` now serves the published alias. XML candidate reconciliation checks semantic namespace URIs and context attributes, decodes predefined/numeric references without DTD expansion, and fails closed on custom or malformed ampersands. It excludes reference-range namespace values, including literal and escaped forms. Independent review verified literal, numeric, custom, and missing-semicolon decoys reject, while a benign numeric-escaped namespace still accepts. The live synthetic XML request returned only fasting glucose 94 mg/dL from `<lab:result>`; reference-namespace 997 mg/dL was excluded. The file had no unreadable or unaccounted status. Its matching sanitized Vercel log reports HTTP 200, one accepted candidate, zero unreadable/unaccounted, 13.2 seconds, and no provider-key pattern. Local verification: focused XML 2/2; Node 221/221; docs verification passed 179 Python and 29 Node checks; canonical verifier passed 20/20 with E-005 blocked. Receipts: `.tmp/oca2-xml-namespace-dpl_B732YGjzYor2qAw5nG8r7x93EUSr.json` and `.tmp/oca2-xml-namespace-dpl_B732YGjzYor2qAw5nG8r7x93EUSr-vercel-log.json`. This tests bounded source grounding; it is not clinical validation. OCA-2-R remains In Progress, and numeric domain ages/age-matched ranges remain unsupported.
+
+## Latest production browser and repeat pressure acceptance (2026-10-20 UTC)
+
+READY `dpl_6cuorYWRvp8hKQgAYJbQxXtcC7dL` serves the published Vercel alias.
+A fresh synthetic browser flow returned three source-line candidates; all were
+individually confirmed, reviewed as 3/35 measurements, and included in the
+downloaded eight-page, 49,801-byte US Letter PDF. All pages were rendered and
+visually checked without observed clipping or overlap. The PDF retains
+provenance, missingness, and withheld domain ages/reference ranges. Its receipt,
+PDF, and matching sanitized Vercel log are
+`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL.json`,
+`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL.pdf`, and
+`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL-vercel-log.json`.
+
+A separate paced matrix sent 20 synthetic requests in four five-request
+windows spaced 70 seconds apart. Eighteen analyses returned HTTP 200 in
+14.3–44.5 seconds; two expected preflight cases returned HTTP 400. The raw
+strict score is 17/20. Offline source review accepted the PNG row and JSON
+line candidates using exact evidence, and reviewed the mixed six-file response:
+all 18 expected candidates were returned, the opaque file was marked
+unreadable, and no upload was unaccounted. An additional narrow unreadable
+warning for an instruction-like DOCX paragraph coexists with four grounded
+DOCX candidates and remains a response-quality caveat. The offline
+adjudication therefore records 20/20 accounted responses on this same run;
+the raw score is preserved. Production logs match all 20 saved responses by
+exact Vercel request ID/status/candidate/unreadable/unaccounted counters, with no common
+provider-key pattern. Receipts are linked in the current acceptance entry in
+[`ROADMAP.md`](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md).
+The finite synthetic run is not an uptime, sustained-reliability, universal
+format, or clinical-readiness claim. OCA-2-R remains In Progress and E-005
+remains blocked.
