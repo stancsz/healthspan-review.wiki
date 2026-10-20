@@ -1,5 +1,26 @@
 # 031 — Published endpoint timeout recovery and pressure acceptance
 
+## Production UI follow-through (2026-10-20 UTC)
+
+Ready deployment `dpl_88yxCKy8vH1ie175Satebjdw12S9` serves
+`https://healthspan-review-gules.vercel.app`. A real synthetic screenshot upload
+through the published workbench returned 12/12 grounded candidates; exact
+production request `j2dgw-1792539477452-2829ac2f4945` reconciles to HTTP 200,
+12 accepted, zero rejected/date omissions/conflicts, and zero unreadable or
+unaccounted files.
+
+The user confirmed six current measurements into a 6/35 packet. On the export
+screen, the interface showed “Review packet ready” but left the PDF download
+link disabled (`href="#"`, `aria-disabled="true"`) and showed no status. The
+production PDF UI gate therefore failed. The successful Preview PDF flow and
+page inspection below apply only to Preview; they do not verify production
+downloads. Receipt and runtime logs: `.tmp/oca2-production-ui-pdf-2026-10-20/`.
+
+Fix the production export and repeat actual download, saved-file, and rendered
+page inspection before closing OCA-2-R. Domain-age models and ranges remain
+unsupported, and general arbitrary-file or sustained-load reliability is not
+established.
+
 **Date:** 2026-10-20 UTC  
 **Status:** bounded release evidence; broader reliability acceptance remains open  
 **Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
