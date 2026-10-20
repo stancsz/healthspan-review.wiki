@@ -150,7 +150,7 @@ domain models and reference panels are available. This demo report path is
 separate from the previously accepted 51-page source extraction → human
 confirmation → PDF export flow on the live alias.
 
-Latest published-endpoint browser end-to-end acceptance (2026-10-20 UTC):
+Earlier published-endpoint browser end-to-end acceptance (2026-10-20 UTC):
 Vercel confirms deployment `dpl_3qYzemDJcZs2d71jZ43Mg3mkhFMo` is READY on the
 production alias. A synthetic CSV uploaded in `/workbench` produced four
 grounded candidates with physical source lines: fasting glucose 98 mg/dL,
