@@ -119,3 +119,17 @@ of historical failures and the lack of sustained reliability evidence.
 Current production PWA check: the workbench accessibility tree exposes the
 top-header **Install app** control, and the workbench, manifest, service worker,
 and 192/512 app icons all return HTTP 200 with expected content types.
+
+Independent review found that a candidate citing a sandbox-normalized filename
+could be dropped. The parser now maps unique normalized aliases to the original
+upload and preserves fail-closed behavior for ambiguous aliases. Regressions
+cover normalized names and all 12 model steps appearing after 240 tool events.
+The focused API suite passes 57/57; the full Node suite passes 167/167.
+Deployment `dpl_3qYzemDJcZs2d71jZ43Mg3mkhFMo` passed a fresh five-case
+production window 5/5 in 11.2–27.7 seconds on exact 2 MiB text, exact 3 MiB
+six-file text, 51-page selectable PDF, scanned PDF, and mixed six-format
+uploads. File accounting, source evidence, and partial/unreadable warnings
+passed; no provider-key pattern appeared. A separate live `labs?.custom` test
+returned the source-grounded 92 mg/dL candidate with the original filename.
+Keep OCA-2-R In Progress because previous provider/schema/timeout failures
+remain and these bounded windows do not demonstrate sustained reliability.
