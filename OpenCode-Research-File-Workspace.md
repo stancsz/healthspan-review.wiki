@@ -149,3 +149,21 @@ and explicit withheld category-age/matched-range status because no approved
 domain models and reference panels are available. This demo report path is
 separate from the previously accepted 51-page source extraction → human
 confirmation → PDF export flow on the live alias.
+
+Latest published-endpoint browser end-to-end acceptance (2026-10-20 UTC):
+Vercel confirms deployment `dpl_3qYzemDJcZs2d71jZ43Mg3mkhFMo` is READY on the
+production alias. A synthetic CSV uploaded in `/workbench` produced four
+grounded candidates with physical source lines: fasting glucose 98 mg/dL,
+HbA1c 5.6%, albumin 4.3 g/dL, and grip strength 31 kg. All four were selected
+and confirmed into the review; the browser downloaded a 50,563-byte, eight-page
+Letter PDF. Every page was rendered and inspected. The report preserves values
+and citations, records 4/35 fields and leaves the rest missing, and withholds
+unsupported domain ages and matched ranges. Workbench, manifest, and service
+worker returned HTTP 200; API GET returned 405. A new endpoint-level regression
+exercises a valid candidate at the OpenCode 12-step limit and confirms that the
+candidate stays reviewable while every upload is marked incomplete for manual
+review. Focused API tests pass 58/58 and the full Node suite passes 168/168.
+This closes the CSV → human confirmation → report download path on the current
+deployment; it does not establish sustained provider reliability or universal
+file support. OCA-2-R remains In Progress. The sandbox-provided OpenCode CLI
+version is not pinned or captured in current request telemetry.
