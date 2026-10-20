@@ -195,18 +195,21 @@ from a synthetic, human-confirmed review; its eight-page Letter PDF preserved
 the four confirmed values, source provenance, 4/35 completeness, and the
 withheld category-age/reference status.
 
-Deployment `dpl_FVuFVMDdtpZyPjxgXvymKhxQk9yW` strengthens image and scanned-page
-transcription guidance in both the server agent instructions and the
-workbench's normal request. Two five-request windows on the preceding
-deployment returned 4/5 each. The latest five-request concurrent window on the
-current deployment returned 3/5: scanned-PDF evidence was rejected and the
-mixed-format batch omitted several expected candidates. A separate isolated
-scanned-PDF request returned all three expected dated, page-grounded values.
-No provider-key pattern appeared. Local checks pass 76/76 focused API tests,
-187/187 Node tests, and all 20 canonical checks with E-005 blocked.
+Deployment `dpl_6uuwDf91KRVs9KEhxZH7sADmo6op` includes explicit image and
+scanned-page instructions in both the server agent guidance and the workbench
+request. It omits an unverified visual date with a manual-review note while
+preserving supported field/value/unit candidates; conflicting quoted dates and
+unsupported units still fail closed. The latest concurrent pressure window on
+the prior deployment returned 3/5; two earlier windows returned 4/5 each. On
+the current deployment an isolated scanned PDF returned all three expected
+page-grounded values; an isolated mixed batch returned 17/18 expected
+candidates and flagged its PNG for manual review. No provider-key pattern
+appeared. Local checks pass 77/77 focused API tests, 188/188 Node tests, and
+all 20 canonical checks with E-005 blocked. No concurrent pressure window has
+run after this repair.
 
-Keep OCA-2-R In Progress. The isolated scan success does not erase the
-concurrent failures; stable visual extraction, universal file compatibility,
-and sustained provider availability remain unverified. Category-specific ages
-and age/sex-matched ranges also remain withheld under BIOAGE-DOMAIN-1 pending
-approved models, compatible reference panels, uncertainty, and validation.
+Keep OCA-2-R In Progress. The isolated scan result does not establish reliable
+visual extraction under load, universal file compatibility, or sustained
+provider availability. Category-specific ages and age/sex-matched ranges also
+remain withheld under BIOAGE-DOMAIN-1 pending approved models, compatible
+reference panels, uncertainty, and validation.
