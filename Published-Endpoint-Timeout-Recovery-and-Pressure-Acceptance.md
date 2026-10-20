@@ -189,3 +189,23 @@ and timeout recovery remains unverified.
 
 Receipts: `.tmp/oca2-local-m3-45mp-preflight-2026-10-20/opencode-local-timepoint-preflight.jsonl`,
 `production-retest-new-dpl.json`, and `production-log-summary.json`.
+
+## Local text-backed timepoint recovery audit (2026-10-20 UTC)
+
+Independent review found one remaining local parser path: if a current/prior
+column claim failed scoped validation, generic source-text recovery could find
+the same value elsewhere in the complete CSV row and accept it under the wrong
+timepoint. The handler now rejects failed explicit timepoint claims without
+calling generic whole-row recovery, and does not apply collection-date recovery
+to explicit current/prior candidates. A source-indexed CSV regression places
+the claimed current value only in the prior column and confirms rejection.
+
+Independent review found no remaining generic-recovery bypass. Current/prior
+readings in narrative text without an explicit dated column locator are
+rejected; supporting them requires a separately scoped rule. The full suite
+passes 241/241. Replaying the saved actual MiniMax M3 output still accepts all
+70 expected candidates across 35 fields, with both exact dates, complete file
+accounting, and no range leakage. This fix remains local and has not been
+deployed or model-tested. The earlier staged production request omitted all 35
+prior dates, and timeout recovery remains unverified. Keep OCA-2-R In
+Progress.
