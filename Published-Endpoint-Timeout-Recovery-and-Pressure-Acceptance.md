@@ -233,3 +233,22 @@ recovery budgets are revised; keep OCA-2-R In Progress.
 
 Receipt: `.tmp/oca2-prior-date-candidate-9Ak2RJ-2026-10-20/production-retest-response.json`;
 headers and exact-ID log are in the same directory.
+
+## Local timeout-budget and timepoint-unit follow-up (2026-10-20 UTC)
+
+The local OpenCode initial-command cap is now 85 seconds and same-session
+recovery remains capped at 60 seconds, dynamically bounded by sandbox lifetime
+minus the existing 3-second shutdown reserve. The 150-second sandbox cap is
+unchanged. A deterministic test models 60 seconds remaining at recovery time,
+checks the maximum 57-second timeout, verifies `--continue`, and confirms
+fail-closed behavior. The independent reviewer found the split stays within the
+platform lifetime.
+
+Unit validation for explicit current/prior candidates now checks only the
+cited timepoint column. A CSV regression with the same number but different
+units in current and prior columns rejects borrowing the prior unit. The full
+Node suite passes 242/242; saved actual MiniMax M3 output still parses 70/70
+with the exact dates and no range leakage. These changes are local only. No
+additional production model request has run, so prior-date acceptance on the
+corrected code and timeout recovery remain unverified. OCA-2-R remains In
+Progress.
