@@ -4,6 +4,45 @@
 **Status:** bounded release evidence; broader reliability acceptance remains open  
 **Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
 
+## Image-label repair and paced mixed-format acceptance (2026-10-20 UTC)
+
+The Preview-only code change adds a literal-label instruction to evidence
+repair when an image or PDF candidate was rejected with
+`field_label_missing`. It requires the printed label, value, and full unit in
+one excerpt; unreadable labels stay unresolved. Parser checks were not relaxed.
+Focused API tests pass 122/122, including a negative test that rejects missing
+printed labels for both a screenshot and scanned PDF. An independent read-only
+review approved the targeted scope.
+
+Fresh Preview deployment `dpl_8oUdY3zweVzWHNiBGYUtwQ63Nnsy` passed the earlier
+six-format failure fixture with 6/6 expected candidates. It then passed four
+paced windows of five synthetic mixed PDF/PNG/CSV/XLSX/DOCX/XML requests: 20/20
+HTTP 200, 6/6 exact candidates per request, complete file accounting, zero
+rejections, unreadable files, or unaccounted files. All 20 client request IDs
+match exact Vercel completion logs. Receipt and logs:
+`.tmp/oca2-preview-paced-20-image-label-fix-2026-10-20/`. The fourth window's
+server-side completions took 53–63 seconds, slower than the first three.
+
+The previous 9/10 Preview pressure result remains part of the history. This
+20/20 result establishes one bounded synthetic mixed-format campaign, not
+general image or arbitrary-document reliability or clinical readiness. The
+production alias `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` was not changed. A production
+image request still omitted all 12 requested dates. Actual PDF saving and page
+rendering for the latest local direct-Blob link change remain unverified; an
+earlier published PDF report was saved and visually checked. Category ages and age-matched ranges remain
+unsupported and must not be fabricated. OCA-2-R remains In Progress.
+
+### Ordered remaining gates
+
+1. Verify an actually saved PDF and inspect every page after individually
+   confirming candidates in the browser.
+2. Fix and verify production candidate date grounding on a separate candidate
+   deployment; keep the production alias unchanged.
+3. Continue varied visual, mixed-format, and timeout-recovery acceptance with
+   exact runtime-log reconciliation.
+4. Validate evidence-backed per-domain age algorithms and age-specific
+   reference populations before displaying category-age estimates.
+
 ## Exact-column image prompt passes one-page and 45 MP Preview checks (2026-10-20 UTC)
 
 Preview deployment `dpl_Cv9x5riKAjGvtVFvMthQZPt2rnFk` received two bounded
