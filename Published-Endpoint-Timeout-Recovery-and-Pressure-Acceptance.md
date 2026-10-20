@@ -36,8 +36,8 @@ unsupported and must not be fabricated. OCA-2-R remains In Progress.
 
 1. Verify an actually saved PDF and inspect every page after individually
    confirming candidates in the browser.
-2. Fix and verify production candidate date grounding on a separate candidate
-   deployment; keep the production alias unchanged.
+2. Deploy the local exact-column prompt correction to a separate candidate and
+   verify production candidate date grounding; keep the production alias unchanged.
 3. Continue varied visual, mixed-format, and timeout-recovery acceptance with
    exact runtime-log reconciliation.
 4. Validate evidence-backed per-domain age algorithms and age-specific
