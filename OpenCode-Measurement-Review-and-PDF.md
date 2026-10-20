@@ -1,5 +1,31 @@
 # OpenCode measurement review and PDF report
 
+## Latest production scanned-PDF and PNG source-attribution acceptance (2026-10-20)
+
+READY deployment `dpl_BGD2hcZquDahT5RP9ULgcz2Crr2x` includes a source-location
+guard for raster candidates: generic locations are explicitly marked as not
+distinguishing the measurement line, while repeated locations for distinct
+evidence lines carry a manual visual-check warning. Grounded candidates are
+retained, and the server does not invent coordinates. Specific line/region
+locators and original PDF page citations are preserved. An independent review
+found the focused implementation and tests sound.
+
+Five concurrent synthetic production requests each contained a true image-only
+scanned PDF (zero extractable text), a PNG with conflicting readings for the
+same three fields, and an opaque binary. The corrected offline reconciliation
+matches all six expected field/value/unit/file/evidence candidates per
+request; all PDF citations name original page 1, PNG values remain attached to
+their own files, every opaque file is unreadable, all uploads are accounted
+for, and no provider-key pattern appears. Sanitized Vercel logs match all five
+request IDs, response statuses, and candidate/unreadable/unaccounted counters.
+The original harness receipt says 0/5 because it compared local Windows paths
+instead of the endpoint's canonical basenames for the PNG and opaque files;
+that raw receipt is retained beside the corrected recheck. Independent review confirms all five tuples and logs; the visible collection date was conservatively left unattached to individual measurements. No requests were
+retried. This one targeted window does not establish sustained reliability or
+universal file support. Receipts: `.tmp/oca2-live-scanned-attribution-2026-10-20.json`,
+`.tmp/oca2-live-scanned-attribution-vercel-logs.jsonl`, and
+`.tmp/oca2-live-scanned-attribution-recheck-2026-10-20.json`.
+
 ## Current selectable-PDF and PNG attribution stress recheck (2026-10-20)
 
 The current READY deployment (`dpl_8bZna3YVvwzwmx1xMwC1YJx3GC5Y`) handled five
@@ -218,3 +244,6 @@ A fresh production workbench run uploaded synthetic `current-e2e-labs.txt`, revi
 The top-header Install app feature is already live. Vercel serves `/workbench`, `/agent`, manifest, 192/512 icons, and service worker with HTTP 200 and expected types; GitHub Pages serves its workbench, manifest, icons, and service worker with HTTP 200. The embedded browser displays its browser-menu fallback because it does not expose `beforeinstallprompt`; native prompt acceptance remains browser-dependent. Numeric domain ages/ranges and E-005 remain blocked. Keep OCA-2-R In Progress.
 
 Visual PDF check (2026-10-20): the current eight-page production report was rendered locally at 1.35x and every page inspected. Page breaks, source evidence, all-35-field missingness table, withheld category ages, footers and page numbers were legible; no clipping or overlap was found.
+
+
+Final local checks: 218/218 Node tests; canonical verifier 20/20 (status=passed, clinical_gate=E-005 blocked); git diff --check clean. The source hardening is live in READY deployment dpl_BGD2hcZquDahT5RP9ULgcz2Crr2x.
