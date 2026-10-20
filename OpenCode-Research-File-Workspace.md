@@ -1,284 +1,57 @@
-# OpenCode research file workspace
+# OpenCode Research File Workspace
 
-**Status (2026-10-19):** deployed at the production app. Current provider-backed
-synthetic checks, deployment, and repository status are recorded in
-[`ROADMAP.md`](../../ROADMAP.md) OCA-1 and the active [goal](../../GOAL.md).
+**Current status (2026-10-19):** feature-level independent acceptance is READY for the bounded synthetic/de-identified scope. The free public `/agent` workspace is live at [the production app](https://healthspan-review-gules.vercel.app/agent). See [OCA-1 in the roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md), [the active goal](https://github.com/stancsz/healthspan-review/blob/main/GOAL.md), and [the source implementation](https://github.com/stancsz/healthspan-review).
 
-The `/agent` workspace uses the actual OpenCode runtime with MiniMax M3 through
-OpenRouter. It is separate from the existing measurement workbench; that
-workbench continues to parse CSVs in the browser. The agent has been verified
-on bounded PDF, image, CSV/TSV, TXT, DOCX, and XLSX fixtures; it accepts other
-file extensions inside the same request bounds but may report them unreadable.
-The API enforces explicit consent before accepting files.
+## What it does
 
-Each run uses a one-CPU Vercel Sandbox with network egress limited to OpenRouter.
-A Vercel firewall transform injects the server-side OpenRouter key into
-requests, so it is not sent to the browser or placed in the agent VM. Sandbox
-stop is requested after each run. The final PDF repair uses a 150-second
-sandbox cap and a 180-second function limit. Public use is free for now, with
-request-size/runtime limits and an active per-IP Vercel Firewall rule.
+The workspace runs the actual OpenCode CLI with agent tools in a Vercel Sandbox and uses MiniMax M3 through OpenRouter. It can summarize documents, inspect screenshots, explain tables, compare files, and prepare research notes.
 
-Use synthetic or de-identified material only. The app does not approve
-identifiable health data, clinical decisions, diagnosis, or treatment. Content
-processing/retention by OpenRouter and its model providers is governed by their
-policies. Users should verify summaries against their sources.
+Verified extensions: PDF, PNG, JPG/JPEG, WebP, GIF, CSV/TSV, TXT, Markdown, JSON, DOCX, and XLSX. Other extensions can be uploaded within the same bounds, but may be reported unreadable. Limits: six files, 2 MB each, 3 MB total, 4,000-character task, 16,000-character answer, 150-second sandbox maximum, 180-second Vercel function maximum, one vCPU. The shared Vercel Firewall rule limits POSTs to both AI endpoints to five per IP per 60 seconds.
 
-## Current production acceptance (2026-10-20 UTC)
+The measurement workbench remains a separate path: its SECA and clinical CSV parsing stays in the browser. Files enter the agent workspace only when the user chooses them and confirms the per-request disclosure. Both UI and API require consent.
 
-READY deployment `dpl_6cuorYWRvp8hKQgAYJbQxXtcC7dL` serves the published
-Vercel alias. A browser upload of one synthetic text file returned three
-source-line candidates. Each was individually confirmed, reviewed as 3/35
-measurements, and included in the downloaded eight-page, 49,801-byte US Letter
-PDF. All pages were rendered and visually checked without observed clipping
-or overlap. Missing measurements and unavailable category ages and
-age/sex-matched ranges remain explicit in the report. The production receipt,
-PDF, and matching sanitized server log are
-`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL.json`,
-`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL.pdf`, and
-`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL-vercel-log.json`.
+## Privacy and safety
 
-A repeat matrix exercised 20 synthetic requests through four concurrent
-five-request windows spaced 70 seconds apart. Eighteen analysis requests
-returned HTTP 200; two expected invalid-input preflights returned HTTP 400.
-The raw strict harness scored 17/20. A separate source-based review accepted
-the three mismatches based on exact PNG row evidence, exact JSON line evidence,
-and full candidate/unreadable/unaccounted review for the mixed batch. The mixed
-response also included an extra narrow unreadable warning for an
-instruction-like DOCX paragraph while returning four grounded DOCX candidates;
-this remains a response-quality caveat. Production logs match all 20 saved
-responses by exact Vercel request ID, status, and candidate/accounting counters, and showed
-no common provider-key pattern. The raw and adjudicated receipts, log export,
-and reconciliation are linked in the current `ROADMAP.md` section. This
-finite synthetic matrix does not establish uptime, long-duration provider
-reliability, or universal file compatibility. OCA-2-R remains In Progress;
-E-005 remains blocked.
+Use synthetic or de-identified material only. Do not submit identifiable health information. The app sends selected files and the task to its Vercel function, OpenCode in the temporary sandbox, and OpenRouter for model processing. Vercel brokers the server-side OpenRouter key into outbound request headers; the key is not sent to browser code or placed in the sandbox. Egress is restricted to OpenRouter. Sandbox stop is requested after each run; stop is best effort, with the 150-second maximum lifetime as a bound. Readable PDFs receive a bounded text companion with explicit original-page markers. In deployment `dpl_84BNxkZmNr9VZT7cZpbbQRbSnuSq`, the original is removed through the Vercel Sandbox filesystem API after the companion is written. If removal fails, or extraction produces no meaningful text, the source stays available for visual inspection. The app does not save uploaded files or log request/response bodies. OpenRouter and underlying model providers govern their own processing and retention under their policies.
+
+The output may be wrong or incomplete. Check it against the source. This is research-use-only software; it is not approved for identifiable health data or clinical decisions and does not diagnose, recommend treatment, or establish a validated health measure. E-005, user-value research, patient-data governance, and clinical approval remain open.
+
+For health measurement review, confirmed values can be sent from the agent workspace into the browser-local 35-field workflow. The downloadable report and its age/reference limitations are described in [[OpenCode-Measurement-Review-and-PDF]]. Numeric domain ages are withheld; age/sex-specific reference ranges are unavailable in the current workflow.
 
 ## Verification
 
-Production deployment `dpl_8KaLS7mtzUMXQyEXRqvWxUpk5vBP` serves
-https://healthspan-review-gules.vercel.app/agent. Fourteen API tests pass.
-Synthetic CSV, PDF-only, screenshot-only, and combined PDF/screenshot uploads
-returned useful results; the test PDF's instruction-like string was handled as
-untrusted data. The browser file-picker → consent → submit flow was verified,
-and workspace tools extracted PDF text. Missing or false consent returned HTTP 400. The source-matched
-public page, CSS, and JS contain no OpenRouter key; API GET returns 405 without
-key exposure. The prior handler failed before request validation because
-CommonJS loaded an ESM-only dependency. Commit `ca9e350` loads the Sandbox SDK's
-ESM entry; current CI passes on Linux and Windows. A post-deploy synthetic CSV
-request returned HTTP 200, three rows, and mean 20 without key exposure. The
-5 requests/minute/IP Vercel Firewall rule covers both AI POST
-routes. A bounded production pressure run across two five-request windows
-tested DOCX, PDF, PNG, CSV, and TXT fixtures: 9 of 10 returned HTTP 200. A
-51-page synthetic PDF hit the old 90-second sandbox cap and returned 502;
-sanitized Vercel logs confirmed exit 143 near that cap. The local repair streams
-`pdftotext` output into a 120,000-character limit, labels every extracted page
-with its original number (including blank leading pages), and uses a 150-second
-sandbox cap with a 180-second function cap. Local verification passed 118 Node
-tests plus the canonical and docs verifiers. Commit `b711b4c` is deployed as
-`dpl_7mxwzXFcbycZ9gtD4haCv6B3NpWF`, and Vercel metadata confirms the
-180-second function timeout. A targeted production 51-page retry returned a
-bounded 502 after 106.6 seconds. Sanitized logs show a tool call but no valid
-measurement JSON after the single schema retry. The timeout increase did not
-fix this case. Follow-up commit `850be97` omits successfully extracted source
-PDFs from OpenCode's workspace list and directs it to the numbered text
-companion only. It is deployed as `dpl_9UACvM5CzGJWs8fEuvRnJsrk5LLj`, with the
-180-second function timeout confirmed. A targeted production rerun of the
-synthetic 51-page PDF returned HTTP 200 in 100.9 seconds with six candidates,
-source locations/evidence, exact filename, zero unreadable files, and no
-OpenRouter-key pattern. The original two-window sample remains 9/10 and is not
-a general reliability estimate. Full local verification passes 121 Node
-tests, the canonical verifier, and docs verification. Independent review found
-that `850be97` hid the original PDF path in instructions but left the file
-accessible in the sandbox, and found a duplicate-filename fallback edge case.
-Commit `5d8fe7b` uses the Vercel SDK's `sandbox.fs.unlink` only after the text
-companion is written and identifies the source by exact workspace path. If
-deletion fails, the original stays listed and the companion is not advertised;
-PDFs without meaningful extracted text remain available for visual inspection.
-The fix is deployed as `dpl_84BNxkZmNr9VZT7cZpbbQRbSnuSq`, with the 180-second
-function timeout confirmed. The targeted synthetic 51-page rerun returned HTTP
-200 in 109.4 seconds with six candidates, source locations/evidence, exact
-filename, zero unreadable files, and no key pattern. A second detail rerun
-returned the same six values and page citations as the known synthetic fixture
-(pages 1, 7, 13, 19, 49, and 50) in 87.2 seconds, but marked one item
-unreadable. Full local verification
-passes 121 Node tests, the canonical verifier, and docs verification. A fresh
-five-request production window on the final deployment then tested synthetic
-DOCX, the same 51-page PDF, screenshot, CSV, and TXT fixtures. All five
-returned HTTP 200 in 33.3, 66.4, 14.0, 11.8, and 14.9 seconds respectively,
-with source locations/evidence and no key pattern. The PDF returned six
-candidates and zero unreadable files. This adds a successful current-deployment
-mixed-format sample; the earlier 9/10 sample is retained and neither window
-establishes sustained reliability. The full candidate-confirmation and PDF
-download flow has been verified for synthetic DOCX and small-text inputs, but
-not yet for the 51-page PDF. The independent reviewer found no concrete defect
-in the final cleanup flow. The
-initial pressure sample remains 9/10; this targeted case is not a general
-reliability guarantee. OCA-2 is complete for the bounded
-synthetic/de-identified scope; age-model and clinical gates remain open.
-Deployment and commit state are tracked in `GOAL.md` and `ROADMAP.md`.
+Fourteen API tests pass. Production synthetic CSV, PDF-only, screenshot-only, and combined PDF/screenshot uploads returned useful results. The PDF's instruction-like test string was treated as untrusted data. Missing or false consent returned HTTP 400. Production feature deployment `dpl_FWWst1FSjvuiEaCFvcf2RnQuS2fs` serves the workspace. Live page/CSS/JS match source hashes and contain no OpenRouter key; a GET to the API returns 405 without key exposure. The 5 requests/minute/IP Vercel Firewall rule covers both AI POST routes.
 
-The OpenRouter key is configured as a sensitive Production environment variable
-and is brokered to egress by Vercel; it does not enter the sandbox. E-005, IR1,
-identifiable health data governance, and clinical use remain unchanged.
+The user-facing feature is independently accepted for the bounded scope above. The browser file-picker → consent → submit flow was verified; workspace tools extracted PDF text and summarized the screenshot. The embedded instruction-like PDF text was treated as untrusted. Source commits `efd678d` and `6ba8164` are pushed to `main`, and Project #4 item OCA-1 is Done. This feature does not change the E-005, IR1, patient-data governance, or clinical-use status.
+
+For OCA-2 reliability, two five-request synthetic production windows returned 9/10 HTTP 200 across DOCX, PDF, PNG, CSV, and TXT. The initial 51-page PDF exceeded the old 90-second sandbox cap. Deployment `dpl_84BNxkZmNr9VZT7cZpbbQRbSnuSq` applies the 150-second sandbox and 180-second function limits and removes a successfully extracted source PDF before OpenCode starts. Its targeted 51-page retry returned HTTP 200 in 109.4 seconds with six source-located candidates. A second detail rerun returned the same six values and page citations as the known synthetic fixture (pages 1, 7, 13, 19, 49, and 50) in 87.2 seconds, but marked one item unreadable while the earlier response marked none. An independent reviewer rechecked the SDK cleanup and fallback tests and found no remaining concrete defect. These targeted results are not a general reliability guarantee; category-age and clinical gates remain open.
+
+A fresh production five-request window against the final deployment then tested
+synthetic DOCX, the same 51-page PDF, screenshot, CSV, and TXT. All five
+returned HTTP 200 in 33.3, 66.4, 14.0, 11.8, and 14.9 seconds, with source
+locations/evidence, zero unreadable files, and no key-pattern exposure. The PDF
+returned six candidates. This adds a current-deployment mixed-format pass, but
+does not replace the earlier 9/10 sample or establish sustained reliability.
+The full browser candidate-confirmation and PDF-download path is verified for
+synthetic DOCX and small-text inputs; it has not been run end to end with the
+51-page PDF.
 
 Additional production acceptance (2026-10-19): a single request containing
 synthetic DOCX, small PDF, PNG, CSV, and TXT returned 17 evidence-bearing
 candidates across all five files, with zero unreadable files. A separate
-synthetic XLSX request returned glucose 98 mg/dL from row 2/cells A2:C2 and
-HbA1c 5.6% from row 3/cells A3:C3, with sheet/cell citations. Both were served
-by MiniMax M3 via OpenRouter without a key-pattern exposure. This confirms
-these formats and mixed-file batching for the tested fixtures, not universal
-file compatibility or the untested 51-page PDF UI flow.
+synthetic XLSX request returned fasting glucose 98 mg/dL from row 2/cells
+A2:C2 and HbA1c 5.6% from row 3/cells A3:C3. Both responses used MiniMax M3 via
+OpenRouter without key-pattern exposure. These checks cover mixed-file intake
+and workbook cell provenance for these fixtures, not universal file support
+or the untested 51-page PDF UI flow.
 
-## Per-domain age output status
 
-The downloadable measurement-review PDF reports domain coverage, but it does
-not currently run a validated per-domain age algorithm. A 2026 paper reports
-NHANES KDM models for body, heart, liver, and kidney age; its exact biomarker
-panels exceed the app's current 35 fields. The paper does not publish fitted
-coefficients or analysis code and does not provide patient-level uncertainty
-or age/sex-specific reference intervals. Joint age is not supported by that
-paper. The compatibility audit lists the exact missing inputs and model
-limits: [domain-age compatibility matrix](https://github.com/stancsz/healthspan-review/blob/main/docs/DOMAIN_AGE_MODEL_COMPATIBILITY_2026-10-19.md).
-The app therefore leaves numeric category ages and age/sex-matched ranges
-unscored rather than calculating a partial or relabeled age.
 
-Each category card now states that the estimate was not calculated and the
-matched age/sex range is unavailable, with observed/missing field coverage and
-a concise category-specific reason. The methods page distinguishes PhenoAge
-as a whole-person estimate from blood age and records that no compatible
-joint-age algorithm was identified. This makes the limitation easier to audit;
-it does not enable numeric ages. The current 35-field input contract still has
-no defensible runnable category model or approved reference panel.
+Follow-up production acceptance (2026-10-19): deployment `dpl_G1AidvYzRZisKpJQWnvjMDPDfTZW` returned HTTP 200 for a synthetic DOCX and opaque binary. Four DOCX candidates carried source locations/evidence; the binary was explicitly marked unreadable; no upload was unaccounted and no key-pattern exposure occurred. The API derives a manual-review status for omitted files and rejects filename collisions after workspace normalization. The deployed workbench header includes **Install app**. Declined measurement alternatives stay out of calculations and confirmed counts but remain in PDF evidence with a clear unselected label. Local verification passes 124 Node tests and the 20-check canonical verifier; E-005 stays blocked.
 
-An additional research candidate was identified in Li et al. (2026):
-CardioMetAge is a cardiometabolic disease age-equivalent, not a blood-system,
-joint, or organ-specific age. The published raw formula uses 12 inputs; four
-are absent from the app contract (lymphocyte percentage, MCV, uric acid, and
-BUN), and pulse/CRP protocols need review. The corrected age requires
-reproducing the cohort residual regression. Broad cohort summaries do not
-provide age/sex-matched patient references or an individual prediction
-interval; the CC BY-NC-ND license also needs rights review before adaptation.
-It remains a candidate only, and no value is calculated. See the [source
-paper](https://link.springer.com/article/10.1186/s12916-026-04621-5) and the
-[compatibility audit](https://github.com/stancsz/healthspan-review/blob/main/docs/DOMAIN_AGE_MODEL_COMPATIBILITY_2026-10-19.md).
+Latest browser acceptance (2026-10-19): a synthetic 51-page PDF completed the upload → candidate review → confirmation → PDF-download path. The app returned six candidates, one page-7 HbA1c (5.6%) was confirmed, and a different page-49 reading (6.0%) remained clearly labeled evidence-only. The downloaded seven-page letter report (42,958 bytes) rendered with a clear cover, source evidence, alternative status, and withheld-age statement. This verifies one browser path, not universal support or provider reliability.
 
-Production batch acceptance (2026-10-19): two separate synthetic text files
-for fasting glucose (92 mg/dL) and grip strength (29 kg) each produced one
-grounded OpenCode candidate with source-line evidence. Each candidate was
-individually confirmed into the ledger. The resulting PDF was downloaded and
-reopened as a six-page letter-size report (42,932 bytes); its full field table
-included both confirmed values, and the category pages clearly showed the
-supplied 45-year context, recorded-measurement coverage, withheld ages, and
-unavailable matched ranges. This closes batch-merge UI acceptance, not
-model validity. A later live burst sent five synthetic research requests
-simultaneously; all returned HTTP 200 from MiniMax M3 via OpenRouter within 14
-seconds. This is one five-way burst under the five-requests/minute firewall,
-not sustained-load evidence.
-
-Follow-up production acceptance (2026-10-19): deployment
-`dpl_G1AidvYzRZisKpJQWnvjMDPDfTZW` processed a synthetic DOCX and intentionally
-opaque binary in one request. Four DOCX candidates included source locations
-and evidence; the opaque file was explicitly marked unreadable; no file was
-left unaccounted and no provider-key pattern appeared. The API now flags any
-upload omitted from both candidates and unreadable entries for manual review,
-canonicalizes numbered workspace aliases consistently, and rejects filename
-collisions after normalization. Declined same-field candidates remain visible
-in the workbench and PDF as unselected evidence but do not enter confirmed
-measurements or calculations. Local PDF tests cover this status and confirm
-repeated confirmation does not duplicate history. The production workbench
-header visibly includes **Install app**. `npm test` passes 124/124 and the
-canonical verifier passes 20/20 with E-005 blocked. This bounded sample does
-not establish universal file compatibility, sustained provider reliability,
-or numeric category-age validity. The 51-page synthetic PDF UI path passed
-once end to end: six candidates were returned, a page-7 HbA1c of 5.6% was
-confirmed, and the page-49 6.0% alternative remained evidence-only. The
-seven-page letter-size report (42,958 bytes) reopened and rendered with clear
-cover, source-evidence, alternative-status, and withheld-age sections. This is
-one bounded UI acceptance, not sustained-load evidence.
-
-Production pressure follow-up (2026-10-20): two five-request windows against
-the active deployment produced a DOCX schema failure and an XLSX timeout at
-the 150-second sandbox cap. Each format passed an isolated rerun. Sanitized
-Vercel logs showed invalid structured output and exit 143 respectively; no
-provider-key pattern appeared. These concurrency-sensitive failures leave
-provider reliability open. A local XLSX-to-text repair now preserves sheet,
-row, and cell locations, marks formula cells, fails closed on missing worksheet
-parts, and carries truncation into an explicit partial-review status. Its
-fixture integration tests, the full Node suite (129/129), and all 20 canonical
-checks pass. Commit `0c0b0b8` is live as production deployment
-`dpl_EwASwAaZC5sxrJybN29wGd7DUV9J`. An isolated XLSX request passed in 13.4
-seconds. Two four-request windows then passed 8/8: XLSX, DOCX, screenshot, and
-the 51-page PDF completed in 12.0–90.2 seconds; a six-file mixed batch returned
-18 grounded candidates and marked the opaque file unreadable; a 1,800-row
-clipped XLSX returned no fabricated candidate and an explicit unreadable
-remainder; CSV and opaque-only requests were also correctly handled. Every
-upload was accounted for and no provider-key pattern appeared. This confirms
-these bounded synthetic cases, not sustained capacity, uptime, or universal
-format support. The live `/agent` header also shows **Install app**; the
-production manifest, icons, and service worker return HTTP 200.
-
-Report refinement release (2026-10-20): source commit
-`0093dd56435eb0d42430ed393fad298e2d0f7649` is READY at production deployment
-`dpl_EEwRMviEPPGUG8rGryQVvuDtkxqJ`. The synthetic 35-field PDF rendered to
-seven letter-size pages; the cover and domain page were visually reviewed
-without clipping. Live script readback confirms not-calculated category age,
-category reasons, and unavailable age/sex-matched range language. The top
-header's **Install app** button is visible in the production workbench, and
-both `/workbench` and `/agent` load shared navigation. The manifest, correctly
-named icons, and service worker return HTTP 200 with expected types. Local Node
-tests (129/129), canonical checks (20/20 with E-005 blocked), docs verification,
-GitHub verify run `39351374070`, and Pages run `39351374035` pass. No numeric
-category ages or matched ranges were added.
-
-Timeout-diagnostics deployment (2026-10-20): production deployment
-`dpl_93UekSLzqnKz3wiGeX87af4eE4aj` now classifies structured Sandbox SDK stop
-codes, checks session-expiry metadata, and distinguishes non-timeout retry
-execution failures from invalid measurement JSON. The full Node suite passes
-136/136 and the canonical verifier passes 20/20 with E-005 blocked. In a
-five-request synthetic client window, DOCX (145.5 s), a 51-page PDF (72.0 s),
-screenshot (16.5 s), CSV (15.3 s), and XLSX (10.3 s) all returned HTTP 200;
-all uploads were accounted for with source evidence and no provider-key
-pattern. Vercel recorded four HTTP 200 statuses and one `responseStatusCode: 0`,
-so platform-level completion of the slow DOCX request remains unconfirmed.
-This is a partial pass and does not establish reliable or sustained provider
-capacity. Fresh production browser renders show the top-header **Install app**
-button on both `/agent` and `/workbench`.
-
-Local DOCX completeness repair (2026-10-20): the text extractor detects
-footnotes/endnotes/comments, charts, embedded objects, media, and unsupported
-content-control/custom-XML body wrappers. When it omits such content, the
-original DOCX stays visible to the agent and the response is marked for partial
-review. Text extraction preserves exact run boundaries, tabs, and line breaks.
-CSV/TSV line citations refer to physical lines, including the possibility that
-a quoted record spans multiple lines. Source-cleanup failure leaves the source
-available, and a failed combined-text bundle falls back to individual
-companions. The independent reviewer confirmed the wrapper-retention and
-run-boundary fixes; the focused fixtures cover those cases. Local checks pass
-154 Node tests, all 20 canonical checks, and docs verification. This mitigation
-is deployed as `dpl_E5bYFHBUEyNxCtUJ8ckPmz1d3sfq`. A synthetic DOCX with a body
-HbA1c value and separate footnote measurement returned HTTP 200: the body
-candidate retained its paragraph citation, the omitted footnote was flagged
-for partial review, and no provider-key pattern appeared. This accepts one
-preprocessing path, not provider reliability, which remains open.
-
-Production pressure follow-up on `dpl_E5bYFHBUEyNxCtUJ8ckPmz1d3sfq`: a six-file
-synthetic DOCX/PDF/PNG/CSV/XLSX/opaque batch returned HTTP 200 in 61.2 seconds
-with 16 candidates and no unaccounted uploads. The opaque binary and a
-non-health CSV were marked unreadable; the model's CSV explanation
-misidentified the empty final physical line as clipped. A standalone 51-page
-selectable PDF returned six candidates with original-page citations in 32.4
-seconds. A 107 KB scanned PDF timed out after 147 seconds and 18 tool uses
-(exit 137), so scanned-PDF handling is not verified. The successful responses
-contained no key-pattern exposure. Provider reliability remains open.
-
-## Scanned-PDF rendering acceptance — 2026-10-19
-
-The PDF preprocessing path now renders pages without extractable text into bounded PNG companions for the OpenRouter M3 agent. Rendering is serial and limited to five pages, 30 seconds total, 1,800 pixels per dimension, 3 million pixels per page, 1 MiB per image, and 3 MiB total. The original PDF page number is preserved in each image label and evidence citation. When rendering cannot provide usable page content, the request reports unreadable pages instead of entering an unbounded tool loop.
-
-Production acceptance on `dpl_Hwz3VABoSM3eYJQaxbiZXf4scNkV` included a synthetic 107 KB scanned PDF; M3 returned three grounded values with page 1 citations and no unreadable pages. A concurrent five-request window covering a scan, scan plus CSV, 50-page selectable PDF, screenshot, and CSV returned HTTP 200 for all requests. Response times were 21.7–66.1 seconds, with grounded candidates and no key-pattern exposure. Vercel logs showed HTTP 200 for all six acceptance requests. Local verification passed 159/159 Node tests, 20/20 project checks, docs verification, and `vercel build --yes`.
-
-This accepts bounded scanned-PDF extraction and provider behavior for the tested fixtures. Browser confirmation-to-downloadable-PDF flow for a scanned PDF has not been re-run in this acceptance window. OCA-2-R remains In Progress pending broader reliability evidence; numeric age estimates by category and age-specific reference ranges remain unimplemented under BIOAGE-DOMAIN-1.
+Production pressure follow-up (2026-10-20): two five-request windows against the active deployment initially produced a DOCX schema failure and an XLSX timeout at the 150-second sandbox cap. Each format passed an isolated rerun. Sanitized Vercel logs showed invalid structured output and exit 143 respectively; no provider-key pattern appeared. A bounded XLSX-to-text repair now preserves sheet, row, and cell locations, marks formula cells, fails closed on missing worksheet parts, and carries truncation into an explicit partial-review status. Commit `0c0b0b8` is live as production deployment `dpl_EwASwAaZC5sxrJybN29wGd7DUV9J`. An isolated XLSX request passed in 13.4 seconds. Two four-request windows then passed 8/8: XLSX, DOCX, screenshot, and the 51-page PDF completed in 12.0–90.2 seconds; a six-file mixed batch returned 18 grounded candidates and marked the opaque file unreadable; a 1,800-row clipped XLSX returned no fabricated candidate and an explicit unreadable remainder; CSV and opaque-only requests were also correctly handled. Every upload was accounted for and no provider-key pattern appeared. This confirms these bounded synthetic cases, not sustained capacity, uptime, or universal format support. The live `/agent` header also shows **Install app**; the production manifest, icons, and service worker return HTTP 200.
 
 ### Scanned-PDF rendering acceptance (2026-10-19)
 
@@ -395,55 +168,23 @@ API tests pass 58/58 and the full Node suite passes 168/168.
 This closes the CSV → human confirmation → report download path on the current
 deployment; it does not establish sustained provider reliability or universal
 file support. OCA-2-R remains In Progress. The sandbox-provided OpenCode CLI
-version is not pinned; production logs now capture the installed version.
+version is not pinned or captured in current request telemetry.
 
-### Current published report provenance repair (2026-10-20 UTC)
+## Published report provenance repair — 2026-10-20 UTC
 
-The scanned-PDF browser run found a traceability defect: confirmed PDF
-candidates retained page, date, and evidence in the JSON ledger, but the PDF
-renderer read only object-shaped camel-case provenance. The renderer now maps
-the ledger's top-level fields and preserves the uploaded filename, original
-page, printed value/unit/date, and evidence excerpt. Workbench, candidate-review,
-and report-renderer asset URLs were cache-busted to prevent stale browser code.
+The current production deployment is `dpl_HRGJFe5iyMCvzzS62rvZTEtQYV6o`, READY and aliased at the healthspan-review production URL. A browser upload of a synthetic scanned PDF returned three page-cited candidates. After separate user confirmation, the downloaded report contained the original filename, page, printed values, date, and evidence excerpts. The eight-page Letter PDF was rendered page by page and visually inspected. The report clearly states 3/35 inputs and withholds unsupported domain ages and matched reference ranges. The repair maps top-level JSON provenance in the PDF renderer and cache-busts the relevant assets.
 
-Production deployment `dpl_HRGJFe5iyMCvzzS62rvZTEtQYV6o` is READY and aliased.
-On that deployment, a synthetic scanned PDF returned three candidates with
-page-1 evidence. Each was explicitly confirmed before entering the local
-review. The resulting PDF is 49,345 bytes and eight Letter pages; all pages
-were rendered and inspected. Its cover and source-traceability page show
-`synthetic-scanned.pdf`, page 1, each printed value/date, and the source excerpt.
-The packet shows 3/35 fields, leaves missing values missing, and withholds
-numeric domain ages and matched ranges. A separate synthetic CSV POST to the
-current alias returned four grounded line citations in 13.4 seconds, with all
-files accounted for and no provider-key pattern; API GET remains 405. Local
-verification passes 175/175 Node tests and all 20 canonical checks with E-005
-blocked. OCA-2-R remains In Progress: this repairs report evidence and proves
-the current browser path for the tested scan, but does not establish sustained
-provider reliability or universal file support.
+A current-alias synthetic CSV request also passed (four line-grounded candidates in 13.4 seconds, no unaccounted files, and no provider-key pattern). The API rejects GET with 405. Local verification passes 175/175 Node tests and all 20 project checks; E-005 remains blocked. OCA-2-R remains In Progress because this bounded synthetic acceptance does not establish sustained provider reliability or universal file support. Numeric category ages and age/sex-matched ranges remain unimplemented pending a reproducible validated model and matched reference data.
 
 ### Current production pressure acceptance (2026-10-20 UTC)
 
-Deployment `dpl_HRGJFe5iyMCvzzS62rvZTEtQYV6o` passed two concurrent
-five-request windows 118 seconds apart (10/10 HTTP 200). The cases covered
-exact 2 MiB and 3 MiB text boundaries, a 51-page selectable PDF, a scanned
-PDF, standalone XLSX, a deliberately late measurement beyond the clipped text
-boundary, and a mixed DOCX/PDF/PNG/CSV/XLSX/opaque batch. The late value was
-not returned and its file was marked partial. Standalone XLSX returned two
-cell-grounded candidates; the scan returned three expected page-1 candidates;
-the 51-page PDF returned six expected page/value pairs; the mixed batch
-returned 18 candidates matching the exact field/value/unit/source allowlist
-and marked the opaque file unreadable. Every upload was accounted for,
-candidate evidence and source locations were checked, and no provider-key
-pattern appeared. Vercel logs recorded OpenCode `1.18.33`, 2–5 model steps,
-and 1–4 tool uses per request. The sandbox version is observed but remains
-unpinned. OCA-2-R remains In Progress because these are short synthetic bursts,
-not sustained availability or universal-format evidence.
+Deployment `dpl_HRGJFe5iyMCvzzS62rvZTEtQYV6o` passed two concurrent five-request windows 118 seconds apart (10/10 HTTP 200). The first covered exact 2 MiB text, six 512 KiB text files (3 MiB total), a 51-page PDF, scanned PDF, and a six-format mixed batch. The second checked a deliberately late measurement beyond the 2 MiB review boundary (not returned; file marked partial), standalone XLSX (two exact cell citations), scanned PDF (three expected page-1 values), 51-page PDF (six exact page/value pairs), and mixed DOCX/PDF/PNG/CSV/XLSX/opaque input (18 exact allowed candidates; opaque file unreadable). Every upload was accounted for, candidate evidence/locations matched, and no provider-key pattern appeared. Sanitized Vercel logs recorded OpenCode `1.18.33`, 2–5 model steps, and 1–4 tool uses per request; the CLI version is observed but not pinned. Keep OCA-2-R In Progress: short synthetic bursts do not establish sustained reliability, uptime, or universal file support.
 
 ### Format-breadth production acceptance (2026-10-20 UTC)
 
 A third concurrent five-request window on deployment `dpl_HRGJFe5iyMCvzzS62rvZTEtQYV6o` exercised synthetic JSON, TSV, HTML, XML, and CSV records. All five returned HTTP 200 in 10.0–31.0 seconds with exact expected field/value/unit results, source locations, and evidence excerpts. The HTML contained an instruction-like false glucose value (`999 mg/dL`); the agent ignored it and returned only the two table measurements. Every upload was accounted for and no provider-key pattern appeared. This broadens format coverage but does not establish universal compatibility or sustained reliability; OCA-2-R remains In Progress.
 
-### Installable app and latest reliability check (2026-10-20 UTC)
+## Installable app and latest reliability check (2026-10-20 UTC)
 
 The production app exposes **Install app** in the shared header. The manifest,
 root-scoped service worker, and both app icons return HTTP 200 with expected
@@ -473,142 +214,88 @@ provider availability. Category-specific ages and age/sex-matched ranges also
 remain withheld under BIOAGE-DOMAIN-1 pending approved models, compatible
 reference panels, uncertainty, and validation.
 
-### Current READY pressure and browser acceptance (2026-10-20 UTC)
-
-The production alias serves READY deployment
-`dpl_81kUsWRTK3aUTGMLyk4V3ZgvBSPL`. A fourth concurrent five-request window
-covered mixed DOCX/PDF/XLSX/CSV, a 51-page PDF, six exact 512 KiB text files,
-five structured formats with a planted false value, and a scanned PDF plus
-PNG. All client responses and corresponding Vercel outer/completion records
-were HTTP 200. The corrected offline oracle matched 14/14 candidates in the
-mixed request; the original 4/5 display omitted two CSV tuples and used wrong
-DOCX paragraph locations. The other requests matched all six long-PDF page
-citations, six max-batch values with explicit clipped-remainder warnings, ten
-structured values with the false value ignored, and seven scan/image values.
-Every upload was accounted for, telemetry agreed, and no key pattern appeared.
-
-The current production workbench then completed a synthetic upload → candidate
-selection → local review → PDF download. The agent returned glucose 95 and 104
-mg/dL plus HbA1c 5.6%, with source evidence. The reviewer selected 95 and 5.6;
-104 remained an alternative excluded from the record and calculations. The
-review retained 2/35 completeness and six missing-input groups, with domain
-ages withheld. The downloaded PDF was 49,847 bytes and eight US-letter pages;
-all pages were rendered and checked for source lineage, alternative status,
-missingness, age/range caveats, and layout. Vercel logged outer/app HTTP 200,
-three candidates accepted, and zero rejected/unreadable/unaccounted files.
-Local checks pass 196/196 Node tests, documentation verification (179 Python
-and 29 Node checks in its receipt), canonical 20/20 with E-005 blocked, and
-`git diff --check`.
-
-Keep OCA-2-R In Progress: bounded bursts do not establish sustained provider
-availability or universal format support. Numeric domain ages and matched
-ranges remain withheld under BIOAGE-DOMAIN-1 pending approved model, panel,
-uncertainty, and validation evidence.
-
 ### Current production image-label acceptance (2026-10-20 UTC)
 
-READY deployment `dpl_AZHxsnGy8QUA6T2mL8X6HxTi3sAA` serves the current alias. A fresh production workbench page exposes the top-header **Install app** action; manifest, both icons, and root-scoped service worker return HTTP 200 with expected content types. A synthetic image with four clear rows returned all four expected candidates, with no unreadable or unaccounted files. Sanitized completion telemetry recorded four candidates accepted and zero rejected. Earlier image requests rejected “Fasting plasma glucose” and “Hemoglobin A1c” because those source labels were absent from the matcher's exact label list; the matcher now includes these exact equivalents and normalizes an exact trailing unit duplicated inside the value. The client's HTTP 200 and completion event status 200 conflict with Vercel's outer `responseStatusCode: 0`, so platform completion accounting remains ambiguous. Local checks pass 193/193 Node tests, canonical 20/20 with E-005 blocked, and `git diff --check`. This isolated PNG result does not establish mixed-format or concurrent reliability; OCA-2-R remains In Progress. Category ages and matched references remain withheld under BIOAGE-DOMAIN-1.
+READY deployment `dpl_AZHxsnGy8QUA6T2mL8X6HxTi3sAA` serves the current alias. The live workbench shows the top-header **Install app** action; manifest, both icons, and root-scoped service worker return HTTP 200 with expected content types. One synthetic image with four clear rows returned all four expected candidates and no unreadable or unaccounted files. Sanitized completion telemetry recorded four candidates accepted and zero rejected. The earlier image failures rejected “Fasting plasma glucose” and “Hemoglobin A1c” because those exact source labels were missing from the matcher; matching now includes these variants and normalizes an exact trailing unit duplicated inside the value. Client HTTP 200 and completion-event status 200 conflicted with Vercel's outer `responseStatusCode: 0`, so platform-level completion accounting remains ambiguous. Local checks pass 193/193 Node tests and the 20-check canonical verifier (E-005 blocked). This is an isolated image result only; mixed-format/concurrent reliability remains open under OCA-2-R. Category ages and matched reference ranges remain withheld under BIOAGE-DOMAIN-1.
 
-2026-10-20 structured-format follow-up: READY deployment `dpl_544fgr33DkuyAgyE8g7ofJnSDor2` checks units and dates within each measurement's own evidence segment. This fixes the JSON/XML failures in the preceding five-format window, where repeated dates in a one-line record were treated as conflicting. A targeted concurrent JSON/XML retest passed 2/2 with exact glucose and HbA1c field/value/unit/date tuples, source locations, and evidence; neither upload was unreadable or unaccounted for, and no provider-key pattern appeared. The production workbench downloaded the complete synthetic review as a seven-page US-letter PDF (47,619 bytes); the rendered cover and full 35-field ledger are legible, with domain ages explicitly not calculated. Local verification passes 194/194 Node tests and the canonical 20 checks with E-005 blocked. The earlier 3/5 format-breadth result remains in the record; this small retest does not establish sustained reliability or universal format support. OCA-2-R and BIOAGE-DOMAIN-1 remain In Progress.
+### Current production pressure window after image-label repair (2026-10-20 UTC)
+
+READY deployment `dpl_AZHxsnGy8QUA6T2mL8X6HxTi3sAA` passed one five-request concurrent window: 5/5 HTTP 200 in 17.0–36.0 seconds. It exercised exact 2 MiB text, six 512 KiB text files (3 MiB total), a 51-page selectable PDF, a scanned PDF, and a DOCX/PDF/PNG/CSV/XLSX/opaque batch. The mixed request returned 18 grounded candidates, including all four visible image measurements. Every upload was accounted for, clipping and opaque unreadability were explicit, and no provider-key pattern appeared. All five Vercel outer request records and completion events showed HTTP 200. A fresh production workbench page exposes the top-header Install app button. This is one bounded window and does not erase earlier provider/schema/timeout failures or establish sustained reliability; OCA-2-R remains In Progress.
+
+### Structured-format and PDF follow-up (2026-10-20 UTC)
+
+READY deployment `dpl_544fgr33DkuyAgyE8g7ofJnSDor2` scopes unit and date checks to each measurement label's own evidence segment. This repairs the JSON/XML failures in the preceding 3/5 format-breadth window, where a whole one-line record caused repeated dates to be treated as ambiguous. A targeted concurrent production retest passed 2/2 with exact glucose and HbA1c field/value/unit/date tuples, filenames, source locations, and evidence. Both uploads were accounted for, with no provider-key pattern. The production workbench downloaded the full synthetic review as a seven-page US-letter PDF (47,619 bytes). Rendered pages 1 and 2 show a clean cover and legible 35-field ledger; category ages remain explicitly not calculated. Local checks pass 194/194 Node tests and canonical 20/20 with E-005 blocked. The earlier 3/5 result remains in force; the targeted retest does not establish sustained reliability or universal format support. OCA-2-R and BIOAGE-DOMAIN-1 remain In Progress.
 
 2026-10-20 current production follow-up: READY deployment `dpl_3pvbv1nYaGZsgMDsSps8URopiKy6` removes only the phantom empty split fragment from text ending in a final newline, retaining interior blank lines and physical source locations. A five-request concurrent matrix for JSON, TSV, HTML, XML, and CSV returned HTTP 200 with exact expected field/value/unit/date tuples; every candidate had filename, location, and evidence; every file was accounted for; the instruction-like false HTML glucose was ignored; no provider-key pattern appeared. Sanitized Vercel logs show five successful requests, two accepted candidates each, and zero unreadable/unaccounted files. The first harness score of 4/5 was an acceptance-check shape mismatch: the HTML expected tuple omitted its empty date slot. Offline revalidation of the same saved responses confirmed 5/5 without repeating production requests. The actual earlier partial warning on a trailing-newline CSV from the prior deployment remains recorded and is corrected by this release. A new current-alias browser download reopened as a seven-page, 47,619-byte US-letter PDF; the cover and full 35-field table rendered legibly and kept domain ages marked not calculated. Local checks pass 194/194 Node tests, canonical 20/20 with E-005 blocked, and clean diff check. Keep OCA-2-R and BIOAGE-DOMAIN-1 In Progress; bounded windows do not establish sustained reliability or universal compatibility.
 
-### Current READY HTML extraction and 20-request acceptance (2026-10-20 UTC)
+### Current READY production pressure and browser acceptance (2026-10-20 UTC)
 
-READY deployment `dpl_G14Yrt9sXcZwmhAo5wpvyrrMCvbp` serves the published alias. A minimal HTML table previously returned no candidates because `.html`/`.htm` uploads did not enter bounded source-text preparation. The fix converts bounded HTML to inert text, strips hidden head/script/style/template content and markup, decodes common and numeric entities, and preserves physical source line numbers. HTML remains untrusted; no content is executed. A focused test covers the two visible table measurements and rejects a planted 999 mg/dL candidate. A live synthetic request returned fasting glucose 96 mg/dL and HbA1c 5.1% with line-1 evidence; the planted value was absent, the file was accounted for, and no provider-key pattern appeared.
+The live alias serves READY deployment `dpl_81kUsWRTK3aUTGMLyk4V3ZgvBSPL`. A fourth five-request concurrency window covered DOCX/PDF/XLSX/CSV, a 51-page PDF, six exact 512 KiB text files (3 MiB total), JSON/TSV/HTML/XML/CSV with a planted false value, and a scanned PDF plus PNG. All five client responses and corresponding Vercel outer/completion records were HTTP 200. An offline correction to the expected tuples verified all 14 mixed-file candidates; the initial harness had expected the wrong DOCX paragraphs and omitted two CSV rows. The other four requests matched six original-page PDF citations, six max-batch readings with explicit clipped-remainder warnings, ten structured candidates while ignoring the planted value 999, and seven scan/image candidates. Files were fully accounted for and no provider-key pattern appeared.
 
-A fresh provider-backed matrix then passed 20/20 across four concurrent five-request windows beginning at 09:05:40, 09:06:50, 09:08:00, and 09:09:10 UTC (at least 70 seconds apart). It covered PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, XML, mixed batches, a selectable 51-page PDF, a scanned PDF, exact 2 MiB and 3 MiB boundaries, clipped workbooks, opaque input, injection-like text, filename collisions, and total-size rejection. The 18 analysis requests returned HTTP 200 with exact expected candidates or explicit partial/unreadable status; two invalid requests returned their expected HTTP 400 preflight errors. Independent log correlation matched all 20 request IDs to this deployment; completion counts agreed, every successful upload was accounted for, and no key pattern appeared. The independent acceptance reviewer marked this bounded synthetic set PASS.
+A fresh production browser round trip then uploaded a synthetic conflict record, required human selection, ran the local review, and downloaded the PDF. The agent returned glucose 95 and 104 mg/dL and HbA1c 5.6% with source lines. The user-selected 95 and 5.6 entered the review; 104 remained visibly unselected and excluded from calculations. The review showed 2/35 fields, six open input groups, and withheld numeric domain ages. The downloaded report is 49,847 bytes and eight US-letter pages. All pages were text-checked and rendered; selected values, the excluded alternative, provenance, missingness, and withheld age/reference status were readable without clipping. Vercel logged outer/app HTTP 200, three accepted candidates, and zero rejected, unreadable, or unaccounted files.
 
-The local Node suite passes 197/197 and `git diff --check` passes. This is a bounded synthetic acceptance set, not universal format support, uptime, or sustained capacity. The current browser packet page displays the PDF action and its local-download status; the last fully captured PDF artifact remains the prior eight-page production browser acceptance. `OCA-2-R` stays In Progress. `BIOAGE-DOMAIN-1` remains In Progress; numeric category ages and age/sex-matched ranges remain withheld pending approved models, panels, uncertainty, and validation. E-005 remains blocked.
+Local acceptance passes 196/196 Node tests, docs verification (179 Python plus 29 Node checks in its receipt), and canonical 20/20 with E-005 blocked. OCA-2-R remains In Progress: short bounded windows do not establish sustained provider availability or universal file support. Numeric category ages and age/sex-matched ranges remain withheld under BIOAGE-DOMAIN-1 pending approved models, panels, uncertainty, and validation.
 
-### Current READY 20-request pressure and browser/PDF acceptance (2026-10-20 UTC)
+## Previous HTML ingestion and published endpoint acceptance (2026-10-20 UTC)
 
-The published alias serves READY deployment `dpl_4EnREyuVB8ti5hCsqyzCKkdxufFT`. A fresh 20-request provider-backed acceptance run passed 20/20 across four concurrent five-request windows beginning at 09:36:15, 09:37:25, 09:38:35, and 09:39:45 UTC, spaced beyond the five-POST-per-IP-per-minute firewall. The matrix covered PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, XML, a six-format DOCX/PDF/PNG/CSV/XLSX/opaque batch, selectable 51-page and scanned PDFs, an exact 2 MiB text file, a six-file 3 MiB batch, a clipped workbook, conflicting readings, instruction-like content, filename-collision rejection, and one-byte-over-limit rejection. All 18 analysis requests returned HTTP 200 with exact expected candidates or explicit partial/unreadable status; both invalid requests returned expected HTTP 400. Every successful upload was accounted for with no unaccounted files; the instruction-like false value was excluded and no OpenRouter-key pattern appeared.
+The current READY deployment is `dpl_G14Yrt9sXcZwmhAo5wpvyrrMCvbp`. Minimal `.html`/`.htm` measurement tables now pass through bounded, inert text preparation: hidden head/script/style/template blocks and tags are removed, common and numeric entities are decoded, and original physical line numbers are retained. Uploaded markup and visible instructions remain untrusted and are never executed. A focused regression check retains fasting glucose 96 mg/dL and HbA1c 5.1% while rejecting the injected 999 value. A public synthetic request returned those two source-supported candidates, no unreadable/unaccounted upload, and no provider-key pattern.
 
-Sanitized Vercel records correlate all 20 request IDs: 18 analysis requests have outer HTTP 200 plus completion events whose candidate/unreadable/unaccounted counts match the receipt; the two preflight rejections have outer HTTP 400 and correctly have no analysis-completion event. The raw log artifact contains only request/runtime diagnostics and synthetic fixture results. Pressure artifacts are `.tmp/oca2-sustained-pressure-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT.json` and `.tmp/oca2-sustained-pressure-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT-vercel-logs.jsonl`.
+The fresh 20-request acceptance matrix passed 20/20 over four concurrent five-request windows at least 70 seconds apart. It covered five common formats, five structured formats (including HTML), mixed batches, a 51-page PDF, a scanned PDF, exact 2 MiB/3 MiB boundaries, clipping, opaque content, filename collisions, and oversize preflight. Eighteen valid analyses returned HTTP 200; two expected preflight cases returned HTTP 400. Independent Vercel log correlation matched every request and candidate/unreadable/accounting totals. The reviewer marked this bounded synthetic set PASS. It does not prove universal file compatibility, provider uptime, or sustained load.
 
-A fresh production browser run on the same deployment returned three grounded candidates from the synthetic `current-e2e-labs.txt`: fasting glucose 98 mg/dL (line 2), HbA1c 5.6% (line 3), and albumin 4.3 g/dL (line 4). Each candidate was individually selected and confirmed before local review; the report shows 3/35 recorded and 32 missing fields. The browser downloaded the actual eight-page US-letter PDF (49,099 bytes, SHA-256 `28CB4BF22AE8B62BA7046E573A53537E8CED482615F54F6D52C0FED03BFB54F4`). Its text and all rendered pages were independently checked for selected values, source evidence, explicit missingness, withheld category ages/matched ranges, and layout; no clipping or overlap was found. The artifact and receipt are `.tmp/oca2-browser-e2e-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT.pdf` and `.tmp/oca2-browser-e2e-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT.json`. Independent review passed. The receipt has no provider request ID; the browser confirmation sequence and matching downloaded artifact establish the round trip. No patient data was used.
+## Previous READY 20-request pressure acceptance (2026-10-20 UTC)
 
-Local checks: Node suite 197/197; documentation verifier passed (179 Python plus 29 Node checks in its receipt); `git diff --check` passed. The canonical project verifier passed 19/20: its only failure is `serving-contract-smoke`, which requires running from an installed distribution. `verify_package_install.py` also cannot import `frailty_engine` from the current uninstalled interpreter, so the installed-wheel smoke remains unverified. Do not present this as a fully green canonical gate.
+READY `dpl_BGD2hcZquDahT5RP9ULgcz2Crr2x` received 20 synthetic requests across four concurrent five-request windows starting at 12:44:26, 12:45:36, 12:46:46, and 12:47:56 UTC. Eighteen analyses returned HTTP 200; the two expected filename-collision and one-byte-over-limit preflights returned HTTP 400. Coverage included PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, XML, a six-format batch with opaque input, selectable and scanned PDFs, a 51-page PDF, exact 2 MiB and 3 MiB boundaries, a clipped workbook, conflicts, instruction-like content, and invalid filename/size cases.
 
-Keep `OCA-2-R` In Progress. This 20-request run and one complete browser/PDF flow are bounded synthetic evidence, not proof of sustained availability, universal file compatibility, or future uptime; earlier provider/schema/timeout failures remain part of the record. `BIOAGE-DOMAIN-1` remains open because category-specific ages and age/sex-matched reference ranges still lack approved models, compatible panels, uncertainty, and validation. E-005 remains blocked.
+The raw strict harness passed 14/20. Offline review of its six failures confirmed the expected field/value/unit/file/evidence tuples and source-specific image/table/XML locations, while the exact-size file tests explicitly marked the synthetic filler tails as clipped and unreviewed. Keep the original strict score and the separate offline recheck. No production request was retried. Vercel logs match all 20 request IDs, statuses, and completion counters; the two preflight rejections correctly have no completion event. No common provider-key pattern appeared. Node tests pass 218/218 and the locked-environment canonical verifier passes 20/20 with E-005 blocked.
 
-### Repeated READY deployment pressure acceptance (2026-10-20 UTC)
+Receipts: `.tmp/oca2-sustained-pressure-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x-2026-10-20.json`, matching Vercel log export, `.tmp/oca2-sustained-pressure-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x-2026-10-20-log-reconciliation.json`, and `.tmp/oca2-sustained-pressure-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x-2026-10-20-offline-recheck.json`. The matrix is bounded synthetic evidence, not universal format support, long-duration reliability, uptime, or clinical readiness. OCA-2-R remains In Progress; E-005 remains blocked.
 
-The published alias still resolves to READY deployment `dpl_4EnREyuVB8ti5hCsqyzCKkdxufFT`. A second provider-backed 20-request run passed 20/20 across four five-request concurrent windows beginning at 10:00:29, 10:01:39, 10:02:49, and 10:03:59 UTC. The repeated matrix returned exact expected candidates from PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, and XML; it also covered mixed-format/opaque batches, a 51-page PDF, scanned PDF, exact 2 MiB input, a six-file 3 MiB batch, clipped workbook, conflicting readings, embedded instructions, normalized filename collision, and over-limit preflight. Eighteen analysis calls returned HTTP 200 and two expected preflight checks returned HTTP 400. Clipped inputs were explicitly marked partial/unreviewed, opaque files were explicitly unreadable, all successful files were accounted for, and the injected 999 mg/dL value was excluded.
+### XML namespace source-grounding hardening (2026-10-20 UTC)
 
-Independent acceptance reconciled all 20 response IDs to sanitized Vercel logs on that deployment. Outer statuses matched; all 18 completion-event candidate/unreadable/unaccounted counters matched the response receipt; both preflight rejections correctly had no completion event. No OpenRouter-key pattern appeared. Provider latency ranged from 15.4 to 55.2 seconds for analysis requests. Receipt, sanitized logs, and reconciliation are `.tmp/oca2-sustained-pressure-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT-repeat-2026-10-20.json`, `.tmp/oca2-sustained-pressure-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT-repeat-2026-10-20-vercel-logs.jsonl`, and `.tmp/oca2-sustained-pressure-dpl-4EnREyuVB8ti5hCsqyzCKkdxufFT-repeat-2026-10-20-recheck.json`.
+READY production deployment `dpl_B732YGjzYor2qAw5nG8r7x93EUSr` now serves the published alias. XML candidate reconciliation checks semantic namespace URIs and context attributes, decodes predefined/numeric references without DTD expansion, and fails closed on custom or malformed ampersands. It excludes reference-range namespace values, including literal and escaped forms. Independent review verified literal, numeric, custom, and missing-semicolon decoys reject, while a benign numeric-escaped namespace still accepts. The live synthetic XML request returned only fasting glucose 94 mg/dL from `<lab:result>`; reference-namespace 997 mg/dL was excluded. The file had no unreadable or unaccounted status. Its matching sanitized Vercel log reports HTTP 200, one accepted candidate, zero unreadable/unaccounted, 13.2 seconds, and no provider-key pattern. Local verification: focused XML 2/2; Node 221/221; docs verification passed 179 Python and 29 Node checks; canonical verifier passed 20/20 with E-005 blocked. Receipts: `.tmp/oca2-xml-namespace-dpl_B732YGjzYor2qAw5nG8r7x93EUSr.json` and `.tmp/oca2-xml-namespace-dpl_B732YGjzYor2qAw5nG8r7x93EUSr-vercel-log.json`. This tests bounded source grounding; it is not clinical validation. OCA-2-R remains In Progress, and numeric domain ages/age-matched ranges remain unsupported.
 
-This adds a second consecutive 20/20 bounded matrix on the same READY deployment. It improves repeatability evidence but does not establish uptime, long-duration provider reliability, or universal file support; earlier failures remain in the record. OCA-2-R stays In Progress. The browser upload/confirmation/PDF round trip remains verified by the preceding current-deployment browser receipt. `BIOAGE-DOMAIN-1` remains open, domain ages and age/sex matched ranges stay withheld, and E-005 remains blocked.
+## Latest production browser and repeat pressure acceptance (2026-10-20 UTC)
 
-### Current DOCX hardening and production pressure update (2026-10-20 UTC)
+READY `dpl_6cuorYWRvp8hKQgAYJbQxXtcC7dL` serves the published Vercel alias.
+A fresh synthetic browser flow returned three source-line candidates; all were
+individually confirmed, reviewed as 3/35 measurements, and included in the
+downloaded eight-page, 49,801-byte US Letter PDF. All pages were rendered and
+visually checked without observed clipping or overlap. The PDF retains
+provenance, missingness, and withheld domain ages/reference ranges. Its receipt,
+PDF, and matching sanitized Vercel log are
+`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL.json`,
+`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL.pdf`, and
+`.tmp/oca2-browser-e2e-dpl-6cuorYWRvp8hKQgAYJbQxXtcC7dL-vercel-log.json`.
 
-READY deployment `dpl_9bCJxrpfzvhbBvqVH13wmNsUWmtV` serves the published alias. The latest reviewed DOCX source reconciliation handles body paragraphs, tables, headers, and footers; it fails closed on fabricated units and ambiguous table-cell citations. Targeted DOCX coverage is 13/13. A first concurrent production window returned HTTP 200 for all five requests. The long PDF, clipped workbook, and DOCX-plus-opaque cases passed strict tuple/accounting checks (3/5 overall). Mixed six-format and scanned-PDF-plus-image cases returned the expected 18 and seven grounded candidates, respectively, with all files accounted for and no provider-key pattern. Their first strict score was limited by PNG location expectations in the harness (generic “result row” labels versus the model’s explicit row descriptions); preserve that original receipt as an oracle mismatch, not a confirmed extraction defect.
-
-The follow-up completed 20 requests across four five-request windows. Strict scoring was 14/20: four mixed-format candidate rows were rejected by stale location expectations in the harness although the responses contained the expected grounded candidates, one sandbox-start request returned a real 502, and one 403 was rejected before the function ran. The 403 timing is consistent with the verified shared five-POST-per-IP-per-60-second firewall rule; it is not evidence of a continuing outage. The complete log export reconciles 19/20 matrix IDs to serverless records with matching statuses; the remaining 403 correctly has no function record. Candidate/unreadable/unaccounted counters match for all 18 HTTP 200 responses. Keep the 502 and bounded score visible; this is not a reliability pass. Receipts: `.tmp/oca2-docx-fix-pressure-2026-10-20.json`, `.tmp/oca2-docx-fix-pressure-2026-10-20-corrected.json`, `.tmp/oca2-docx-fix-pressure-2026-10-20-png-recheck.json`, `.tmp/oca2-docx-fix-pressure-2026-10-20-vercel-logs-complete.jsonl`, and `.tmp/oca2-docx-fix-pressure-2026-10-20-log-recheck.json`.
-
-Current source verification: 207/207 Node tests, documentation verification (179 Python plus 29 Node checks), canonical verifier 20/20 with E-005 still blocked, and `git diff --check` passed. The install control remains in the page header and browser installation is verified to the extent supported by the browser. Keep OCA-2-R In Progress: the new pressure run is incomplete and the transient 403 remains unexplained. Universal file compatibility, sustained provider reliability, and clinical readiness are not established. BIOAGE-DOMAIN-1 remains open; category ages and age-matched reference ranges stay withheld.
-
-### Latest current-alias pressure and report acceptance (2026-10-20 UTC)
-
-READY deployment `dpl_8bZna3YVvwzwmx1xMwC1YJx3GC5Y` passed a fresh 20-request provider-backed synthetic matrix across four paced five-request windows. Eighteen analysis calls returned HTTP 200 with exact expected candidates or explicit partial/unreadable status; two intended invalid-input checks returned HTTP 400. All files were accounted for, the response counters and statuses matched the sanitized Vercel records for all 20 request IDs, and no provider-key pattern appeared. Coverage included a six-format mixed batch, opaque input, 51-page and scanned PDFs, clipped workbook, structured formats, exact size boundaries, and invalid filename/size cases. The mixed selectable/scanned PDF batch returned 7/7 exact candidates. See the matching `.tmp/oca2-sustained-pressure-dpl-8bZna3YVvwzwmx1xMwC1YJx3GC5Y-2026-10-20.json`, Vercel log export, and log-recheck receipt.
-
-A same-deployment browser flow uploaded synthetic `current-e2e-labs.txt`, reviewed and individually confirmed three source-located candidates, and downloaded an eight-page US Letter PDF (49,789 bytes). Its extracted text includes the three values and source lines, 3/35 presence, missing fields, and a withheld domain-age status. The matching Vercel completion record is HTTP 200 with three candidates and no unreadable or unaccounted files. Browser receipt and PDF are stored in `.tmp/oca2-browser-e2e-dpl-8bZna3YVvwzwmx1xMwC1YJx3GC5Y.json` and `.tmp/oca2-browser-e2e-dpl-8bZna3YVvwzwmx1xMwC1YJx3GC5Y.pdf`.
-
-This bounded synthetic run does not establish uptime, sustained provider reliability, universal format support, or clinical readiness; earlier failures remain part of the evidence. `OCA-2-R` stays In Progress. Numeric category ages and age/sex-matched ranges remain withheld under `BIOAGE-DOMAIN-1`, and E-005 remains blocked.
-
-The current production PDF was also rendered and visually reviewed page by page at 1.35x; all eight letter-size pages showed readable content, source citations, missingness and withheld-age wording, with no clipping or overlap.
-
-### Latest production image-location hardening and scanned-file acceptance (2026-10-20 UTC)
-
-READY deployment `dpl_BGD2hcZquDahT5RP9ULgcz2Crr2x` adds a prompt and parser guard for visual locations. Generic PNG/JPEG locations are explicitly marked as not distinguishing a measurement line, and repeated locations for different evidence receive an extra manual-check warning. The parser retains grounded values and quotes, does not invent coordinates, and leaves detailed locations and scanned-PDF page citations intact. Independent review found the focused change sound; local agent pressure tests pass 17/17.
-
-Five concurrent synthetic requests each combined an image-only scanned PDF (zero extractable text), a PNG with conflicting readings for the same three fields, and an opaque binary. Independent review and corrected offline reconciliation confirm six exact candidates per request with correct file/value/unit/evidence and PDF page-one citations; all uploads are accounted for, opaque inputs are marked unreadable, no key pattern appears, and sanitized logs match all five request IDs, statuses, and counters. The raw harness reported 0/5 because it compared local Windows paths instead of canonical uploaded basenames; preserve that raw receipt with the corrected 5/5 recheck. The visible collection date was conservatively left unattached to individual measurements. This is one targeted synthetic window, not sustained reliability or universal support. See `.tmp/oca2-live-scanned-attribution-2026-10-20.json`, `.tmp/oca2-live-scanned-attribution-vercel-logs.jsonl`, and `.tmp/oca2-live-scanned-attribution-recheck-2026-10-20.json`.
-
-Final local checks after the last test assertion pass: 218/218 Node tests, canonical verifier 20/20 (`status=passed`, `clinical_gate=E-005 blocked`), and `git diff --check`. The source change is live in the READY deployment above.
-
-Current production browser acceptance (2026-10-20 UTC): READY deployment `dpl_BGD2hcZquDahT5RP9ULgcz2Crr2x` passed the full synthetic arbitrary-file flow on `/workbench`. Uploading `current-e2e-labs.txt` returned exactly three grounded candidates: fasting glucose 98 mg/dL (line 2), HbA1c 5.6% (line 3), and albumin 4.3 g/dL (line 4). The UI kept suggestions out of the record until each candidate was selected and confirmed; the local review then showed 3/35 present with source provenance. The server log for request `nplf8-1792499269153-51af9de9c81b` reports HTTP 200, 20.77 seconds, one file, three candidates, zero unreadable, and zero unaccounted. The browser downloaded an eight-page US Letter PDF (49,099 bytes; SHA-256 `D12E0A88A21382F5512D8340831294F0D10E464E211A50D3CF15B970425B94C3`). All pages were rendered and inspected: confirmed values and source lines, all 35 canonical fields, missingness, category-age/model-input status, and unavailable matched-reference context are legible; no clipping or overlap was observed. The report contains no original source document, and domain ages remain not calculated. Evidence: `.tmp/oca2-browser-e2e-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x.json`, `.tmp/oca2-browser-e2e-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x.pdf`, and `.tmp/live-arbitrary-browser-e2e-vercel-logs.jsonl`. This is one synthetic browser flow, not sustained reliability or universal format support. OCA-2-R stays In Progress; E-005 remains blocked.
-
-### Current READY 20-request pressure acceptance (2026-10-20 UTC)
-
-READY `dpl_BGD2hcZquDahT5RP9ULgcz2Crr2x` received 20 synthetic requests across
-four concurrent five-request windows beginning at 12:44:26, 12:45:36, 12:46:46,
-and 12:47:56 UTC. Eighteen analysis requests returned HTTP 200 and the two
-invalid filename/size preflights returned their expected HTTP 400 responses.
-The matrix covered PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, XML, a six-format
-batch with opaque input, selectable and scanned PDFs, a 51-page PDF, exact 2
-MiB and 3 MiB request boundaries, a clipped workbook, conflicts, instruction-
-like content, filename collision, and over-limit input.
-
-The raw strict harness passed 14/20 because it rejected several grounded
-image/table/XML location phrasings and treated explicit clipped-tail warnings
-as an accounting conflict. Offline review of all six strict failures confirmed
-the expected field/value/unit/file/evidence tuples and source-specific
-locations or explicit partial-content warnings; the raw receipt remains
-unchanged. Vercel logs match all 20 response IDs, outer statuses, and completion
-counters. The two preflight rejections correctly have no completion event.
-No common provider-key pattern appeared. Node tests pass 218/218; the canonical
-locked-environment verifier passes all 20 checks with E-005 blocked.
-
-Artifacts: `.tmp/oca2-sustained-pressure-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x-2026-10-20.json`,
-`.tmp/oca2-sustained-pressure-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x-2026-10-20-vercel-logs.jsonl`,
-`.tmp/oca2-sustained-pressure-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x-2026-10-20-log-reconciliation.json`,
-and `.tmp/oca2-sustained-pressure-dpl-BGD2hcZquDahT5RP9ULgcz2Crr2x-2026-10-20-offline-recheck.json`.
-The matrix is bounded synthetic evidence, not universal format support,
-long-duration reliability, uptime, or clinical readiness. OCA-2-R remains In
-Progress, and E-005 remains blocked.
-
-### XML namespace evidence safeguards (2026-10-20)
-
-XML measurement candidates are grounded to an allowlisted measurement element and exact label, value, and unit attributes. Namespace and context metadata are checked for reference, expected, historical, baseline, range, and similar non-observed semantics. The check decodes only predefined/numeric XML character references and fails closed on custom or malformed references; it does not expand DTD entities. Regression cases include reference-range namespaces expressed literally, with numeric character references, with custom entities, and with missing semicolons. Independent review confirmed these are rejected and a benign encoded namespace remains accepted. READY deployment `dpl_B732YGjzYor2qAw5nG8r7x93EUSr` is live. A synthetic XML request returned only observed glucose 94 mg/dL and excluded reference-range value 997 mg/dL, with no unreadable or unaccounted file status. Matching sanitized Vercel logs report HTTP 200, one accepted candidate, zero unreadable/unaccounted, 13.2 seconds, and no provider-key pattern. Receipts: `.tmp/oca2-xml-namespace-dpl_B732YGjzYor2qAw5nG8r7x93EUSr.json` and `.tmp/oca2-xml-namespace-dpl_B732YGjzYor2qAw5nG8r7x93EUSr-vercel-log.json`. Focused XML tests pass 2/2; the full Node suite passes 221/221; docs verification passes 179 Python plus 29 Node checks; and the canonical verifier passes 20/20 with E-005 blocked. This safeguards source attribution only; it does not establish clinical validity or category-age models.
+A separate paced matrix sent 20 synthetic requests in four five-request
+windows spaced 70 seconds apart. Eighteen analyses returned HTTP 200 in
+14.3–44.5 seconds; two expected preflight cases returned HTTP 400. The raw
+strict score is 17/20. Offline source review accepted the PNG row and JSON
+line candidates using exact evidence, and reviewed the mixed six-file response:
+all 18 expected candidates were returned, the opaque file was marked
+unreadable, and no upload was unaccounted. An additional narrow unreadable
+warning for an instruction-like DOCX paragraph coexists with four grounded
+DOCX candidates and remains a response-quality caveat. The offline
+adjudication therefore records 20/20 accounted responses on this same run;
+the raw score is preserved. Production logs match all 20 saved responses by
+exact Vercel request ID/status/candidate/unreadable/unaccounted counters, with no common
+provider-key pattern. Receipts are linked in the current acceptance entry in
+[`ROADMAP.md`](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md).
+The finite synthetic run is not an uptime, sustained-reliability, universal
+format, or clinical-readiness claim. OCA-2-R remains In Progress and E-005
+remains blocked.
 
 ### Current published-alias mixed-format browser/PDF and pressure acceptance (2026-10-20 UTC)
 
-READY deployment `dpl_CRrHZsqMRodmr6VpgNEsbmExXcQB` serves the published Vercel alias. A production synthetic pressure matrix sent 20 requests through four concurrent five-request windows spaced 70 seconds apart. Eighteen valid analyses returned HTTP 200, and the two expected filename/size preflights returned HTTP 400. All 20 results reconciled with sanitized Vercel records by request ID, status, and candidate/unreadable/unaccounted counters; no provider-key pattern appeared. Coverage included PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, XML, mixed batches, opaque input, scanned/selectable and 51-page PDFs, file-size boundaries, clipping, conflicting readings, and instruction-like content. These bounded synthetic checks do not establish uptime, long-duration reliability, universal file support, or clinical readiness. Pressure receipts: `.tmp/oca2-sustained-pressure-dpl-CRrHZsqMRodmr6VpgNEsbmExXcQB-2026-10-20-current.json`, the corresponding `-vercel-logs.jsonl`, and `-log-reconciliation.json`.
+READY deployment `dpl_CRrHZsqMRodmr6VpgNEsbmExXcQB` serves the published Vercel alias. A production synthetic pressure matrix sent 20 requests through four concurrent five-request windows spaced 70 seconds apart. Eighteen valid analyses returned HTTP 200; two expected filename/size preflights returned HTTP 400. All 20 responses reconciled with sanitized Vercel logs by request ID, status, and candidate/unreadable/unaccounted counters, with no provider-key pattern. Coverage included PDF, DOCX, PNG, CSV, XLSX, JSON, TSV, HTML, XML, mixed batches, opaque input, scanned/selectable and 51-page PDFs, file-size boundaries, clipping, conflicting readings, and instruction-like content. The bounded matrix does not establish uptime, long-duration reliability, universal file support, or clinical readiness. Pressure receipts: `.tmp/oca2-sustained-pressure-dpl-CRrHZsqMRodmr6VpgNEsbmExXcQB-2026-10-20-current.json`, the corresponding `-vercel-logs.jsonl`, and `-log-reconciliation.json`.
 
-A browser-to-PDF run on the same deployment uploaded `synthetic-scanned.pdf`, `synthetic-healthspan.png`, and `synthetic-opaque.bin`. The actual OpenCode/MiniMax M3 run returned seven grounded candidates in 20.9 seconds, accepted all seven candidates, explicitly marked the opaque file unreadable, and accounted for all three files. The user confirmed four values in the existing local review: fasting glucose 98 mg/dL, HbA1c 5.6%, and albumin 4.3 g/dL from original PDF page 1, plus creatinine 0.9 mg/dL from PNG row 4. The conflicting PNG HbA1c 5.4% stayed in the ledger as unselected; only the four confirmed values entered the 4/35 record. The downloaded PDF is nine US Letter pages (57,452 bytes). Every report page and the synthetic scanned source page were rendered and inspected; an independent acceptance review passed with no visible clipping/overlap. The PDF retains the confirmed sources, alternatives, missing values, unreadable-file explanation, and withheld domain ages/matched ranges. Browser evidence is `.tmp/oca2-browser-e2e-dpl-CRrHZsqMRodmr6VpgNEsbmExXcQB-2026-10-20.json`, `.tmp/oca2-browser-e2e-dpl-CRrHZsqMRodmr6VpgNEsbmExXcQB-2026-10-20.pdf`, page renders `...-page-1.png` through `...-page-9.png`, and `.tmp/oca2-browser-e2e-dpl-CRrHZsqMRodmr6VpgNEsbmExXcQB-2026-10-20-vercel-logs.jsonl`.
+A browser-to-PDF run on the same deployment uploaded a synthetic scanned PDF, PNG, and opaque binary. OpenCode/MiniMax M3 returned seven grounded candidates in 20.9 seconds, marked the opaque file unreadable, and accounted for all three files. Four values were individually confirmed into the local review: fasting glucose 98 mg/dL, HbA1c 5.6%, albumin 4.3 g/dL from original PDF page 1, and creatinine 0.9 mg/dL from PNG row 4. The conflicting PNG HbA1c 5.4% stayed unselected and outside the 4/35 measurement record. The browser downloaded a nine-page, 57,452-byte US Letter PDF. Every page and the synthetic source page were rendered and inspected; an independent acceptance review passed with no visible clipping or overlap. The report retains selected and alternative evidence, missingness, unreadable status, and withheld category ages and matched ranges. Evidence: `.tmp/oca2-browser-e2e-dpl-CRrHZsqMRodmr6VpgNEsbmExXcQB-2026-10-20.json`, `.tmp/oca2-browser-e2e-dpl-CRrHZsqMRodmr6VpgNEsbmExXcQB-2026-10-20.pdf`, page renders `...-page-1.png` through `...-page-9.png`, and `.tmp/oca2-browser-e2e-dpl-CRrHZsqMRodmr6VpgNEsbmExXcQB-2026-10-20-vercel-logs.jsonl`.
 
- A fresh browser flow on the same READY deployment uploaded `.tmp/synthetic-51-page.pdf` (51 pages, 28,808 bytes). OpenCode/MiniMax M3 completed in 16.9 seconds and returned six grounded candidates, one on each of original pages 1, 7, 13, 19, 49, and 50. The request used one attempt, two model steps, one tool call, and extracted all 51 pages (5,189 characters) without truncation or rendered-page failures. The six source pages were visually checked. One page-first reading per field was confirmed for this controlled synthetic run: fasting glucose 98 mg/dL (page 1), HbA1c 5.6% (page 7), and albumin 4.3 g/dL (page 19). Conflicting same-file readings—glucose 110 (page 13), HbA1c 6.0% (page 49), and albumin 4.5 g/dL (page 50)—remained explicitly unselected and outside calculations. The local review and PDF show 3/35 present, the other fields missing, and domain ages/ranges withheld. The browser downloaded a nine-page US Letter PDF (55,294 bytes; SHA-256 `DFD46AD770B38B62740C9B1197C4B7D404A651BC082A06E34470778559FA544D`). All pages were rendered and independently inspected; no clipping or overlap was observed. The matching sanitized Vercel record is HTTP 200 with six accepted candidates, zero rejected, unreadable, or unaccounted, and no key pattern. Receipt, PDF, nine page renders, source-page renders, and log export: `.tmp/oca2-long-pdf-browser-e2e-2026-10-20.json`, `.tmp/oca2-long-pdf-browser-report.pdf`, `.tmp/oca2-long-pdf-report-page-1.png` through `-page-9.png`, `.tmp/long-source-pg-1.png`, `-pg-7.png`, `-pg-13.png`, `-pg-19.png`, `-pg-49.png`, `-pg-50.png`, and `.tmp/oca2-long-pdf-browser-vercel-logs.jsonl`. Independent reviewer `current_acceptance_audit` returned PASS. This is a single synthetic long-PDF path, not broad compatibility or uptime evidence.
+OCA-2-R remains In Progress. This finite test set does not prove sustained availability or universal file compatibility. Numeric category ages and age/sex-matched ranges remain open under BIOAGE-DOMAIN-1; E-005 remains blocked.
+Local verification after this acceptance passes 227/227 Node tests and the locked project verifier 20/20 (status: passed, E-005 blocked); git diff --check passes.
 
-Keep OCA-2-R In Progress. This matrix and browser journeys are finite samples, not sustained-reliability or universal-format claims. Numeric category ages and age/sex-matched reference ranges remain open under BIOAGE-DOMAIN-1; E-005 remains blocked. Local validation after the prior acceptance passes 227/227 Node tests and the locked project verifier 20/20 (`status: passed`, `E-005 blocked`); `git diff --check` passes.
+### Current published 51-page PDF acceptance (2026-10-20 UTC)
 
+READY deployment `dpl_CRrHZsqMRodmr6VpgNEsbmExXcQB` served a fresh synthetic browser run with `.tmp/synthetic-51-page.pdf` (51 pages). OpenCode/MiniMax M3 extracted all 51 pages and returned six grounded candidates in 16.9 seconds. The completion log records HTTP 200, one file, six accepted candidates, zero rejected, unreadable, or unaccounted files, and no provider-key pattern. After comparing source pages 1, 7, 13, 19, 49, and 50, one page-first value per field was confirmed: fasting glucose 98 mg/dL (page 1), HbA1c 5.6% (page 7), and albumin 4.3 g/dL (page 19). Conflicting readings from pages 13, 49, and 50 were explicitly kept unselected and outside calculations. The browser downloaded a nine-page US Letter PDF (55,294 bytes). It shows 3/35 fields present, retains all three alternatives, keeps remaining values missing, and withholds unsupported category ages and matched ranges. Every report page and source page was rendered and independently reviewed PASS for source grounding and layout, with no observed clipping or overlap. Receipt, report, nine rendered pages, and matching Vercel logs are in `.tmp/oca2-long-pdf-browser-e2e-2026-10-20.json`, `.tmp/oca2-long-pdf-browser-report.pdf`, `.tmp/oca2-long-pdf-report-page-1.png` through `-page-9.png`, and `.tmp/oca2-long-pdf-browser-vercel-logs.jsonl`.
+
+This is a single synthetic long-PDF acceptance, not evidence of general file compatibility or sustained uptime. OCA-2-R remains In Progress; numeric category ages and age/sex-matched ranges remain open under BIOAGE-DOMAIN-1, and E-005 remains blocked.
