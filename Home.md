@@ -82,3 +82,5 @@ PDF and deployment state.
 
 - [Clinic Companion Preview](Clinic-Companion-Preview): local synthetic clinic workflow.
 - [Estimated Age Signals](Estimated-Age-Signals): numeric outputs withheld pending evidence.
+
+- [[Published-Endpoint-Timeout-Recovery-and-Pressure-Acceptance]] — bounded agent timeout behavior, production pressure evidence, and current prior-date acceptance status.
