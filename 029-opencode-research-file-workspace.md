@@ -1,0 +1,8 @@
+
+## Same-line PDF completeness follow-up (2026-10-20 UTC)
+
+A 20-request mixed-format production matrix on prior deployment `dpl_McmEbXoN56VHRjmUuLqUXKS5Zjj9` scored 19/20. The single miss was a selectable PDF containing four clearly labeled measurements on one extracted text line, paired with a scanned PDF. The model returned the three scanned-PDF values and marked the selectable PDF unreadable. The prompt now instructs OpenCode to create one candidate per clear label:value:unit sequence, using a field-specific excerpt and original page citation. This has a regression assertion in the local tests.
+
+The exact two-PDF batch then passed five replays on READY deployment `dpl_FkHahRgcKDayBFkVsAiGkrRhEHA3`, now serving the production alias: all seven expected candidates, both files accounted for, zero unreadable/unaccounted items, no key pattern. Exact request IDs reconcile 5/5 with production POST logs reporting HTTP 200 and matching accepted/rejected/accounting counters. Local Node suite passed 232/232 and docs verification passed. Evidence: `.tmp/oca2-current-matrix-dpl_McmEbXoN56VHRjmUuLqUXKS5Zjj9.json`, `.tmp/oca2-same-line-pdf-mix-dpl_FkHahRgcKDayBFkVsAiGkrRhEHA3.json`, `.tmp/oca2-same-line-pdf-mix-vercel-logs.jsonl`, `.tmp/oca2-current-release-log-reconciliation.json`.
+
+This focused replay resolves the observed fixture but does not establish sustained provider reliability or general file compatibility; the repair continuation was not invoked. Keep OCA-2-R In Progress. Numeric category ages and age/sex-matched reference ranges remain withheld pending compatible validated models and reference panels; E-005 remains blocked.
