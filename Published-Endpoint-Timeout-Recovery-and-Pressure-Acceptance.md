@@ -1,23 +1,24 @@
 # 031 — Published endpoint timeout recovery and pressure acceptance
 
-**Date:** 2026-10-20 UTC
-**Status:** bounded release evidence; broader reliability acceptance remains open
+**Date:** 2026-10-20 UTC  
+**Status:** bounded release evidence; broader reliability acceptance remains open  
 **Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
 
-## Bounded command timeout behavior
+## Previous bounded command timeout behavior (superseded)
 
-Each request uses a temporary Vercel Sandbox with a 150-second maximum
-lifetime. The initial OpenCode command receives a 95-second limit only when
-there is at least 110 seconds of sandbox headroom. This preserves an observed
-81.4-second successful OpenCode run while leaving room for recovery.
+The earlier staged handler configured a temporary Vercel Sandbox with a
+150-second lifetime. This was an application setting, not Vercel's platform
+maximum. At that stage the initial OpenCode command received a 95-second limit
+only when there was at least 110 seconds of sandbox headroom.
 
-If that command exits 137, the handler may continue the same OpenCode session
-once, with a maximum 35-second command limit and at least 12 seconds of sandbox
-headroom. The continuation reuses the same workspace. Its output goes through
-the same source-evidence validation as an uninterrupted run. Exit 143, a
-natural sandbox deadline, and requests without enough recovery time remain
-fail-closed. Provider, schema, evidence repair, and timeout attempts share a
-three-run request cap.
+If that command exited 137, the earlier handler could continue the same
+OpenCode session once, with a maximum 35-second command limit and at least 12
+seconds of sandbox headroom. The continuation reused the same workspace. Its
+output went through the same source-evidence validation as an uninterrupted
+run. Exit 143, a natural sandbox deadline, and requests without enough
+recovery time remained fail-closed. Provider, schema, evidence repair, and
+timeout attempts shared a three-run request cap. The current candidate-only
+configuration is recorded at the end of this page.
 
 The local Node suite covers exit-137 continuation, insufficient-headroom
 skipping, exit-143 behavior, schema recovery after timeout recovery, and the
@@ -49,9 +50,10 @@ run in this pressure sample.
 A direct integration probe with the Vercel Sandbox SDK and OpenCode 1.18.33
 used a five-second command limit: it observed exit 137, verified the sandbox
 remained usable, and recovered a synthetic measurement through `--continue`.
-This validates the runtime primitive, not the deployed handler after a
-95-second timeout. A deliberate timeout-triggering production request remains
-outstanding.
+This validates the runtime primitive, not the high-load deployed handler. Two
+production 45 MP timeout-recovery attempts have since failed before yielding
+usable output; the exact results and updated candidate-only settings are
+recorded below. Do not describe production recovery as passed.
 
 Earlier 17/20 and 19/20 production samples with timeouts or a safe evidence
 omission remain in the reliability history. The current 20/20 result is a
@@ -82,6 +84,46 @@ artifact was `healthspan-measurement-review (51).pdf`.
 - `.tmp/oca2-release-paced-20-dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh/client-receipt.json`
 - `.tmp/oca2-release-paced-20-dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh/production-reconciliation.json`
 - `.tmp/oca2-release-serial-timeout-isolation/sandbox-kill-continuation-check.json`
+
+## Latest 45 MP candidate timeout and revised budget (2026-10-20 UTC)
+
+Candidate deployment `dpl_F3ZyDC7MyxTyQgGxKS6sjhefGiKR` received one six-image
+synthetic request (45 MP; 70 expected current/prior candidates) and returned
+HTTP 502 `analysis_timeout` after 148.011 seconds with no candidates. Exact
+request `d57db-1792531118315-d52894b77332` maps to one POST record on that
+deployment. The initial OpenCode command exited 137 after 85.179 seconds with
+five model steps and seven tool uses. Its same-session `--continue` exited 137
+after 57.703 seconds with one model step, no tool use, and no output. Sandbox
+lifecycle was 147.193 seconds. The app's configured 150-second session ended
+first; this is not the Vercel platform maximum and exit 137 alone does not
+establish OOM. No provider-key pattern appeared. The candidate was not
+promoted, and the public alias remains
+`dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh`.
+
+Current official Vercel documentation permits Sandbox sessions up to 45
+minutes on Hobby and 24 hours on Pro/Enterprise; Fluid Compute Functions
+permit 300 seconds on Hobby and 800 seconds on Pro/Enterprise. Sources:
+[Sandbox duration and persistence](https://vercel.com/kb/guide/vercel-sandbox-duration-and-persistence),
+[Function duration limits](https://vercel.com/docs/functions/configuring-functions/duration).
+The local candidate configuration now sets Sandbox lifetime to 270 seconds,
+initial OpenCode timeout to 210 seconds, and same-session timeout recovery to
+at most 60 seconds, bounded by remaining lifetime minus the existing 3-second
+reserve. `vercel.json` permits this function to run for 300 seconds, leaving
+30 seconds after the session cap. vCPU count and validation/attempt/file-
+accounting gates are unchanged. No request has yet exercised this revised
+configuration.
+
+The full local Node suite passes 243/243, including the cross-timepoint
+value/unit regressions and a hard-budget regression. The candidate build and
+one distinct synthetic 45 MP production acceptance request are still needed.
+Keep the public alias unchanged until current/prior dates, exact values and
+units, all-file accounting, mixed-format coverage, browser-to-PDF acceptance,
+and paced production pressure pass. The timeout path itself is currently a
+demonstrated production failure, not a pass. Codex Advisor council favored this
+bounded experiment; independent review recommended a more conservative
+240-second sandbox and additional timing instrumentation. Both are advice, not
+acceptance. Receipt: `.tmp/oca2-timeout-next-design-packet.txt` and
+`.tmp/oca2-timeout-budget-advisor-receipt.json`.
 
 ## Four-screenshot visual load follow-up (2026-10-20 UTC)
 
@@ -149,9 +191,10 @@ seconds. Two deterministic tests cover the expanded and reduced timeout
 budgets; `npm test` passes 241/241. The change is included in staged deployment
 `dpl_7EEDyS7DQpeEriDxyiXJcfMPmBxx`, but its production request completed before
 timeout recovery and omitted all 35 prior dates. The candidate was not
-promoted. The latest local parser fix recovers prior dates only from a matching
-explicit prior column and remains undeployed. Timeout recovery is still
-unverified; OCA-2-R remains In Progress.
+promoted. At this checkpoint the latest local parser fix recovered prior dates
+only from a matching explicit prior column and had not yet been deployed.
+Candidate deployments and subsequent timeout failures are recorded below.
+Timeout recovery is still unverified; OCA-2-R remains In Progress.
 
 Receipts: `.tmp/oca2-timeout-targeted-two-date-2026-10-20/production-client-receipt.json`,
 `production-exact-id-log.jsonl`, and `timeout-recovery-advisor-receipt.json`.
@@ -183,10 +226,10 @@ prior column and exact date. Repeated date tokens must all match, and a current
 collection date cannot be reused for a prior candidate. Deterministic tests
 cover the exact captured evidence shape and the current/prior contamination
 case. The full Node suite passes 241/241 and `git diff --check` passes. This
-latest parser change had not yet been deployed or checked at that point. A
-later isolated candidate request is recorded below; it timed out before
-parsing. No further production model request has been sent, and OCA-2-R remains
-In Progress with timeout recovery unverified.
+latest parser change had not yet been deployed or checked at that point. It was
+later included in candidate deployments, whose timeout failures are recorded
+below. The newest local timeout budget has not yet received a candidate
+request. OCA-2-R remains In Progress with timeout recovery unverified.
 
 Receipts: `.tmp/oca2-local-m3-45mp-preflight-2026-10-20/opencode-local-timepoint-preflight.jsonl`,
 `production-retest-new-dpl.json`, and `production-log-summary.json`.
