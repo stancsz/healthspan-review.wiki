@@ -103,3 +103,19 @@ OCA-2-R In Progress: these two bounded windows do not erase earlier provider
 529/schema/timeout failures or establish sustained reliability or universal
 file support. Numeric category ages and age/sex-matched ranges remain
 unimplemented under BIOAGE-DOMAIN-1.
+
+After batching plain-text companion writes, current production deployment
+`dpl_tg8nRGAi1CDC7zmMx2wdELdF4tmr` passed a third five-request window in
+12.0–33.1 seconds: exact 2 MiB text; six exact 512 KiB files at 3 MiB total
+(six grounded candidates and six clipped-content warnings); a 51-page
+selectable PDF (six original-page candidates); a scanned PDF (three grounded
+candidates); and a DOCX/PDF/PNG/CSV/XLSX/opaque batch (18 grounded candidates,
+opaque input marked unreadable). All uploads were accounted for, candidate
+evidence and locations matched source files, and no provider-key pattern
+appeared. This confirms the targeted batch-write warning fix for the tested
+payload, but it is still bounded evidence; OCA-2-R remains In Progress because
+of historical failures and the lack of sustained reliability evidence.
+
+Current production PWA check: the workbench accessibility tree exposes the
+top-header **Install app** control, and the workbench, manifest, service worker,
+and 192/512 app icons all return HTTP 200 with expected content types.
