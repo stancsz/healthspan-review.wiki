@@ -4,36 +4,38 @@
 **Status:** bounded release evidence; broader reliability acceptance remains open  
 **Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
 
-## Latest exact-current-code Preview acceptance (2026-10-20 UTC)
+## Latest Preview browser acceptance: file review confirmed; PDF save unverified (2026-10-20 UTC)
 
-Fresh Preview deployment `dpl_Bj2dxBaZLoFr5TMeQyvUgfJucQJ8`
-(`https://healthspan-review-psp5olqtl-stan-chens-projects-cb9fb50b.vercel.app`)
-was built from the current workspace; it is Ready with a 300-second function
-limit. The production alias above remains unchanged.
+Preview deployment `dpl_4QZNRoXm9zdxASpghsgcmfTRfvMN`
+(`https://healthspan-review-ca4l0oads-stan-chens-projects-cb9fb50b.vercel.app`)
+contains the current local PDF-link change. The synthetic browser workflow
+uploaded PDF/PNG/CSV/XLSX/DOCX/XML, returned six exact candidates, and let me
+individually confirm all six into the local record (6/35 present). Exact request
+`nrjcb-1792535420917-109f3feb3b76` matches one same-deployment HTTP 200 POST log
+with six accepted, zero rejected, and zero unreadable or unaccounted files.
+Exact log: `.tmp/oca2-ui-pdf-final-preview-2026-10-20-exact-log.jsonl`.
 
-The six-format PDF/PNG/CSV/XLSX/DOCX/XML request passed 6/6 exact synthetic
-field/value/unit/file checks with complete file accounting, no range leakage,
-and no provider-key pattern. Request
-`s4ht7-1792534017494-691403595545` reconciles to one same-deployment HTTP 200
-log. Receipt: `.tmp/oca2-latest-preview-six-format-2026-10-20/`.
+The PDF export now prepares a direct local `<a download>` link backed by a Blob
+URL from the confirmed local packet. The page showed the expected filename and
+“PDF report is ready” status. The browser-control tool reports that Blob
+downloads are unsupported and did not return a download event or saved PDF, so
+actual saving and page-by-page rendering remain unverified. The earlier false
+“downloaded” message was removed. Focused workbench tests pass 8/8; the full
+Node suite passed 245/245 before the final direct-link adjustment.
 
-The 45 MP six-page request failed with HTTP 502 after 271.301 seconds. The
-initial OpenCode command reached its 210-second cap; same-session recovery
-received 54.041 seconds, reached that cap, and exited 137 without usable JSON.
-Exact request `sbnmm-1792534098355-dff3e6bbf760` reconciles to the same-deployment
-log. A single 7.5 MP page returned HTTP 200 after 60.629 seconds but produced
-0/12 expected candidates and was marked unreadable because field/value evidence
-was not clearly joined. Exact request
-`pdx1::iad1::bv94v-1792534487893-b135b6026003`; receipt and exact log are under
-`.tmp/oca2-one-page-45mp-preview-2026-10-20/`. Neither run validates timeout
-recovery, and no retry was sent.
+The earlier exact-current-code six-page 45 MP Preview request returned HTTP 502
+after 271.301 seconds; both the 210-second initial command and 54.041-second
+same-session recovery exited 137 without usable output. A single 7.5 MP page
+returned HTTP 200 but 0/12 candidates: the model generated twelve candidates,
+then validation rejected their value-to-current/prior-column grounding. This
+does not establish unreadable image pixels. Exact IDs and logs are in
+`.tmp/oca2-fresh45mp-preview-2026-10-20/` and
+`.tmp/oca2-one-page-45mp-preview-2026-10-20/`. No retry was sent.
 
-The current-code browser upload-to-PDF check is pending: the user approved
-Chrome file URL access for synthetic tests, but browser-control policy rejected
-opening extension settings and prohibits alternate routes. The user was asked
-to enable “Allow access to file URLs” manually. No setting was changed. Category
-age estimates and age-matched ranges remain unsupported; do not fabricate them.
-OCA-2-R stays In Progress and the production alias must remain unchanged.
+The user enabled Chrome’s “Allow access to file URLs” for synthetic testing.
+Age estimates and age-matched ranges remain unsupported; do not fabricate them.
+OCA-2-R stays In Progress and production alias `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh`
+remains unchanged.
 
 ## Latest candidate diagnostic: current/prior column citation (2026-10-20 UTC)
 
