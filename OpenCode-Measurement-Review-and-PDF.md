@@ -1,23 +1,25 @@
 # OpenCode measurement review and PDF report
 
-## Current production attribution stress recheck (2026-10-20)
+## Current selectable-PDF and PNG attribution stress recheck (2026-10-20)
 
 The current READY deployment (`dpl_8bZna3YVvwzwmx1xMwC1YJx3GC5Y`) handled five
-simultaneous synthetic requests. Each request contained an image-only PDF, a
-PNG with different measurement values, and an opaque binary. All five returned
+simultaneous synthetic requests. Each request contained a selectable-text PDF,
+a PNG with different measurement values, and an opaque binary. All five returned
 HTTP 200 with five candidates, explicitly classified the opaque file as
 unreadable, accounted for every upload, and returned no provider-key pattern.
 Sanitized Vercel logs match all five request IDs, response statuses, and
-candidate/unreadable/unaccounted counters.
+candidate/unreadable/unaccounted counters. Independent review found 101–102
+extracted text characters and zero rendered pages per PDF; this window did not
+test scanned-PDF OCR.
 
 The original strict check passed 2/5 because its PNG location oracle required
 the measurement label to appear verbatim in the `location` field. Review of
 the saved responses found that all five retained the expected canonical field,
-value, unit, filename, label/value evidence, and a nonempty image-location
-description. Descriptions varied in specificity: some identified explicit
-measurement lines, while others said only “body text” or a numbered text
-block. This points to an over-literal test oracle rather than a wrong-file or
-wrong-value result, while still leaving location precision as a quality
+value, unit, filename, and label/value evidence. Descriptions varied in
+specificity: some identified explicit measurement lines, while one response
+used the same generic “image visible region, body text” location for two rows.
+This points to an over-literal test oracle rather than a wrong-file or
+wrong-value result, while leaving image-location precision as a quality
 concern. No production retry was run after the strict mismatch. This targeted
 sample does not establish sustained reliability. Local receipts are
 `.tmp/oca2-attribution-stress-2026-10-20.json`,
