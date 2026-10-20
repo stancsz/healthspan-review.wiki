@@ -4,6 +4,12 @@
 **Status:** bounded release evidence; broader reliability acceptance remains open  
 **Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
 
+
+## Preview browser-to-PDF acceptance update (2026-10-20 UTC)
+
+The later Preview workbench run supersedes earlier statements on this page that the direct Blob download was unverified. On `dpl_8oUdY3zweVzWHNiBGYUtwQ63Nnsy`, six synthetic PDF/PNG/CSV/XLSX/DOCX/XML candidates were individually confirmed into a 6/35 review. Exact request `lfc52-1792537592775-99aa6f44fbf5` reconciles to HTTP 200, six accepted, zero rejected/unreadable/unaccounted, and one successful OpenCode run. Chrome saved the **Download PDF report** as a 55,733-byte, nine-page US Letter PDF. All pages were rendered and inspected; source evidence and missingness were clear, unsupported ages and matched ranges remained withheld, and no clipping or overlap was observed. Poppler emitted font-substitution warnings although the pages remained legible. Artifact and renders: `.tmp/oca2-workbench-pdf-downloads/`.
+
+This closes the browser-save/render gate for this Preview candidate only. Production remains on `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh`; its latest image test omitted all 12 expected dates. OCA-2-R remains In Progress, broader timeout and varied-input reliability remains open, and domain-age algorithms/reference populations remain unsupported.
 ## Image-label repair and paced mixed-format acceptance (2026-10-20 UTC)
 
 The Preview-only code change adds a literal-label instruction to evidence
