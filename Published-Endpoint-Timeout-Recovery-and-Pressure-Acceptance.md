@@ -183,9 +183,10 @@ prior column and exact date. Repeated date tokens must all match, and a current
 collection date cannot be reused for a prior candidate. Deterministic tests
 cover the exact captured evidence shape and the current/prior contamination
 case. The full Node suite passes 241/241 and `git diff --check` passes. This
-latest parser change has not been deployed or checked with a new model request.
-Do not retry production in this acceptance cycle; OCA-2-R remains In Progress,
-and timeout recovery remains unverified.
+latest parser change had not yet been deployed or checked at that point. A
+later isolated candidate request is recorded below; it timed out before
+parsing. No further production model request has been sent, and OCA-2-R remains
+In Progress with timeout recovery unverified.
 
 Receipts: `.tmp/oca2-local-m3-45mp-preflight-2026-10-20/opencode-local-timepoint-preflight.jsonl`,
 `production-retest-new-dpl.json`, and `production-log-summary.json`.
