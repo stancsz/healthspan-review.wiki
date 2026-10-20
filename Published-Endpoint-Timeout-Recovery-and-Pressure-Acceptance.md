@@ -441,3 +441,11 @@ with the exact dates and no range leakage. These changes are local only. No
 additional production model request has run, so prior-date acceptance on the
 corrected code and timeout recovery remain unverified. OCA-2-R remains In
 Progress.
+## Current release checkpoint: verified Preview candidate (2026-10-20 UTC)
+
+The bounded pre-promotion operational gates are met on Preview deployment `dpl_8oUdY3zweVzWHNiBGYUtwQ63Nnsy`: 20/20 paced mixed-format requests; a six-file browser-to-PDF flow with the nine-page report downloaded and visually inspected; 12/12 exact current/prior date tuples on the image that previously failed in production; and 70/70 tuples on the six-page 45 MP image set. Receipts and exact logs are retained in `.tmp/oca2-preview-paced-20-image-label-fix-2026-10-20/`, `.tmp/oca2-workbench-pdf-downloads/`, `.tmp/oca2-latest-preview-current-prior-2026-10-20/`, and `.tmp/oca2-latest-preview-45mp-current-prior-2026-10-20/`.
+
+A separate Ready Preview deployment `dpl_4gzDqjfQfqiNiquoYnE4r2h9GqAV` exercised same-session timeout continuation. The initial attempt exited 137 at the forced eight-second cap; the retry completed with 12/12 accepted candidates and no rejects, date omissions/conflicts, unreadable or unaccounted files, or provider-key pattern. Client HTTP and inner completion record both report 200, while the outer Vercel status field is 0. This telemetry discrepancy must remain visible in production reconciliation. Exact receipt and log: `.tmp/oca2-deployed-timeout-recovery-probe-2026-10-20/`.
+
+The tested candidate is ready for production promotion followed by an exact-image regression and same-deployment log reconciliation. This bounded synthetic acceptance does not establish arbitrary-document or sustained-load reliability. BIOAGE-DOMAIN-1 remains open: domain-age estimates and age-matched ranges are withheld pending defensible methods and reference populations. OCA-2-R remains In Progress; no clinical or production readiness is implied.
+

@@ -11,6 +11,9 @@ dependency: later stages must not be treated as complete because an earlier
 software check is green.
 
 ## Current position
+### OCA-2-R current release checkpoint (2026-10-20)
+
+Status: **In Progress; bounded candidate gates passed, production smoke pending.** Preview deployment `dpl_8oUdY3zweVzWHNiBGYUtwQ63Nnsy` passed 20/20 paced mixed-format requests, 12/12 current/prior tuples on the production-failure image, 70/70 tuples on a six-page 45 MP set, and the six-file browser-to-PDF flow with every page inspected. A separate Preview build exercised same-session timeout continuation and accepted 12/12 after the forced initial timeout; client and inner completion telemetry report HTTP 200, while outer Vercel status is 0. Track this discrepancy during reconciliation. The exact candidate is ready for promotion and production smoke. This is bounded synthetic evidence, not arbitrary-document or sustained-load reliability. Numeric domain ages and age-matched ranges remain withheld; BIOAGE-DOMAIN-1 stays open. Details and receipts: [timeout recovery and pressure acceptance](Published-Endpoint-Timeout-Recovery-and-Pressure-Acceptance).
 
 ### PWA-1 — Installable browser app, 2026-10-19
 
@@ -1475,3 +1478,4 @@ Latest acceptance evidence (2026-10-20 UTC): one synthetic request on READY depl
 ## Candidate Preview diagnostic and current roadmap status (2026-10-20 UTC)
 
 The latest six-image 45 MP candidate returned HTTP 200 after 267.913 seconds but accepted 0/70 measurements, marked all six files unreadable, and did not complete the second repair (exit 137). A one-page diagnostic identified non-specific current/prior column citations as the rejection cause. The prompt now requires one exact dated result column per timepoint candidate. Candidate Preview deployment `dpl_GyaFJgJDbwew18uKwXtV5asm79i1` passed one bounded follow-up with 8/8 expected values, dates, units and source file, excluded all range distractors, and had complete file accounting. Exact request `4wc6f-1792533071080-84469e24debb` matches one HTTP 200 POST log. The sensitive OpenRouter key is configured only for Preview; its value was not exposed. The production alias is unchanged. This narrow pass does not close mixed-format, 45 MP, browser/PDF, or paced-pressure acceptance. OCA-2-R remains In Progress; BIOAGE-DOMAIN-1 remains open and E-005 remains blocked. See [[Published Endpoint Timeout Recovery and Pressure Acceptance|Published-Endpoint-Timeout-Recovery-and-Pressure-Acceptance]].
+
