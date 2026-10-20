@@ -46,3 +46,5 @@ the expected MIME types and root worker scope. Browser-native prompt firing
 remains browser-dependent; the browser-menu fallback is supported.
 
 Source refinement (2026-10-20): every app page now links the app manifest directly in HTML. The workbench, agent, manual-entry, and clinic-companion headers declare the Install app button and accessible status node before shared navigation initializes. The shared script retains the browser-native prompt and browser-menu fallback. The live app already exposed this control; this source edit is not a new deployment and does not claim that a native install prompt fired in the embedded browser.
+
+Current browser confirmation (2026-10-20): on the published `/agent` page, the top header exposes the **Install app** button. Clicking it in the embedded browser shows the browser-menu instructions, since that browser does not expose `beforeinstallprompt`. This confirms the button and fallback are available; it does not claim that the browser-native install prompt fired.
