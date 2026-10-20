@@ -4,6 +4,37 @@
 **Status:** bounded release evidence; broader reliability acceptance remains open  
 **Deployment:** `dpl_GsrmamXcCEiPfjt8ZUE7gzXoqXBh` on the production alias
 
+## Latest exact-current-code Preview acceptance (2026-10-20 UTC)
+
+Fresh Preview deployment `dpl_Bj2dxBaZLoFr5TMeQyvUgfJucQJ8`
+(`https://healthspan-review-psp5olqtl-stan-chens-projects-cb9fb50b.vercel.app`)
+was built from the current workspace; it is Ready with a 300-second function
+limit. The production alias above remains unchanged.
+
+The six-format PDF/PNG/CSV/XLSX/DOCX/XML request passed 6/6 exact synthetic
+field/value/unit/file checks with complete file accounting, no range leakage,
+and no provider-key pattern. Request
+`s4ht7-1792534017494-691403595545` reconciles to one same-deployment HTTP 200
+log. Receipt: `.tmp/oca2-latest-preview-six-format-2026-10-20/`.
+
+The 45 MP six-page request failed with HTTP 502 after 271.301 seconds. The
+initial OpenCode command reached its 210-second cap; same-session recovery
+received 54.041 seconds, reached that cap, and exited 137 without usable JSON.
+Exact request `sbnmm-1792534098355-dff3e6bbf760` reconciles to the same-deployment
+log. A single 7.5 MP page returned HTTP 200 after 60.629 seconds but produced
+0/12 expected candidates and was marked unreadable because field/value evidence
+was not clearly joined. Exact request
+`pdx1::iad1::bv94v-1792534487893-b135b6026003`; receipt and exact log are under
+`.tmp/oca2-one-page-45mp-preview-2026-10-20/`. Neither run validates timeout
+recovery, and no retry was sent.
+
+The current-code browser upload-to-PDF check is pending: the user approved
+Chrome file URL access for synthetic tests, but browser-control policy rejected
+opening extension settings and prohibits alternate routes. The user was asked
+to enable “Allow access to file URLs” manually. No setting was changed. Category
+age estimates and age-matched ranges remain unsupported; do not fabricate them.
+OCA-2-R stays In Progress and the production alias must remain unchanged.
+
 ## Latest candidate diagnostic: current/prior column citation (2026-10-20 UTC)
 
 The six-image 45 MP candidate run on `dpl_GfpvDvqKAmG6w7EDuiVPz4DZBeEC`
