@@ -133,3 +133,11 @@ passed; no provider-key pattern appeared. A separate live `labs?.custom` test
 returned the source-grounded 92 mg/dL candidate with the original filename.
 Keep OCA-2-R In Progress because previous provider/schema/timeout failures
 remain and these bounded windows do not demonstrate sustained reliability.
+
+A second separated five-request window on deployment
+`dpl_3qYzemDJcZs2d71jZ43Mg3mkhFMo` passed 5/5 in 10.0–44.1 seconds across
+the same exact-limit text, selectable/scanned PDF, and mixed-format cases. All
+files were accounted for, source evidence was grounded, expected clipped and
+unreadable warnings were present, and no provider-key pattern appeared. These
+two post-alias-fix windows pass 10/10; they remain short synthetic samples and
+do not establish long-term provider reliability or universal file support.
