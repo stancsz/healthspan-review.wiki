@@ -44,3 +44,5 @@ both `/workbench` and `/agent` load the shared navigation script. The manifest,
 `app-icon-192.png`, `app-icon-512.png`, and service worker return HTTP 200 with
 the expected MIME types and root worker scope. Browser-native prompt firing
 remains browser-dependent; the browser-menu fallback is supported.
+
+Source refinement (2026-10-20): /workbench and /agent now declare the Install app button and accessible status node directly in their HTML headers, before shared navigation initializes. The shared script retains the browser-native prompt and browser-menu fallback, and continues to add the control on other app pages. The live app already exposed this control; this source edit is not a new deployment and does not claim that a native install prompt fired in the embedded browser.
