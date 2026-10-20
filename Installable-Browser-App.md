@@ -36,3 +36,11 @@ is served by the latest Ready Vercel deployment
 and cross-origin requests. The embedded browser did not expose
 `beforeinstallprompt`; the native prompt path was not exercised, while the
 menu-instruction fallback was verified. See PWA-1 in the repository roadmap.
+
+Current production confirmation (2026-10-20): the later report refinement
+deployment `dpl_EEwRMviEPPGUG8rGryQVvuDtkxqJ` retains the app shell. The live
+workbench accessibility tree exposes the top-header **Install app** button;
+both `/workbench` and `/agent` load the shared navigation script. The manifest,
+`app-icon-192.png`, `app-icon-512.png`, and service worker return HTTP 200 with
+the expected MIME types and root worker scope. Browser-native prompt firing
+remains browser-dependent; the browser-menu fallback is supported.
