@@ -112,3 +112,20 @@ blocked.
 - [EWGSOP2 consensus](https://doi.org/10.1093/ageing/afy169)
 - [AHA cardiorespiratory fitness statement](https://doi.org/10.1161/CIR.0000000000000461)
 - [NIH Toolbox cognition domain](https://nihtoolbox.org/domain/cognition/)
+
+## Additional model candidate review (2026-10-19)
+
+Li et al. (2026) describe CardioMetAge, a cardiometabolic disease
+mortality-equivalent age. It is a research candidate only, not a blood-system,
+joint, heart-organ, kidney, or liver age. Its raw formula uses 12 inputs; four
+are absent from this app's current schema (lymphocyte percentage, MCV, uric
+acid, and BUN). Pulse-rate equivalence, same-session pulse pressure, and CRP
+assay comparability also require protocol review. The corrected age requires
+reproducing a cohort regression adjustment. The supplement's sex-stratified
+summaries span broad cohort ages and do not provide age/sex-matched patient
+ranges or individual prediction intervals. The paper's CC BY-NC-ND license
+requires rights review before adaptation. No score is calculated. See the
+[paper](https://link.springer.com/article/10.1186/s12916-026-04621-5), its
+[supplement](https://link.springer.com/article/10.1186/s12916-026-04621-5#Sec25),
+and the repository's
+[compatibility audit](https://github.com/stancsz/healthspan-review/blob/main/docs/DOMAIN_AGE_MODEL_COMPATIBILITY_2026-10-19.md).
