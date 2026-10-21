@@ -142,3 +142,5 @@ PDF and deployment state.
 - [[060-published-workbench-pdf-download]] — completed public workbench PDF download and seven-page visual review; no agent request during the capacity block.
 - [[061-local-ocr-concurrency-acceptance]] — real local PDF.js/Sharp/Tesseract preparation overlap, exact visual-source checks, failure accounting, and production limits.
 - [[Concurrent-endpoint-OCR-source-evidence]] — local mixed-file endpoint-handler concurrency, exact OCR evidence, per-request byte scoping, and live-runtime limits.
+
+- [[Endpoint-to-confirmed-PDF-integration]] — same-response multi-file agent candidates through manual confirmation state into the report PDF, with mocked-runtime and browser-download limits.
