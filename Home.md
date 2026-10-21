@@ -96,3 +96,5 @@ PDF and deployment state.
 - [[Published-Endpoint-Timeout-Recovery-and-Pressure-Acceptance]] — bounded agent timeout behavior, production pressure evidence, and current prior-date acceptance status.
 
 - [[Agent-to-Measurement-Review-and-PDF-Handoff]] — bounded production browser evidence for candidate confirmation and PDF export, with age-model and reliability limits.
+
+- [[Published-Current-Production-Format-Hardening]] — current production XML/XLSX/image hardening, bounded replay evidence, and open format/age-model limits.
