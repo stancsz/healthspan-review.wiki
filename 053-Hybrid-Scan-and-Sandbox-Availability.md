@@ -5,7 +5,7 @@
 
 ## Adversarial reference-column correction
 
-Two synthetic hOCR cases exposed and then closed a false-positive path: a one-sided reference threshold could be mistaken for a current measurement if it sat inside the inferred current band without an explicit row label. The parser now ignores numeric tokens preceded by reference/normal/target/range/limit/comparator context and narrows the inferred current band when the header identifies a reference column. Both focused cases pass; the full Node suite passes 361/361. This is geometry-unit evidence, not real-record or production acceptance. The fix is local and undeployed; it does not change the current Vercel Sandbox quota gate.
+Two synthetic hOCR cases exposed and then closed a false-positive path: a one-sided reference threshold could be mistaken for a current measurement if it sat inside the inferred current band without an explicit row label. The parser now ignores numeric tokens preceded by reference/normal/target/range/limit/comparator context and narrows the inferred current band when the header identifies a reference column. Both focused cases pass, plus a real-Tesseract synthetic raster-to-parser test verifies OCR recognition of the reference and date headers while withholding the threshold as a measurement. The full Node suite passes 362/362. This is synthetic evidence, not real-record or production acceptance. The fix is local and undeployed; it does not change the current Vercel Sandbox quota gate.
 
 ## Confirmed Vercel Sandbox quota gate
 
