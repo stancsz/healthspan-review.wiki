@@ -129,3 +129,5 @@ PDF and deployment state.
 - [[051-Production-45MP-Current-Prior-Image-Acceptance]] — current 45 MP image extraction outcome, source uncertainty, and matching PDF acceptance gates.
 - [[052-Dated-Image-OCR-Geometry-Recovery]] — local dated current-column OCR geometry, conservative candidate recovery, adversarial checks, and remaining release and coverage limits.
 - [[053-Hybrid-Scan-and-Sandbox-Availability]] — real-byte hybrid PDF/TIFF OCR integration, the latest exact-source production pressure matrix, and the Vercel Sandbox HTTP 402 gate.
+
+- [[RTF-Paragraph-Preparation-and-Capacity-Check]] — bounded RTF paragraph extraction, source citation checks, and the latest published Sandbox capacity failure.
