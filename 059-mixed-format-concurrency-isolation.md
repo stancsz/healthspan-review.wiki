@@ -17,8 +17,10 @@ warning. One request also receives a simulated agent-command exit 1; it returns
 zero remain active, no file is unaccounted, no extra unreadable status appears,
 and no synthetic API-key value is echoed.
 
-The focused test passes. The full Node suite passes 376/376. Independent
-read-only acceptance review found no remaining gap in the barrier, warning,
+Ten fresh test-process runs passed 10/10, covering 240 simulated requests
+across ten separate 24-way bursts (230 expected successes and ten injected
+command failures). The full Node suite passes 376/376. Independent read-only
+acceptance review found no remaining gap in the barrier, warning,
 failure-isolation, or cleanup assertions.
 
 ## Limits
