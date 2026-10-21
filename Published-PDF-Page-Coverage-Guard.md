@@ -21,7 +21,7 @@ READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z` is the current alias deployment. Its pa
 
 The full Node suite passes 287/287. After this live matrix, the local detector received a final refinement: a measured result line that also contains a reference range still triggers the missing-page completeness check, while a range-only line remains excluded. Focused coverage regressions pass 3/3. This final refinement is not deployed because Vercel rejected the subsequent deploy at the `api-deployments-free-per-day` limit (>100 deployments; retry in 24 hours); no retry was made. The alias remains on READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z`, which contains the earlier page-level guard and `agent-review-v10` UI copy.
 
-Next: after the Vercel cap allows deployment, publish the final range-line refinement and run a targeted live omitted-page PDF case. The paced matrix is complete as recorded above. OCA-2-R remains In Progress; live 429/fallback behavior, numeric domain ages, matched age/sex ranges, and E-005 remain open. No clinical or production readiness is implied.
+Next: after the Vercel cap allows deployment, publish the range-line, OCR-signal, and server-side unit-validation refinements and run a targeted live omitted-page PDF case. The paced matrix is complete as recorded above. OCA-2-R remains In Progress; live 429/fallback behavior, numeric domain ages, matched age/sex ranges, and E-005 remain open. No clinical or production readiness is implied.
 
 The preceding production pressure run exposed a PDF page with measurement-like source text but no candidate or page-specific completeness note. A page 2 unreadable warning accounted for the file as a whole and hid the independent page 4 omission.
 
