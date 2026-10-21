@@ -120,3 +120,5 @@ PDF and deployment state.
 
 - [[Production-Visual-OCR-Recovery-Replay]] — guarded OCR disagreement validation and latest image/PDF replay with remaining acceptance gaps. — guarded OCR disagreement validation and latest image/PDF replay with remaining acceptance gaps.
 - [[Published-Agent-Upload-Filename-Evidence]] — screenshot/CSV Preview and production replay, original-name handling, and remaining reliability limits.
+
+- [[048-Published-PDF-Browser-Acceptance]] — synthetic browser upload, source-checked candidates, workbench handoff, generated PDF link, and download verification limit.
