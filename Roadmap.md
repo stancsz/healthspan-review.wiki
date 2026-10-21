@@ -1,3 +1,9 @@
+## Live PDF omission-guard gap and correction (2026-10-21 UTC)
+
+**OCA-2-R remains In Progress.** Two partial-response production replays on READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z` omitted creatinine on PDF page 4 but received no page-specific warning. The latest request `vv87t-1792575753461-be3b9a4e51fc` reconciles to one production HTTP 200 completion log with five candidates and zero incomplete warnings. Local Tesseract reproduced `Creatinine: 1.4mgidl.`; the `/` in `mg/dL` is read as `i`, and OCR joins the number and unit. The local detector now treats this recognized OCR spelling as a manual-review signal only and accepts adjacent number/unit text. It does not add or accept candidates. Focused tests pass 3/3; full suite 287/287.
+
+This correction is not deployed. Vercel rejected the next deploy at its `api-deployments-free-per-day` cap (>100 deployments; retry after 24 hours); the live alias remains on dpl_BFHE. After Vercel allows a deploy, publish the fix, rerun the partial-result PDF to verify a page-4 warning without an accepted creatinine candidate, then repeat the 20-request matrix. See [[Published PDF Page Coverage Guard|Published-PDF-Page-Coverage-Guard]].
+
 ## Final-release PDF page and cross-format acceptance (2026-10-21 UTC)
 
 **OCA-2-R remains In Progress.** READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z` serves the alias. A paced 20-request matrix across five cohorts returned HTTP 200 for all requests. All 120 expected tuples passed independent field/value/unit/file, evidence-label/value/unit, and source-locator checks; every file was accounted for; all 20 IDs match one same-deployment POST and completion event; no provider-key pattern appeared. Strict warning-free acceptance was 18/20: A/B/C/E passed 4/4; PDF D passed 2/4. The two PDF runs retained unreadable warnings despite six exact candidates, so they are nonpasses. Details and regrade: `docs/wiki/046-pdf-page-coverage-guard.md` in the source repository.

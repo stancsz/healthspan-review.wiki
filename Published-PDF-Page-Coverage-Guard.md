@@ -1,5 +1,13 @@
 # PDF page-level measurement coverage guard
 
+## Live omission-warning investigation
+
+Two targeted partial-response PDF replays against READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z` returned HTTP 200 and omitted creatinine from original page 4, but neither produced a page-specific completeness warning. The later request `vv87t-1792575753461-be3b9a4e51fc` logged five candidates and zero unreadable/incomplete/unaccounted files, confirming this is a deployed guard gap.
+
+Local PDF.js/Tesseract preparation reproduces the page text as `Creatinine: 1.4mgidl.`. The slash in `mg/dL` became `i`, and OCR joined the unit to the numeric token. The local detector now treats that exact OCR unit spelling as a review signal and allows adjacent number/unit text. It only appends a `reviewIncomplete` note; it does not create a candidate or accept the OCR value. Local audit reports `page 4 (Creatinine)` while the candidate list remains unchanged; focused regression tests pass 3/3 and the full suite passes 287/287.
+
+The latest correction is not deployed. Vercel rejected the next deploy at `api-deployments-free-per-day` (>100 deployments; retry after 24 hours); no retry was made. The live alias remains on dpl_BFHE with the earlier guard. After Vercel permits deployment, rerun the targeted partial PDF and require a page-4 review warning with no creatinine candidate, then rerun the 20-request matrix. Keep OCA-2-R In Progress. Evidence: `.tmp/oca2-production-pdf-page-coverage-dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z-2026-10-21/omission-warning-replay/`.
+
 **Checkpoint:** 2026-10-21 UTC  
 **Production:** READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z`  
 **Alias:** https://healthspan-review-gules.vercel.app  
