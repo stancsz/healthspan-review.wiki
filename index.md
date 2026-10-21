@@ -65,6 +65,11 @@ Wiki entries must not override those documents.
 - [050 — Production matrix harness hardening](050-production-matrix-harness-hardening.md) — deployment binding, source grounding, exact-ID log reconciliation, and independent re-audit repairs.
 - [054 — RTF paragraph preparation and capacity check](054-rtf-paragraph-preparation-and-capacity-check.md) — bounded RTF extraction, paragraph-grounded evidence, and the latest published Sandbox startup failure.
 - [055 — RTF visibility and YAML/log source grounding](055-source-grounded-rtf-yaml-log-hardening.md) — RTF hidden/revision/style safeguards, exact YAML/log locators, and local verification limits.
+- [056 — Mixed-format endpoint integration acceptance](056-mixed-format-endpoint-integration.md) — real synthetic RTF/YAML/log upload bytes, exact bundle/citation checks, cross-file and cross-record rejection, and the mocked-runtime boundary.
+- [057 — Concurrent isolation and PDF provenance acceptance](057-concurrent-isolation-and-pdf-provenance.md) — 24 simultaneous isolated endpoint requests and source-validated confirmation rendered with the real PDF generator, including the mocked-runtime and browser-save limits.
+- [058 — Local browser-to-PDF Blob review](058-local-browser-pdf-blob-review.md) — explicit synthetic candidate confirmation and seven-page PDF Blob visual review, with the canceled Chrome save and mocked-runtime limits.
+- [059 — Mixed-format concurrency isolation](059-mixed-format-concurrency-isolation.md) — 24 simultaneous RTF/YAML/log reviews with per-request values, source rejection, injected failure, sibling completion, and sandbox cleanup.
+- [060 — Published workbench PDF download acceptance](060-published-workbench-pdf-download.md) — completed browser download from the public workbench, seven-page visual review, and production-agent/capacity limits.
 
 049 | current | 2026-10-21 | What did the current-release mixed readable/unreadable upload acceptance establish, and what remains unverified?
 
@@ -79,3 +84,7 @@ Wiki entries must not override those documents.
 054 | current | 2026-10-21 | What does bounded RTF paragraph preparation support, and what did the latest published browser capacity check establish?
 
 055 | current | 2026-10-21 | How are hidden RTF runs, YAML measurement blocks, and log line citations prevented from becoming unsupported evidence?
+056 | current | 2026-10-21 | What does mixed-format endpoint integration coverage establish, and what remains unverified about live runtime and published PDF acceptance?
+057 | current | 2026-10-21 | What do the concurrent endpoint and agent-candidate-to-PDF integration checks establish, and what production and browser download evidence remains open?
+058 | current | 2026-10-21 | What did the local Chrome workbench-to-PDF Blob review establish, and what remains unverified about downloads and production runtime?
+059 | current | 2026-10-21 | What does the concurrent mixed-format isolation test prove, and what remains unverified about the published endpoint?
