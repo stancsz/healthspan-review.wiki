@@ -456,3 +456,7 @@ READY Preview deployment `dpl_4gzDqjfQfqiNiquoYnE4r2h9GqAV` received one synthet
 ### Published endpoint deployment readback (2026-10-21 UTC)
 
 `vercel inspect healthspan-review-gules.vercel.app` resolves the public alias to READY production deployment `dpl_TYta3n2uuHbruYmQkpKgZmEHSXuz`; its deployment URL is `healthspan-review-h9n8swas8-stan-chens-projects-cb9fb50b.vercel.app`. The public `/agent` page returned HTTP 200. This supersedes the earlier `dpl_88yx...` alias checkpoint and did not change the alias. OCA-2-R remains In Progress because broad file-format and sustained-load acceptance remain open.
+
+### Published raw-PPTX browser acceptance (2026-10-21 UTC)
+
+The published alias `healthspan-review-gules.vercel.app`, resolving to READY deployment `dpl_TYta3n2uuHbruYmQkpKgZmEHSXuz`, accepted one synthetic PPTX through the `/agent` file picker. The visible result returned grip strength 31 kg with slide 1 / paragraph 2 / run 1 provenance, marked the file fully readable, and disclosed that this deliberately minimal PPTX stub might not open in PowerPoint. It did not infer an age or reference range. Exact request `w5klc-1792541342646-b039ef2f38bf` matches one production POST record, HTTP 200; that event has no message or completion counters. Receipt: `.tmp/oca2-pptx-preview-acceptance-2026-10-20/production-ui-acceptance-receipt.json`. This agent-notes run did not produce a review or PDF and represents one synthetic fixture only. Keep OCA-2-R In Progress.
