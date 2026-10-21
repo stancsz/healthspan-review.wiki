@@ -21,5 +21,7 @@ The browser flow confirmed 35 current dated values and produced a complete local
 ## Evidence
 
 - Repository evidence folder: `.tmp/oca2-production-45mp-current-prior-2026-10-21/`
+- Preview acceptance receipt and exact runtime log: `preview-ui-acceptance.json` and `preview-exact-request-log.txt`
+- Preview UI PDF and renders: `preview-workbench-report.pdf` and `preview-workbench-render/`
 - [Repository roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md)
 - [Production app](https://healthspan-review-gules.vercel.app/workbench)
