@@ -25,3 +25,10 @@ This is a bounded synthetic matrix plus one browser-to-PDF flow. It does not est
 
 **Receipts and artifacts:** `.tmp/oca2-production-paced-matrix-sandbox-retry-dpl_4mM93-2026-10-21/`  
 **Local checks:** Node suite 283/283; `git diff --check` passed.
+
+
+## Follow-up: production PDF source-warning summary (2026-10-21 UTC)
+
+The subsequent READY deployment `dpl_HosBymtNDcFWjgBvzZeTrKQztcFG` includes the `report-pdf-v7` warning-summary correction. A second same-release BrowserOS journey uploaded a synthetic six-page scanned/selectable PDF, returned six page-cited candidates (four with OCR disagreement notes), transferred them to the workbench, and exported a downloadable eight-page, 54,075-byte US Letter report after all fixture values were checked and confirmed. Request `2pmvl-1792572835007-02a15197f0b0` reconciles to HTTP 200, six accepted, zero rejected/unreadable/incomplete/unaccounted, and one sandbox start attempt; structured-output fallback was not exercised. The corrected final page explicitly says four confirmed measurements retain source review notes; it no longer contradicts the source-evidence pages. Pages 7–8 render legibly with no clipping/overlap. PDF SHA-256: `F9FC74C8EEB05D2D7B7ECF22FB9080A17BBE6F2C56528AD318A39E60AEF995DE`. Age was absent; category ages are not calculated and age/sex-matched references remain unavailable. Node suite 284/284; diff check passed.
+
+The paced 20-request matrix remains the separate dpl_4mM93 deployment result (20/20 HTTP 200; 18/20 strict warning-free exact passes). This second browser flow fixes the PDF wording contradiction but does not establish broad file reliability or sustained availability. Keep reliability acceptance In Progress and retain the age/reference and clinical-readiness gates. Current receipt and PDF: `.tmp/oca2-production-pdf-warning-summary-dpl_HosBymtNDcFWjgBvzZeTrKQztcFG-2026-10-21/`.
