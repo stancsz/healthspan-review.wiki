@@ -45,3 +45,34 @@ request IDs before making a format-support claim.
 Numeric category ages and age/sex-matched reference ranges remain unavailable
 under BIOAGE-DOMAIN-1. The engineering results do not establish clinical
 readiness.
+
+## Follow-up: labeled-value prompt fix (2026-10-21 UTC)
+
+The original rerun used READY production deployment
+`dpl_5i3SgJR9s26nhGS2oVSe812orBoz`. Investigation found the server-side
+measurement prompt omitted an instruction already present in the browser-side
+prompt: synthetic/demo/test labels are metadata and must not suppress explicit
+readable observations. The shared OpenCode prompt now includes this rule while
+still requiring printed observed values and excluding reference intervals and
+test-range placeholders. A prompt regression assertion is covered by the full
+255/255 Node suite.
+
+The same six-file synthetic E cohort (YAML, LOG, EML, RTF, TXT, TSV) passed once
+in Preview and once after deploying READY production
+`dpl_BeeT8EPijpc7zsZGGEvBJZ5Hm7jt`. The production response returned all six
+expected field/value/unit/file/evidence tuples, zero unreadable or unaccounted
+files, HTTP 200, and no provider-key pattern. Exact Vercel request
+`2nfpf-1792554873775-e8dc70ec1d82` matches one same-deployment production
+`POST /api/opencode-agent` log with six accepted, zero rejected, zero
+unreadable/unaccounted, initial attempt exit 0, and `evidenceRepairStatus:
+not_needed`. Preview evidence and reviewer note are recorded under
+`.tmp/oca2-preview-synthetic-metadata-2026-10-21/`; production response and
+receipt are under `.tmp/oca2-production-synthetic-metadata-2026-10-21/`.
+
+This one focused cohort does not test whether reference-range distractors are
+excluded; it also does not retest arbitrary format support or the browser-to-PDF
+flow. The prior mixed-format run remains failed overall, with WebP decimal
+corruption, unreadable TIFFs, a missing PDF grip-strength candidate, and
+inconsistent Office/text results. OCA-2-R stays In Progress. Numeric domain
+ages and age/sex-matched ranges remain unsupported and withheld; no clinical
+readiness is implied.
