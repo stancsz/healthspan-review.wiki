@@ -98,3 +98,4 @@ PDF and deployment state.
 - [[Agent-to-Measurement-Review-and-PDF-Handoff]] — bounded production browser evidence for candidate confirmation and PDF export, with age-model and reliability limits.
 
 - [[Published-Current-Production-Format-Hardening]] — current production XML/XLSX/image hardening, bounded replay evidence, and open format/age-model limits.
+- [[Current-Production-Arbitrary-Format-Rerun]] — current-production rerun details, format-specific correctness defects, and the invalid overlapping 403 windows.
