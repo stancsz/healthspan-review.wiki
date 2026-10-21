@@ -111,3 +111,5 @@ PDF and deployment state.
 - [[Current Production OCR Recovery and Paced Acceptance]] — READY release `dpl_6KztimFQZWe4Ci1djep5Yzt53dP7`, 12/20 strict passes, image/PDF gaps, timeout, and next acceptance work.
 
 - [[Current-Production-Final-Paced-Matrix]] — latest 20-request production acceptance, latency, and unresolved image/PDF gaps; OCA-2-R remains In Progress.
+
+- [[Latest-Production-PDF-Export]] — report script cache refresh, current-deployment browser-to-PDF evidence, and remaining image/PDF extraction gaps.
