@@ -12,17 +12,19 @@ Recovered candidates still pass the normal parser's field, evidence, unit, bound
 
 Six synthetic 3000 × 2500 JPEGs (45 MP total) were run through the local Tesseract/hOCR preparation and integrated parser after the header-spacing and row-alignment guards were added. The path accepted 16 current-dated values from five result images, with zero geometry mismatches. Multiple expected numeric rows were not recovered; a sixth image held history/status text but no dated measurement table and remained unaccounted. The local replay does not exercise MiniMax, the published endpoint, or PDF rendering.
 
+A follow-up compared five Tesseract preprocessing variants for the current HbA1c row. Sharpening caused the current `5.1%` to be read as `51%`; the same resized source without sharpening read `5.1%`. The raster primary OCR pass now preserves source-resized pixels, while optional verification crops remain sharpened. A fresh replay of all six fixtures through real Tesseract and the integrated geometry/parser path accepted 20 exact current-dated candidates across five measurement images, with zero geometry mismatches. It still abstains on BMI and FFMI because their `kg/m²` units were read as `kg/m?`, eGFR because its squared unit was damaged, and WBC because its exponent unit was read incorrectly. The sixth image has status/history entries but no numeric measurement rows. The synthetic replay confirms this targeted decimal-preservation repair only; it does not show broad OCR reliability.
+
 The earlier published browser run is a separate checkpoint: deployment `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z`, request `csvd5-1792586320875-f9674ed972ba`, HTTP 200 in 267.9 seconds, 19 candidates checked against six synthetic originals and confirmed into a 19/35-field packet. All six uploaded images still carried unreadable status. The PDF link was generated, but the browser automation cannot save blob downloads, so this run's PDF was not rendered or visually inspected. The published build does not contain this local geometry change.
 
 ## Verification and limits
 
-Nine geometry-specific tests and the integrated agent parser test pass. The full Node suite passes 348/348; `python scripts/verify_docs.py`, `uv run python scripts/verify_project.py --json`, and `git diff --check` pass. A read-only code review recommended the feature only as conservative candidate recovery and identified distant role/date pairs, overlapping columns, and vertical row displacement as risks. These cases now have regression tests and are rejected. The exact synthetic Tesseract replay after these guards still accepted 16 current values.
+Ten geometry-specific tests, the integrated agent parser test, and the no-sharpen preprocessing regression pass. The full Node suite passes 350/350; `python scripts/verify_docs.py`, `uv run python scripts/verify_project.py --json`, and `git diff --check` pass. A read-only code review recommended the feature only as conservative candidate recovery and identified distant role/date pairs, overlapping columns, and vertical row displacement as risks. These cases now have regression tests and are rejected. The latest six-image replay accepted 20 current values; BMI, FFMI, eGFR, and WBC remain unresolved.
 
 These tests do not prove general image accuracy, deployment reliability, clinical validity, or clinical readiness. Prior-date candidate recovery is not yet implemented. Numeric category-age estimates and age/sex-matched reference ranges remain withheld until their evidence/model gates pass; E-005 remains blocked.
 
 ## Next checks
 
-- Re-run the six fixture images after the additional geometry guards; inspect every candidate against the original pixels.
+- Extend conservative geometry coverage to TIFF frames and scanned PDF pages.
 - Improve OCR recall only when exact label/value/unit/date geometry remains available.
 - Add separate geometry acceptance for TIFF frames and scanned PDF pages before broadening the feature.
 - After the deployment gate permits release, publish once, repeat the same UI replay, and save/render/inspect its matching PDF.
