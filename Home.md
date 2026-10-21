@@ -138,3 +138,4 @@ PDF and deployment state.
 
 - [[RTF-Paragraph-Preparation-and-Capacity-Check]] — bounded RTF paragraph extraction, source citation checks, and the latest published Sandbox capacity failure.
 - [[058-local-browser-pdf-blob-review]] — local Chrome candidate confirmation and seven-page PDF Blob inspection, with the canceled browser save and mocked runtime limits.
+- [[059-mixed-format-concurrency-isolation]] — 24 simultaneous mixed-format reviews with unique values, cross-request rejection, one failed request, sibling completion, and cleanup; mocks do not establish published reliability.
