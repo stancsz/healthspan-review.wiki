@@ -2,6 +2,12 @@
 
 # Production roadmap
 
+### Published production 45 MP and workbench timeout (2026-10-21 UTC)
+
+OCA-2-R remains **In Progress**. A direct production API request on READY deployment `dpl_7S5TwB3buek9xpd5WAD672zU6Lk2` accepted 70/70 expected current/prior tuples from six synthetic 3000×2500 images (45 MP, 1,036,271 bytes) in 100.4 seconds. All files were accounted for; zero unreadable/unaccounted files, distractor ranges, or key patterns were observed. Exact request `4hljv-1792544137857-3d53324ad3b5` reconciles to one HTTP 200 production log; one initial OpenCode attempt exited 0.
+
+The same 45 MP image set through the production `/workbench` produced HTTP 502 after 268.5 seconds. Exact request `4hljv-1792544330407-258663d6dbb6` logged an initial 210-second OpenCode attempt exiting 137 and a same-session continuation with 53.8 seconds left also exiting 137 without usable output. This exercises and fails the production timeout-recovery path for the workbench prompt; do not collapse it into the direct-API pass. The independent audit confirmed exact deployment/request reconciliation and noted the expected tuples were not reconstructed from pixels. No PDF or confirmed measurement record came from the failed workbench run. Evidence and limits: [[Published-Production-45MP-and-Workbench-Timeout]]. Keep broader arbitrary-file/sustained reliability open; BIOAGE-DOMAIN-1 remains open and category ages/ranges stay withheld.
+
 This roadmap turns the repository goal into the shortest safe path to a
 
 clinician-first, investor-visible research product. It is ordered by

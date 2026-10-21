@@ -1,0 +1,19 @@
+# Published Production 45 MP and Workbench Timeout
+
+## Direct API pass (2026-10-21 UTC)
+
+The production alias resolved to READY deployment `dpl_7S5TwB3buek9xpd5WAD672zU6Lk2`. A direct same-origin API request sent six synthetic JPEGs, 3000×2500 pixels each (45 MP total; 1,036,271 uploaded bytes). It returned HTTP 200 in 100.4 seconds and matched all 70 expected current/prior tuples. All six files were accounted for; no unreadable or unaccounted files, range distractors, or provider-key patterns were observed.
+
+Request `4hljv-1792544137857-3d53324ad3b5` matches one same-deployment production `POST /api/opencode-agent` record, with 70 accepted candidates, zero parser/source validation rejects, and a single initial OpenCode attempt exiting 0. Strict role/date, exact-log, distractor, and key-exposure checks passed. The candidate oracle used a manifest and hardcoded value map rather than independent pixel-level extraction.
+
+## Browser workbench timeout and recovery failure
+
+The same file set uploaded through the published `/workbench` reached the API but returned HTTP 502 after 268.5 seconds. Request `4hljv-1792544330407-258663d6dbb6` records an initial attempt capped at 210 seconds and exiting 137, then a same-session timeout continuation with 53.8 seconds remaining that also exited 137 without usable output. The UI showed an error and no candidates; no confirmation or PDF was produced. This is a production timeout-recovery failure for the workbench request. A later duplicate browser attempt was stopped by withdrawing consent and produced no additional scoped production record.
+
+The two requests are distinct: a successful direct API run does not show that the UI prompt or its recovery path works. This bounded synthetic test does not establish universal file support, sustained reliability, or clinical readiness. Missing-label evidence repair remains untested; numeric category ages and matched age/sex ranges remain withheld. OCA-2-R and BIOAGE-DOMAIN-1 remain In Progress.
+
+## Evidence
+
+- Repository evidence folder: `.tmp/oca2-production-45mp-current-prior-2026-10-21/`
+- [Repository roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md)
+- [Production app](https://healthspan-review-gules.vercel.app/workbench)
