@@ -2,6 +2,32 @@
 
 # Production roadmap
 
+### Updated workbench prompt and published 45 MP acceptance (2026-10-21 UTC)
+
+OCA-2-R remains **In Progress**. The `/workbench` and `/agent` measurement
+prompts now treat synthetic/demo/test/not-a-patient banners as descriptive
+metadata and exclude reference/test-range placeholders. Regression assertions
+were added and `npm test` passes 247/247.
+
+Preview `dpl_JBFLT24mtgcnoQ3udjFyK7UqRUD8` passed the six-image 45 MP fixture
+with 70/70 expected tuples in 97.3 seconds on one initial attempt. The exact
+updated-prompt Production API replay passed 70/70 in 100.7 seconds on one
+initial attempt. Their oracle was reused from a manifest-derived receipt and
+not reconstructed independently from pixels.
+
+Production `dpl_9tDxYb2ChYwHvaw8eCHDwhthQa17` serves the published alias. The
+first workbench request on that deployment returned HTTP 502 after the 120s
+initial attempt and 144.9s continuation both exited 137. A second workbench
+request succeeded after continuation: request
+`czhk8-1792548300781-27e1a825fa4c` returned 70 accepted candidates, zero
+rejects/unreadable/unaccounted, and HTTP 200 in 233.5 seconds. The operator
+confirmed 35 current values and downloaded a 23-page, 140,529-byte US Letter
+PDF. All pages were rendered and visually checked without observed clipping or
+overlap; category ages remain uncalculated and matched ranges unavailable. The
+successful retry does not erase the failed production request or prove
+sustained reliability. Keep OCA-2-R In Progress and BIOAGE-DOMAIN-1 open.
+Receipts, logs, PDF, and renders: `.tmp/oca2-production-45mp-current-prior-2026-10-21/`.
+
 ### Published production 45 MP and workbench timeout (2026-10-21 UTC)
 
 OCA-2-R remains **In Progress**. A direct production API request on READY deployment `dpl_7S5TwB3buek9xpd5WAD672zU6Lk2` accepted 70/70 expected current/prior tuples from six synthetic 3000×2500 images (45 MP, 1,036,271 bytes) in 100.4 seconds. All files were accounted for; zero unreadable/unaccounted files, distractor ranges, or key patterns were observed. Exact request `4hljv-1792544137857-3d53324ad3b5` reconciles to one HTTP 200 production log; one initial OpenCode attempt exited 0.

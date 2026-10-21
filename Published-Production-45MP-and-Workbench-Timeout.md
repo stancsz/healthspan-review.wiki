@@ -1,5 +1,47 @@
 # Published Production 45 MP and Workbench Timeout
 
+## Updated prompt and latest production replay (2026-10-21 UTC)
+
+The workbench and file-agent measurement prompts now treat `synthetic`,
+`demo`, `test`, and `not a patient` banners as descriptive metadata, and
+explicitly exclude reference/test-range placeholders when extracting visible
+current/prior results. Prompt regression checks were added; the full Node suite
+passes 247/247.
+
+Preview deployment `dpl_JBFLT24mtgcnoQ3udjFyK7UqRUD8` returned 70/70 expected
+field/value/unit/date/file tuples from the same six 3000×2500 synthetic JPEGs
+(45 MP total, 1,036,271 uploaded bytes) in 97.3 seconds on one successful
+initial attempt. All files were accounted for; unreadable/unaccounted and
+parser-rejected counts were zero; no range distractors or provider-key pattern
+appeared. Strict date-role citations passed. This reused the manifest-derived
+oracle and did not re-read the pixels independently.
+
+The updated build is live as Production deployment
+`dpl_9tDxYb2ChYwHvaw8eCHDwhthQa17`. An exact-prompt production API replay
+passed 70/70 in 100.7 seconds on one initial attempt. The first actual
+workbench replay still failed at the processing deadline: request
+`v9frq-1792547850645-cc94f6d4c2aa` returned HTTP 502 after both the 120-second
+initial attempt and 144.9-second continuation exited 137.
+
+A second production workbench replay succeeded following timeout
+continuation. Request `czhk8-1792548300781-27e1a825fa4c` returned HTTP 200 in
+233.5 seconds with 70 accepted candidates, zero parser/source-validation
+rejects, zero unreadable/unaccounted files, and `evidenceRepairStatus:
+not_needed`. The initial attempt exited 137 after 120.1 seconds and
+continuation exited 0 after 110.9 seconds. The operator confirmed only the 35
+current-dated values, creating a 35/35 local packet. A 23-page, 140,529-byte
+US Letter PDF was downloaded and visually reviewed; no clipping or overlap
+was observed. SHA-256:
+`5c0a33f4c4f1c6736faca4c81fb4b86182a32bcf4a544a621fcc07ea2a399bd2`.
+Category ages remain uncalculated and age/sex-matched ranges unavailable.
+
+This repeat demonstrates a working production upload-to-PDF path for one
+bounded synthetic fixture, but it does not erase the failed attempt or prove
+sustained completion. The expected tuples are still based on a manifest-derived
+oracle; universal file support and sustained reliability remain open. Evidence
+receipts, exact runtime logs, downloaded PDF, text extraction, and rendered
+pages are in `.tmp/oca2-production-45mp-current-prior-2026-10-21/`.
+
 ## Direct API pass (2026-10-21 UTC)
 
 The production alias resolved to READY deployment `dpl_7S5TwB3buek9xpd5WAD672zU6Lk2`. A direct same-origin API request sent six synthetic JPEGs, 3000×2500 pixels each (45 MP total; 1,036,271 uploaded bytes). It returned HTTP 200 in 100.4 seconds and matched all 70 expected current/prior tuples. All six files were accounted for; no unreadable or unaccounted files, range distractors, or provider-key patterns were observed.
