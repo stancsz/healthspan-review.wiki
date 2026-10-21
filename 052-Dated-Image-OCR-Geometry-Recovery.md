@@ -18,7 +18,7 @@ The earlier published browser run is a separate checkpoint: deployment `dpl_BFHE
 
 ## Verification and limits
 
-Ten geometry-specific tests, the integrated agent parser test, and the no-sharpen preprocessing regression pass. The full Node suite passes 350/350; `python scripts/verify_docs.py`, `uv run python scripts/verify_project.py --json`, and `git diff --check` pass. A read-only code review recommended the feature only as conservative candidate recovery and identified distant role/date pairs, overlapping columns, and vertical row displacement as risks. These cases now have regression tests and are rejected. The latest six-image replay accepted 20 current values; BMI, FFMI, eGFR, and WBC remain unresolved.
+Ten geometry-specific tests, the integrated agent parser test, the no-sharpen preprocessing regression, and a fixture-backed real-Tesseract assertion of current HbA1c `5.1%` pass. The full Node suite passes 351/351; `python scripts/verify_docs.py`, `uv run python scripts/verify_project.py --json`, and `git diff --check` pass. A read-only code review recommended the feature only as conservative candidate recovery and identified distant role/date pairs, overlapping columns, and vertical row displacement as risks. These cases now have regression tests and are rejected. The latest six-image replay accepted 20 current values; BMI, FFMI, eGFR, and WBC remain unresolved.
 
 These tests do not prove general image accuracy, deployment reliability, clinical validity, or clinical readiness. Prior-date candidate recovery is not yet implemented. Numeric category-age estimates and age/sex-matched reference ranges remain withheld until their evidence/model gates pass; E-005 remains blocked.
 
