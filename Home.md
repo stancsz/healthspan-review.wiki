@@ -137,3 +137,4 @@ PDF and deployment state.
 - [[053-Hybrid-Scan-and-Sandbox-Availability]] — real-byte hybrid PDF/TIFF OCR integration, the latest exact-source production pressure matrix, and the Vercel Sandbox HTTP 402 gate.
 
 - [[RTF-Paragraph-Preparation-and-Capacity-Check]] — bounded RTF paragraph extraction, source citation checks, and the latest published Sandbox capacity failure.
+- [[058-local-browser-pdf-blob-review]] — local Chrome candidate confirmation and seven-page PDF Blob inspection, with the canceled browser save and mocked runtime limits.
