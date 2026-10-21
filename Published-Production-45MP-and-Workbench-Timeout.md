@@ -12,6 +12,10 @@ The same file set uploaded through the published `/workbench` reached the API bu
 
 The two prompts differed: the direct API request used a narrower prompt naming the current/prior dates and excluding range distractors, while `/workbench` uses its general all-supported-measurements prompt. The route path and prompt therefore confound this comparison; it does not isolate whether timeout allocation or prompt complexity caused the failure. A successful direct API run does not show that the UI prompt or its recovery path works. This bounded synthetic test does not establish universal file support, sustained reliability, or clinical readiness. Missing-label evidence repair remains untested; numeric category ages and matched age/sex ranges remain withheld. OCA-2-R and BIOAGE-DOMAIN-1 remain In Progress.
 
+## Preview timeout-split follow-up (2026-10-21 UTC)
+
+READY Preview `dpl_DSGNUDk6cc3rp73xA8rHsug4Xv3u` contains a timeout allocation change to 150 seconds for the initial OpenCode attempt and up to 120 seconds for same-session recovery, still bounded by the existing 270-second Sandbox deadline. The focused handler suite passes 122/122. A browser attempt selected the same six synthetic images, then BrowserOS stopped responding before consent and submission. No Preview agent request was initiated; therefore the timeout-split replay remains untested and produces no recovery claim. Production remains unchanged. Keep OCA-2-R In Progress.
+
 ## Evidence
 
 - Repository evidence folder: `.tmp/oca2-production-45mp-current-prior-2026-10-21/`

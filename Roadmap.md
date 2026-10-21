@@ -8,6 +8,8 @@ OCA-2-R remains **In Progress**. A direct production API request on READY deploy
 
 The same 45 MP image set through the production `/workbench` produced HTTP 502 after 268.5 seconds. Exact request `4hljv-1792544330407-258663d6dbb6` logged an initial 210-second OpenCode attempt exiting 137 and a same-session continuation with 53.8 seconds left also exiting 137 without usable output. This exercises and fails the production timeout-recovery path for the workbench prompt; do not collapse it into the direct-API pass. The independent audit confirmed exact deployment/request reconciliation and noted the expected tuples were not reconstructed from pixels. No PDF or confirmed measurement record came from the failed workbench run. Evidence and limits: [[Published-Production-45MP-and-Workbench-Timeout]]. Keep broader arbitrary-file/sustained reliability open; BIOAGE-DOMAIN-1 remains open and category ages/ranges stay withheld.
 
+Preview timeout-split replay: READY deployment `dpl_DSGNUDk6cc3rp73xA8rHsug4Xv3u` contains the 150-second initial / 120-second recovery allocation within the unchanged 270-second Sandbox deadline; the handler suite passes 122/122. BrowserOS stopped responding after the six synthetic images were selected and before consent/submission. No Preview request was initiated, so the replay remains untested and does not establish recovery. Production is unchanged; OCA-2-R remains In Progress.
+
 This roadmap turns the repository goal into the shortest safe path to a
 
 clinician-first, investor-visible research product. It is ordered by
