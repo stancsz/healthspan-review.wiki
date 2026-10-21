@@ -127,3 +127,4 @@ PDF and deployment state.
 
 - [[050-Production-Matrix-Harness-Hardening]] — uncertainty-aware strict scoring, deployment binding, and exact-ID log retention for the next paced matrix.
 - [[051-Production-45MP-Current-Prior-Image-Acceptance]] — current 45 MP image extraction outcome, source uncertainty, and matching PDF acceptance gates.
+- [[052-Dated-Image-OCR-Geometry-Recovery]] — local dated current-column OCR geometry, conservative candidate recovery, adversarial checks, and remaining release and coverage limits.
