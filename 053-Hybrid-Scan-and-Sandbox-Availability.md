@@ -1,0 +1,40 @@
+# Hybrid scan coverage and published sandbox availability
+
+**Date:** 2026-10-21 UTC  
+**Work item:** OCA-2-R — Production reliability acceptance (In Progress)
+
+## Published endpoint pressure run
+
+The current production alias resolves to READY deployment `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z`. A four-window matrix submitted 20 synthetic requests across text/structured data (A), Office files (B), images (C), scanned PDFs (D), and miscellaneous formats (E).
+
+- Exact-source strict acceptance: **6/20**; safe-handling acceptance: **6/20**.
+- Cohorts A/B: **3/4** each; C/D/E: **0/4** each.
+- HTTP status: 15 requests returned 200; five returned 502.
+- Candidate uncertainty: eight requests, 29 candidates.
+- Every client ID resolved to the intended deployment, but only 13/20 requests had exactly one complete matching application POST/completion; 14 completion events were present.
+- No OpenRouter key pattern was present in the inspected logs.
+
+The five fast 502s failed during sandbox startup with Vercel Sandbox HTTP 402. They failed before file preparation or model execution. Another scanned-PDF request had an OpenCode exit 137, then completed through the bounded continuation in 149.8 seconds. These results show that the published endpoint is not reliable under this run. The HTTP 402 cause is unverified; it may involve quota, billing state, or entitlement. A read-only sandbox metrics query returned `payment_required` because this team lacks Observability Plus. No account plan or billing setting was changed.
+
+Receipt and exact-ID reconciliation: `.tmp/oca2-production-stress-dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z-2026-10-21-2026-10-21T13-43-41-471Z-41108/receipt.json`.
+
+## Local hybrid PDF and TIFF correction
+
+PDF preparation previously rendered only pages with an entirely empty text layer. It now also renders pages whose text layer identifies a measurement/analyte table but lacks a selectable numeric value with a supported unit. Those raster companions remain attached to the original PDF page; ordinary text-only pages with selectable values are not sent through this extra OCR path.
+
+New synthetic fixtures exercise actual bytes through preparation and OCR:
+
+- The hybrid PDF has a selectable header/table heading and a rasterized dated measurements table. The integration test verifies PDF.js rendering, real Tesseract hOCR, current-column geometry, the exact current date, the fasting-glucose value, and its original PDF page citation.
+- The two-frame TIFF verifies real Sharp frame rendering, Tesseract hOCR, retained frame-local geometry, and separate frame citations.
+
+Full Node suite: **358/358**. Documentation verification and canonical project verification pass; `git diff --check` passes. These are deterministic synthetic fixtures and do not prove broad scan accuracy or production reliability. The local changes are not deployed.
+
+## Remaining acceptance
+
+1. Resolve the published Vercel Sandbox HTTP 402 gate with platform/account evidence; no automatic retry or billing change is appropriate for a payment-required response.
+2. Add adversarial scan fixtures for irregular/misaligned result columns and mixed text/image pages. Keep uncertain values and dates withheld.
+3. Publish the tested local revision when deployment is permitted, then verify the same-release browser upload, explicit candidate confirmation, downloaded PDF bytes, and rendered PDF pages.
+4. Rerun the source-grounded matrix on that same READY deployment and require strict outcomes, complete file accounting, and one-to-one application log reconciliation.
+5. Keep unsupported category ages and age/sex reference ranges withheld; BIOAGE-DOMAIN-1 and E-005 remain open.
+
+No clinical or production-readiness claim is established by this synthetic engineering evidence.
