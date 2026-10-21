@@ -1,3 +1,8 @@
+## OCA-2-R — local OCR concurrency acceptance (2026-10-21 UTC)
+
+A barrier-launched synthetic test exercises real local PDF.js, Sharp, and Tesseract preparation across a hybrid PDF, scanned PDF, raster image, two-frame TIFF, and injected worker-start failure. Five fresh-process repetitions and three test processes launched together passed; the full Node suite passes 377/377. Assertions cover source-specific values and page/frame locators, observed async pipeline overlap, and unreadable failure accounting. See Wiki 061 for details.
+
+Scope remains local helper coverage with stubbed sandbox writes; it does not prove all OCR engine stages overlap, or validate OpenCode, Vercel Sandbox capacity, model extraction, production downloadable PDF, or clinical accuracy. The Hobby Sandbox capacity gate remains through 2026-11-01 00:00 UTC. OCA-2-R remains In Progress; category ages/reference ranges remain withheld, BIOAGE-DOMAIN-1 remains open, and E-005 remains blocked.
 ## Reject reference thresholds inside inferred measurement bands (2026-10-21 UTC)
 
 **OCA-2-R remains In Progress (P0).** Adversarial hOCR tests found that a one-sided reference threshold could be recovered as a measured current value when it fell inside an inferred current-column band and no row-level marker was present. The geometry parser now filters numeric tokens preceded by reference/normal/target/range/limit/comparator context, narrows the current band using an explicit reference-column header, and normalizes OCR-fused punctuation on dated role/date tokens. Parser fixtures, real-Tesseract synthetic raster-to-parser coverage, and hybrid PDF.js-to-Tesseract integration pass. The PDF test recovers current glucose 98 mg/dL, excludes reference threshold 70 mg/dL, and cites original PDF page 1. Full Node suite passes 364/364. This is synthetic geometry evidence only. The parser fix is uncommitted and undeployed; Vercel Hobby Sandbox capacity remains exhausted through 2026-11-01 00:00 UTC. Next: continue adversarial source-layout coverage locally, then publish the whole verified set when runtime and deployment capacity allow; repeat same-release PDF and production pressure acceptance. Age estimates/reference ranges remain withheld; E-005 remains blocked. No clinical or production-readiness claim.
@@ -1594,3 +1599,4 @@ Next: investigate PDF timeout/step budget and OCR page coverage, improve safe
 image/PDF partial review, then replay the independent-truth matrix and
 browser-confirmation-to-PDF flow on one release. Ages and matched ranges remain
 withheld pending validated models; BIOAGE-DOMAIN-1 stays open and E-005 blocked.
+

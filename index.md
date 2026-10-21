@@ -88,3 +88,7 @@ Wiki entries must not override those documents.
 057 | current | 2026-10-21 | What do the concurrent endpoint and agent-candidate-to-PDF integration checks establish, and what production and browser download evidence remains open?
 058 | current | 2026-10-21 | What did the local Chrome workbench-to-PDF Blob review establish, and what remains unverified about downloads and production runtime?
 059 | current | 2026-10-21 | What does the concurrent mixed-format isolation test prove, and what remains unverified about the published endpoint?
+
+- [061 — Local OCR concurrency acceptance](061-local-ocr-concurrency-acceptance.md) — real local PDF.js/Sharp/Tesseract helpers across mixed visual files, overlapping async pipelines, failure accounting, and production limits.
+
+061 | current | 2026-10-21 | What does the local concurrent PDF/image/TIFF OCR acceptance establish, and what remains unverified about the published agent?
