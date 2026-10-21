@@ -1,5 +1,8 @@
 # Frailty Engine
 
+[//]: # (2026-10-21 published production acceptance)
+> Current OCA-2-R update, 2026-10-21 UTC: the published alias resolves to READY deployment `dpl_7S5TwB3buek9xpd5WAD672zU6Lk2`. Four paced windows of five mixed-format requests passed 20/20, and all client IDs reconcile exactly once to same-deployment POST logs with HTTP 200, six accepted candidates, zero rejects/unreadable/unaccounted, and OpenCode exit 0. This is bounded synthetic pressure acceptance; it does not establish universal format compatibility, sustained reliability, or clinical readiness. Screenshot evidence included the HbA1c label/value/unit, but the harness oracle came from prior browser captures and its citation predicate did not independently require label/unit. The image-repair branch was not exercised. See [[Published Production Mixed-Format Pressure Matrix|Published-Production-Mixed-Format-Pressure-Matrix]] and [[Agent-to-Measurement-Review-and-PDF-Handoff]]. OCA-2-R remains In Progress; BIOAGE-DOMAIN-1 remains open.
+
 > Current 2026-10-20: PWA-1 adds an **Install app** action to each app header,
 > with a directly linked standalone manifest and bounded app-shell service worker. It is
 > live on Vercel and GitHub Pages; the browser-menu fallback passed acceptance.
