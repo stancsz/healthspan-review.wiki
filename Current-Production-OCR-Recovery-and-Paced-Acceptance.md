@@ -20,7 +20,9 @@ marked the production deployment READY.
 ## Production matrix
 
 One runner submitted 20 independently sourced synthetic requests in four
-five-request windows, with 75-second start cadence and no client retries.
+non-overlapping five-request windows, with at least 75 seconds between window
+starts and no client retries. The five requests within each window were
+concurrent.
 Exact request IDs match exactly once to POST logs on deployment
 `dpl_6KztimFQZWe4Ci1djep5Yzt53dP7` at `/api/opencode-agent`.
 
