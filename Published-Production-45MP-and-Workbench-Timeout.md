@@ -18,6 +18,8 @@ READY Preview `dpl_DSGNUDk6cc3rp73xA8rHsug4Xv3u` contains a timeout allocation c
 
 The browser flow confirmed 35 current dated values and produced a complete local packet plus a 23-page, 132,981-byte PDF. The PDF withholds numeric domain ages and says matched age/sex ranges are unavailable. All pages were rendered and inspected as a 90-dpi contact sheet; pages 3, 6, 14, and 23 were also inspected at full render resolution with no obvious clipping or overlap. Poppler reported missing display fonts and substituted, so cross-viewer font fidelity remains unverified. Production was unchanged. This is one bounded Preview recovery pass and does not erase the production 502 or establish sustained reliability; keep OCA-2-R In Progress and BIOAGE-DOMAIN-1 open.
 
+An independent acceptance audit matched the request, runtime log, candidate counts and validation counters, retry exit codes, PDF metadata/hash, date-role citations, and withheld age/range claims. It passed with the same documented limits: one Preview recovery, a reused manifest-derived oracle, and substituted fonts. The audit does not establish production recovery or broad reliability.
+
 ## Evidence
 
 - Repository evidence folder: `.tmp/oca2-production-45mp-current-prior-2026-10-21/`
