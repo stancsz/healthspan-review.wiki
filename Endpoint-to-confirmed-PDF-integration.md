@@ -13,17 +13,22 @@ reconciliation. Sandbox storage, OpenCode execution, and model output are
 request-scoped mocks.
 
 After exact endpoint candidate, warning, upload-byte, source-evidence, and
-command-overlap checks, the test takes two glucose candidates from the actual
-hybrid-PDF and scanned-PDF handler responses. It passes them through the same
-confirmed-state merge module used by the workbench, explicitly selects one,
-retains the competing result as an unselected alternative, builds a packet,
-and invokes the real PDF report renderer. PDF bytes must contain the selected
-file/page citation and evidence, disclose the alternative's own citation and
-evidence, and state that the alternative was not entered into measurements or
-calculations. The PDF framing is also checked.
+command-overlap checks, the test issues a two-file request containing the
+hybrid and scanned PDFs. One source-validated glucose candidate comes from the
+mocked model output, and the other is independently recovered by local OCR;
+both are present in this same handler response. The test passes them through
+the same confirmed-state merge module used by the workbench, explicitly
+selects one, retains the competing result as an unselected alternative, builds
+a packet, and invokes the real PDF report renderer. PDF bytes must contain the
+selected file/page citation and evidence, disclose the alternative's own
+citation and evidence, and state that the alternative was not entered into
+measurements or calculations. The known hybrid-PDF incomplete-coverage warning
+must also remain visible in the PDF. The renderer's current-confirmed count
+must be exactly one. The PDF framing is checked too.
 
-This closes the earlier gap where endpoint extraction and candidate-to-PDF
-provenance were tested in separate tests. It passed in a focused run. The
+This connects endpoint extraction and candidate-to-PDF provenance in one
+request path. Five fresh-process runs and three test processes started
+together passed (8/8 connected runs); the full Node suite passes 378/378. The
 existing published workbench PDF download and visual inspection remains
 separate evidence for the renderer's presentation and browser download path.
 
