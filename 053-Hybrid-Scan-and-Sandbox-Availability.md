@@ -7,7 +7,7 @@
 
 Authenticated Vercel CLI inspection confirms the project is on Hobby and has exceeded its Vercel Sandbox monthly usage limit. The CLI reports that the limit resets at **2026-11-01 00:00 UTC** and that Pro is required to continue Sandbox use before then. The Vercel connector could list the project but did not have permission to inspect it or list its sandboxes under the team scope; the local authenticated CLI successfully inspected the project and read the sandbox API error. No paid plan or billing change was made.
 
-The local API now maps a Sandbox startup HTTP 402 to sanitized HTTP 503 `agent_capacity_unavailable`, without retrying or returning provider details. Focused error-handling tests pass 2/2. This fix is not deployed and does not bypass the exhausted quota. Cloudflare Sandbox uses Workers Containers, which its current pricing documentation marks as available on the Workers Paid plan, so it is not a free replacement. Do not send more production Sandbox requests until capacity resets or a paid plan is explicitly authorized.
+The local API now maps a Sandbox startup HTTP 402 to sanitized HTTP 503 `agent_capacity_unavailable`, without retrying or returning provider details. Focused error-handling tests pass 2/2; the full Node suite passes 359/359, and docs/project verifiers pass. This fix is not deployed and does not bypass the exhausted quota. Cloudflare Sandbox uses Workers Containers, which its current pricing documentation marks as available on the Workers Paid plan, so it is not a free replacement. Do not send more production Sandbox requests until capacity resets or a paid plan is explicitly authorized.
 
 ## Published endpoint pressure run
 
