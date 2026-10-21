@@ -86,3 +86,5 @@ PDF and deployment state.
 - [Estimated Age Signals](Estimated-Age-Signals): numeric outputs withheld pending evidence.
 
 - [[Published-Endpoint-Timeout-Recovery-and-Pressure-Acceptance]] — bounded agent timeout behavior, production pressure evidence, and current prior-date acceptance status.
+
+- [[Agent-to-Measurement-Review-and-PDF-Handoff]] — bounded production browser evidence for candidate confirmation and PDF export, with age-model and reliability limits.
