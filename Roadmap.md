@@ -22,6 +22,11 @@ The full Node suite passes 287/287, including page-specific regression cases. RE
 
 See [[Published PDF Page Coverage Guard|Published-PDF-Page-Coverage-Guard]].
 
+
+## OCA-2-R local PDF follow-up — 2026-10-21
+
+The PDF completeness detector now joins at most three adjacent extracted/OCR lines and stops across another recognized measurement label. New tests cover split creatinine lines, a reference-range-only block, a separate Albumin line, and a distant value. Focused tests pass 4/4; full Node suite 290/290; `git diff --check` passes. This fix is local and not deployed. The published alias remains on READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z`; Vercel's daily cap still gates publication. The local Preview page opened but the browser tools could not target the file input/chooser, so no UI upload was submitted. After quota availability, deploy all PDF guard changes, verify the omitted-page case live, then rerun the paced matrix. Keep OCA-2-R In Progress, the prior 18/20 strict result, BIOAGE-DOMAIN-1, and E-005 as open.
+
 ## Current-production mixed-format stress acceptance (2026-10-21 UTC)
 
 **OCA-2-R remains In Progress.** The published deployment `dpl_9tDxYb2ChYwHvaw8eCHDwhthQa17` passed 20/20 paced six-format requests (120 tuples independently checked against source files) with exact production-log reconciliation and no first-attempt failures. A six-format browser review confirmed six cited values into a 6/35 record and downloaded an 8-page PDF. Partial/corrupt handling and an adversarial-source check passed. Evidence repair is untested; small-file results do not establish universal support or sustained availability. The separate 45 MP workbench 502 and later recovery remain open reliability evidence. Domain ages/ranges remain unavailable and no clinical readiness is implied. See [[Published Current Production Mixed-Format Pressure|Published-Current-Production-Mixed-Format-Pressure]].
