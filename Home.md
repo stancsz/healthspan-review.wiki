@@ -115,4 +115,4 @@ PDF and deployment state.
 - [[Latest-Production-PDF-Export]] — report script cache refresh, current-deployment browser-to-PDF evidence, and remaining image/PDF extraction gaps.
 
 - [[Production-Visual-OCR-Recovery-Replay]] — guarded OCR disagreement validation and latest image/PDF replay with remaining acceptance gaps. — guarded OCR disagreement validation and latest image/PDF replay with remaining acceptance gaps.
-
+- [[Published-Agent-Upload-Filename-Evidence]] — screenshot/CSV Preview and production replay, original-name handling, and remaining reliability limits.
