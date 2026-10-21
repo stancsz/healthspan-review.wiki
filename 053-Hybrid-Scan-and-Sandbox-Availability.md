@@ -3,6 +3,27 @@
 **Date:** 2026-10-21 UTC  
 **Work item:** OCA-2-R — Production reliability acceptance (In Progress)
 
+## Adjacent reference-interval boundary acceptance
+
+An adversarial hybrid-PDF fixture placed a clear current glucose result near
+the edge of its inferred column next to a reference interval containing two
+numeric endpoints. Real Tesseract hOCR showed that the geometry parser used only
+the first word (`REFERENCE`) as the column anchor even when the heading read
+`REFERENCE RANGE`. That made the current band too narrow and incorrectly dropped
+the observed value along with the reference endpoints. The parser now anchors
+multiword reference headings using their full word span. The real PDF.js-to-
+Tesseract-to-candidate integration accepts current `98 mg/dL` on 2026-10-01,
+excludes reference endpoints 70 and 100 and prior value 92, and retains original
+PDF page 1 provenance. Full Node suite passes 365/365. The generated PDF and
+image contain synthetic data; this is local evidence and the code is undeployed.
+It does not establish accuracy on real records or production reliability.
+
+The deployment blocker is unchanged: Vercel's Hobby Sandbox quota is exhausted
+until 2026-11-01 00:00 UTC. Continue local adversarial scan coverage; after
+capacity returns, deploy the verified revision and rerun same-release browser-
+to-PDF and source-grounded pressure acceptance. Keep OCA-2-R In Progress, ages
+and matched ranges withheld, and E-005 blocked.
+
 ## Adversarial reference-column correction
 
 Two synthetic hOCR cases exposed and then closed a false-positive path: a one-sided reference threshold could be mistaken for a current measurement if it sat inside the inferred current band without an explicit row label. The parser now ignores numeric tokens preceded by reference/normal/target/range/limit/comparator context, narrows the inferred current band when the header identifies a reference column, and normalizes punctuation that OCR attaches to role/date tokens. Parser fixtures and real-Tesseract synthetic raster-to-parser coverage pass. A hybrid PDF.js-to-Tesseract integration fixture also recovers current glucose `98 mg/dL`, excludes the `70 mg/dL` reference threshold, and preserves original PDF page 1 citation. The full Node suite passes 364/364. This is synthetic evidence, not real-record or production acceptance. The fix is local and undeployed; it does not change the current Vercel Sandbox quota gate.
