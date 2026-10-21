@@ -1,3 +1,11 @@
+## PDF page-level completeness guard (2026-10-21 UTC)
+
+**OCA-2-R remains In Progress.** Production review revealed a measurement-like value on one prepared PDF page with neither candidate nor page-specific review note. The final release now adds a conservative per-page completeness warning for canonical label + number + supported unit when no validated same-field candidate cites that original page. Page-specific unreadable notes suppress duplicate warnings, and reference ranges do not trigger the guard. The warning never creates a measurement. Workbench copy is generalized and the cache key is `agent-review-v10`.
+
+The full Node suite passes 287/287, including page-specific regression cases. READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z` serves the alias. One six-page synthetic PDF replay returned six page-cited candidates, four OCR disagreement notes, and zero unreadable/incomplete/unaccounted files; request `fk4fq-1792574481622-392e1517de3b` reconciles to an HTTP 200 production log on that deployment. That complete replay did not exercise a live omission warning. The prior 20-request matrix on dpl_Hos scored 19/20 with the independent source/page oracle and exposed the omission. This is not post-fix pressure acceptance. Keep OCA-2-R In Progress; age/reference and E-005 gates remain open. No clinical-readiness claim.
+
+See [[Published PDF Page Coverage Guard|Published-PDF-Page-Coverage-Guard]].
+
 ## Current-production mixed-format stress acceptance (2026-10-21 UTC)
 
 **OCA-2-R remains In Progress.** The published deployment `dpl_9tDxYb2ChYwHvaw8eCHDwhthQa17` passed 20/20 paced six-format requests (120 tuples independently checked against source files) with exact production-log reconciliation and no first-attempt failures. A six-format browser review confirmed six cited values into a 6/35 record and downloaded an 8-page PDF. Partial/corrupt handling and an adversarial-source check passed. Evidence repair is untested; small-file results do not establish universal support or sustained availability. The separate 45 MP workbench 502 and later recovery remain open reliability evidence. Domain ages/ranges remain unavailable and no clinical readiness is implied. See [[Published Current Production Mixed-Format Pressure|Published-Current-Production-Mixed-Format-Pressure]].
