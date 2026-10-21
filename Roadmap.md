@@ -1,3 +1,11 @@
+## Final-release PDF page and cross-format acceptance (2026-10-21 UTC)
+
+**OCA-2-R remains In Progress.** READY `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z` serves the alias. A paced 20-request matrix across five cohorts returned HTTP 200 for all requests. All 120 expected tuples passed independent field/value/unit/file, evidence-label/value/unit, and source-locator checks; every file was accounted for; all 20 IDs match one same-deployment POST and completion event; no provider-key pattern appeared. Strict warning-free acceptance was 18/20: A/B/C/E passed 4/4; PDF D passed 2/4. The two PDF runs retained unreadable warnings despite six exact candidates, so they are nonpasses. Details and regrade: `docs/wiki/046-pdf-page-coverage-guard.md` in the source repository.
+
+The page-level guard and `agent-review-v10` UI are in the live deployment. The full Node suite passes 287/287. The last local detector refinement keeps a result-plus-reference-range line in coverage checks while ignoring range-only lines; focused tests pass 3/3. It is not live: Vercel rejected another deploy at the `api-deployments-free-per-day` limit (>100 deployments; retry in 24 hours). The current alias remains on dpl_BFHE. After the cap resets, deploy the refinement and run a live omitted-page case. OCA-2-R stays In Progress; age/reference and E-005 gates remain open. No readiness claim.
+
+See [[Published PDF Page Coverage Guard|Published-PDF-Page-Coverage-Guard]].
+
 ## PDF page-level completeness guard (2026-10-21 UTC)
 
 **OCA-2-R remains In Progress.** Production review revealed a measurement-like value on one prepared PDF page with neither candidate nor page-specific review note. The final release now adds a conservative per-page completeness warning for canonical label + number + supported unit when no validated same-field candidate cites that original page. Page-specific unreadable notes suppress duplicate warnings, and reference ranges do not trigger the guard. The warning never creates a measurement. Workbench copy is generalized and the cache key is `agent-review-v10`.
