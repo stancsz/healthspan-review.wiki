@@ -1537,6 +1537,12 @@ one HTTP 502 after a 267.6-second PDF timeout; complete file accounting 19/20.
 Node tests passed 269/269. See [[Current Production OCR Recovery and Paced
 Acceptance|Current-Production-OCR-Recovery-and-Paced-Acceptance]].
 
+Same-release browser-to-PDF acceptance also passed one synthetic TSV case:
+one source-located candidate remained unchecked until confirmation, and the
+resulting seven-page, 47,056-byte US Letter PDF was visually inspected. It
+retains source evidence, missingness, and withheld domain ages. Exact request
+`q7nkn-1792562908917-abc10085a343` matches one same-deployment HTTP 200 POST.
+
 Next: investigate PDF timeout/step budget and OCR page coverage, improve safe
 image/PDF partial review, then replay the independent-truth matrix and
 browser-confirmation-to-PDF flow on one release. Ages and matched ranges remain

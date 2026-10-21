@@ -17,6 +17,22 @@ control. The manifest, service worker, and both declared PWA icons also
 returned HTTP 200. Local validation passed 269/269 Node tests, and Vercel
 marked the production deployment READY.
 
+## Current-release browser-to-PDF smoke
+
+On this same release, the browser flow uploaded synthetic `source-01.tsv` and
+returned one fasting-glucose candidate (`92 mg/dL`) with line-2 provenance.
+It stayed unchecked until confirmation. Exact request
+`q7nkn-1792562908917-abc10085a343` matches a same-deployment HTTP 200 POST
+with one candidate, zero unreadable/unaccounted files, and one successful
+initial OpenCode attempt.
+
+The confirmed value produced a seven-page, 47,056-byte US Letter PDF. All
+pages were rendered and checked; source evidence, 1/35 completeness, missing
+inputs, withheld category ages, and algorithm/input gaps are present. No
+clipping or overlap appeared. Poppler substituted unembedded display fonts,
+but the rendering remained legible. The PDF and page images are in
+`.tmp/oca2-production-report-dpl_6Kzt-2026-10-21/`.
+
 ## Production matrix
 
 One runner submitted 20 independently sourced synthetic requests in four
