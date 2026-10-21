@@ -24,8 +24,13 @@ These tests do not prove general image accuracy, deployment reliability, clinica
 
 ## Next checks
 
-- Extend conservative geometry coverage to TIFF frames and scanned PDF pages.
+- Add fixture-backed actual OCR acceptance for representative TIFF frames and scanned PDF pages. Current TIFF/PDF evidence is synthetic parser/hOCR coverage only.
 - Improve OCR recall only when exact label/value/unit/date geometry remains available.
-- Add separate geometry acceptance for TIFF frames and scanned PDF pages before broadening the feature.
 - After the deployment gate permits release, publish once, repeat the same UI replay, and save/render/inspect its matching PDF.
 - Keep OCA-2-R In Progress and update the GitHub Project #4 board with this evidence and remaining release gates.
+
+## Per-page and per-frame extension (2026-10-21 UTC)
+
+The local source index now retains hOCR geometry separately for every scanned PDF page and TIFF frame. Candidates cite the exact original page or frame and carry server-generated attestation of their value, unit, date, timepoint role, location, and evidence. The normal parser rejects any changed or mismatched attestation, including a wrong page/frame citation. Flat OCR fallback is scoped to that page or frame, so a clear repeated field on a later page/frame remains recoverable without borrowing the earlier page's geometry.
+
+Ambiguous rows in a potentially dated measurements/analytes table now suppress flat-text pairing for the affected page/frame even when OCR misses the CURRENT or PRIOR role token. A regression covers both missed-role cases and confirms a clear value on another page remains eligible. The full Node suite passes 356/356; an independent read-only code review found no must-fix. This is unit/parser coverage over synthetic hOCR, not real OCR-quality evidence for TIFFs or scanned PDFs. The local browser agent request failed through the local sandbox path; the production replay is separate and the published build does not include this local change. OCA-2-R remains In Progress; unsupported category ages, age/sex ranges, and E-005 remain blocked. No clinical or production readiness is implied.
