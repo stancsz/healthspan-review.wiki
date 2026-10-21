@@ -76,3 +76,5 @@ corruption, unreadable TIFFs, a missing PDF grip-strength candidate, and
 inconsistent Office/text results. OCA-2-R stays In Progress. Numeric domain
 ages and age/sex-matched ranges remain unsupported and withheld; no clinical
 readiness is implied.
+
+Independent acceptance audit passed the six exact source tuples and production request/log reconciliation without defects. The reviewer confirmed this is one synthetic request and did not cover range distractors, image/PDF input, or evidence repair.
