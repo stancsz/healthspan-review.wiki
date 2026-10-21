@@ -3,6 +3,12 @@
 **Date:** 2026-10-21 UTC  
 **Work item:** OCA-2-R — Production reliability acceptance (In Progress)
 
+## Confirmed Vercel Sandbox quota gate
+
+Authenticated Vercel CLI inspection confirms the project is on Hobby and has exceeded its Vercel Sandbox monthly usage limit. The CLI reports that the limit resets at **2026-11-01 00:00 UTC** and that Pro is required to continue Sandbox use before then. The Vercel connector could list the project but did not have permission to inspect it or list its sandboxes under the team scope; the local authenticated CLI successfully inspected the project and read the sandbox API error. No paid plan or billing change was made.
+
+The local API now maps a Sandbox startup HTTP 402 to sanitized HTTP 503 `agent_capacity_unavailable`, without retrying or returning provider details. Focused error-handling tests pass 2/2. This fix is not deployed and does not bypass the exhausted quota. Cloudflare Sandbox uses Workers Containers, which its current pricing documentation marks as available on the Workers Paid plan, so it is not a free replacement. Do not send more production Sandbox requests until capacity resets or a paid plan is explicitly authorized.
+
 ## Published endpoint pressure run
 
 The current production alias resolves to READY deployment `dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z`. A four-window matrix submitted 20 synthetic requests across text/structured data (A), Office files (B), images (C), scanned PDFs (D), and miscellaneous formats (E).
@@ -14,7 +20,7 @@ The current production alias resolves to READY deployment `dpl_BFHEXDfiLHZ7x3UQm
 - Every client ID resolved to the intended deployment, but only 13/20 requests had exactly one complete matching application POST/completion; 14 completion events were present.
 - No OpenRouter key pattern was present in the inspected logs.
 
-The five fast 502s failed during sandbox startup with Vercel Sandbox HTTP 402. They failed before file preparation or model execution. Another scanned-PDF request had an OpenCode exit 137, then completed through the bounded continuation in 149.8 seconds. These results show that the published endpoint is not reliable under this run. The HTTP 402 cause is unverified; it may involve quota, billing state, or entitlement. A read-only sandbox metrics query returned `payment_required` because this team lacks Observability Plus. No account plan or billing setting was changed.
+The five fast 502s failed during sandbox startup with Vercel Sandbox HTTP 402. They failed before file preparation or model execution. Another scanned-PDF request had an OpenCode exit 137, then completed through the bounded continuation in 149.8 seconds. These results show that the published endpoint is not reliable under this run. Subsequent authenticated CLI inspection confirmed the Hobby Sandbox monthly usage limit is exceeded until the reset above. A read-only sandbox metrics query returned `payment_required` because this team lacks Observability Plus. No account plan or billing setting was changed.
 
 Receipt and exact-ID reconciliation: `.tmp/oca2-production-stress-dpl_BFHEXDfiLHZ7x3UQmtdKboYebw2Z-2026-10-21-2026-10-21T13-43-41-471Z-41108/receipt.json`.
 
@@ -31,7 +37,7 @@ Full Node suite: **358/358**. Documentation verification and canonical project v
 
 ## Remaining acceptance
 
-1. Resolve the published Vercel Sandbox HTTP 402 gate with platform/account evidence; no automatic retry or billing change is appropriate for a payment-required response.
+1. Restore Sandbox capacity after the Hobby monthly limit resets, or obtain explicit authorization for a paid runtime; no automatic retry or plan change is appropriate for a payment-required response.
 2. Add adversarial scan fixtures for irregular/misaligned result columns and mixed text/image pages. Keep uncertain values and dates withheld.
 3. Publish the tested local revision when deployment is permitted, then verify the same-release browser upload, explicit candidate confirmation, downloaded PDF bytes, and rendered PDF pages.
 4. Rerun the source-grounded matrix on that same READY deployment and require strict outcomes, complete file accounting, and one-to-one application log reconciliation.
