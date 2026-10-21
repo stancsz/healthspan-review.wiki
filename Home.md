@@ -1,3 +1,5 @@
+[//]: # (2026-10-21 current production mixed-format acceptance)
+> Current OCA-2-R checkpoint, 2026-10-21 UTC: the published alias resolves to READY deployment `dpl_9tDxYb2ChYwHvaw8eCHDwhthQa17`. A fresh paced matrix passed 20/20 six-format requests (120 independently sourced tuples), each reconciled to a same-deployment HTTP 200 log on the initial attempt. A six-format browser flow produced six cited candidates, manual confirmation and an inspected 8-page PDF while preserving a 6/35 incomplete record. Partial/corrupt-file handling and a source-grounded adversarial prompt also passed. These bounded results do not establish universal support or sustained availability; the separate 45 MP workbench 502 and subsequent recovery remain material. Evidence repair was not exercised; domain ages and matched ranges remain unavailable. See [[Published Current Production Mixed-Format Pressure|Published-Current-Production-Mixed-Format-Pressure]]. OCA-2-R remains In Progress.
 # Frailty Engine
 
 [//]: # (2026-10-21 production 45 MP update)
