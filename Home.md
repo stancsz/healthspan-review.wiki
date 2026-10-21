@@ -105,3 +105,5 @@ PDF and deployment state.
 * [[Current-Production-Arbitrary-Format-Rerun|Current-production arbitrary-format rerun]] — failed stress run, labeled-value prompt fix follow-up, and remaining reliability limits.
 
 - [[Published-Preview-Visual-Review-Safety-and-OCR-Timeout-Bounds]] — OCR source uncertainty, shared visual-pixel budget, failed Preview image oracle, and remaining UI-to-PDF acceptance.
+
+- [[Current-Production-Paced-Matrix-and-WebP-to-PDF-Acceptance]] — current release 20-request exact-log matrix, production WebP-to-PDF sample, and remaining image/PDF correctness failures.
