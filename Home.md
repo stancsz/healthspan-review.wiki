@@ -126,3 +126,4 @@ PDF and deployment state.
 - [[049-Current-Release-Partial-Corrupt-Input-Acceptance]] — current-release mixed valid/unreadable upload acceptance and scope limits.
 
 - [[050-Production-Matrix-Harness-Hardening]] — uncertainty-aware strict scoring, deployment binding, and exact-ID log retention for the next paced matrix.
+- [[051-Production-45MP-Current-Prior-Image-Acceptance]] — current 45 MP image extraction outcome, source uncertainty, and matching PDF acceptance gates.
