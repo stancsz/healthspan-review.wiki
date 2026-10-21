@@ -1,3 +1,7 @@
+## Reject reference thresholds inside inferred measurement bands (2026-10-21 UTC)
+
+**OCA-2-R remains In Progress (P0).** Adversarial hOCR tests found that a one-sided reference threshold could be recovered as a measured current value when it fell inside an inferred current-column band and no row-level marker was present. The geometry parser now filters numeric tokens preceded by reference/normal/target/range/limit/comparator context and narrows the current band using an explicit reference-column header. The two false-positive fixtures pass; the full Node suite passes 361/361. This is synthetic geometry evidence only. The parser fix is uncommitted and undeployed; Vercel Hobby Sandbox capacity remains exhausted through 2026-11-01 00:00 UTC. Next: continue adversarial source-layout coverage locally, then publish the whole verified set when runtime and deployment capacity allow; repeat same-release PDF and production pressure acceptance. Age estimates/reference ranges remain withheld; E-005 remains blocked. No clinical or production-readiness claim.
+
 ## Confirmed Sandbox quota gate (2026-10-21 UTC)
 
 **OCA-2-R remains In Progress (P0).** Authenticated Vercel CLI inspection confirms `healthspan-review` is on Hobby and has exceeded its Vercel Sandbox monthly usage limit. Vercel reports that the limit resets at `2026-11-01T00:00:00.000Z` and Pro is required to continue Sandbox use before then. The Vercel app connector lacks this team scope; authenticated CLI project inspection succeeded. No paid plan or billing change was made.

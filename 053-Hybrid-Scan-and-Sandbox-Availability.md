@@ -3,6 +3,10 @@
 **Date:** 2026-10-21 UTC  
 **Work item:** OCA-2-R — Production reliability acceptance (In Progress)
 
+## Adversarial reference-column correction
+
+Two synthetic hOCR cases exposed and then closed a false-positive path: a one-sided reference threshold could be mistaken for a current measurement if it sat inside the inferred current band without an explicit row label. The parser now ignores numeric tokens preceded by reference/normal/target/range/limit/comparator context and narrows the inferred current band when the header identifies a reference column. Both focused cases pass; the full Node suite passes 361/361. This is geometry-unit evidence, not real-record or production acceptance. The fix is local and undeployed; it does not change the current Vercel Sandbox quota gate.
+
 ## Confirmed Vercel Sandbox quota gate
 
 Authenticated Vercel CLI inspection confirms the project is on Hobby and has exceeded its Vercel Sandbox monthly usage limit. The CLI reports that the limit resets at **2026-11-01 00:00 UTC** and that Pro is required to continue Sandbox use before then. The Vercel connector could list the project but did not have permission to inspect it or list its sandboxes under the team scope; the local authenticated CLI successfully inspected the project and read the sandbox API error. No paid plan or billing change was made.
