@@ -2,7 +2,7 @@
 
 **Checkpoint:** 2026-10-21 UTC  
 **Status:** targeted hardening deployed; OCA-2-R remains In Progress  
-**Production deployment:** `dpl_FMesFoXLY6WuVc8LvC9F4peKHUas`  
+**Latest production deployment:** `dpl_5i3SgJR9s26nhGS2oVSe812orBoz`  
 **Published alias:** https://healthspan-review-gules.vercel.app/
 
 ## Why this release changed
@@ -39,12 +39,15 @@ must cite its rendered frame number and still pass source-evidence validation.
 - An earlier Preview image attempt had interpreted WebP albumin `4.6` as `46`;
   the final-code Preview image replay preserved `4.6`. This is a case-level
   regression check, not comprehensive numeric image validation.
-- `npm test` passes 254/254. `npm audit --omit=dev` reports zero known
+- `npm test` passes 255/255. `npm audit --omit=dev` reports zero known
   production dependency vulnerabilities. `git diff --check` passes.
 - The live `/agent` page exposes the **Install app** button at the top of its
   header. BrowserOS rendered the production agent page and its upload/consent
-  controls. The browser menu remains the fallback when native install prompt
-  events are unavailable.
+  controls and observed the native `beforeinstallprompt` event. The button
+  entered its browser-native prompt path; installation acceptance was not
+  completed during the automated check. A service-worker shell version bump
+  and shared navigation asset revision update were published for existing app
+  installations.
 
 ## Limits and next work
 
