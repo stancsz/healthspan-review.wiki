@@ -109,3 +109,5 @@ PDF and deployment state.
 - [[Current-Production-Paced-Matrix-and-WebP-to-PDF-Acceptance]] — current release 20-request exact-log matrix, production WebP-to-PDF sample, and remaining image/PDF correctness failures.
 
 - [[Current Production OCR Recovery and Paced Acceptance]] — READY release `dpl_6KztimFQZWe4Ci1djep5Yzt53dP7`, 12/20 strict passes, image/PDF gaps, timeout, and next acceptance work.
+
+- [[Current-Production-Final-Paced-Matrix]] — latest 20-request production acceptance, latency, and unresolved image/PDF gaps; OCA-2-R remains In Progress.
