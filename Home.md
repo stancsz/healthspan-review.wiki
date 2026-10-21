@@ -1,3 +1,6 @@
+[//]: # (2026-10-21 mixed-source endpoint acceptance)
+> Latest local OCA-2-R checkpoint: a mixed RTF/YAML/log measurement endpoint integration test now exercises 12 changing synthetic uploads, verifies exact bundled source citations and candidate tuples, and rejects cross-file and cross-record claims. Full local Node suite: 373/373; docs and canonical project verification pass. The test mocks the OpenCode/Sandbox boundary; live runtime, same-release browser-to-PDF, and production pressure acceptance remain open because Sandbox startup is unavailable until 2026-11-01 00:00 UTC. E-005 remains blocked and ages/reference ranges remain withheld. See [[Mixed-Format-Endpoint-Integration]].
+
 [//]: # (2026-10-21 adjacent-line PDF omission coverage)
 > Latest OCA-2-R local follow-up: PDF page coverage now scans bounded adjacent-line windows and stops cross-line matching at another field label while preserving same-line panels. The warning-only change catches split OCR label/value/unit text while keeping reference-range-only text unflagged. Focused tests pass 4/4 and the Node suite passes 290/290. This is not deployed; the public browser upload was not exercised in this run. See [[PDF-Adjacent-Line-Coverage]]. OCA-2-R remains In Progress.
 [//]: # (2026-10-21 latest production prompt follow-up)
