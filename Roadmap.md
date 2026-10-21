@@ -1524,3 +1524,20 @@ The latest six-image 45 MP candidate returned HTTP 200 after 267.913 seconds but
 ## Published production mixed-format matrix (2026-10-21 UTC)
 
 READY production deployment `dpl_7S5TwB3buek9xpd5WAD672zU6Lk2` passed 20/20 requests across four synthetic mixed-format windows (PDF, PNG, CSV, XLSX, DOCX, XML), five requests per window at 75-second start intervals, no retries. Client IDs match exactly once to same-deployment production POST logs; every record reports HTTP 200, six accepted candidates, zero rejects/unreadable/unaccounted files, and agent exit 0. This is bounded synthetic coverage only. The oracle was taken from earlier browser-capture data and not rebuilt from fixture bytes; evidence repair was not needed, so missing-label recovery remains untested. The run did not generate a PDF for each request. See [[Published Production Mixed-Format Pressure Matrix|Published-Production-Mixed-Format-Pressure-Matrix]] and [[Agent-to-Measurement-Review-and-PDF-Handoff]]. OCA-2-R remains In Progress; BIOAGE-DOMAIN-1 remains open.
+
+## Current production OCR recovery and paced acceptance (2026-10-21 UTC)
+
+OCA-2-R remains In Progress (P0). READY production deployment
+`dpl_6KztimFQZWe4Ci1djep5Yzt53dP7` serves the published alias. Independent OCR
+recovery now keeps clear transcriptions available for unchecked review and
+withholds ambiguous/out-of-range digits. The strict production matrix passed
+12/20: text/document cohorts A/B/E passed 12/12, image cohort C 0/4, and PDF
+cohort D 0/4. Exact IDs reconcile to 20 same-deployment POST logs: 19 HTTP 200,
+one HTTP 502 after a 267.6-second PDF timeout; complete file accounting 19/20.
+Node tests passed 269/269. See [[Current Production OCR Recovery and Paced
+Acceptance|Current-Production-OCR-Recovery-and-Paced-Acceptance]].
+
+Next: investigate PDF timeout/step budget and OCR page coverage, improve safe
+image/PDF partial review, then replay the independent-truth matrix and
+browser-confirmation-to-PDF flow on one release. Ages and matched ranges remain
+withheld pending validated models; BIOAGE-DOMAIN-1 stays open and E-005 blocked.

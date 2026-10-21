@@ -107,3 +107,5 @@ PDF and deployment state.
 - [[Published-Preview-Visual-Review-Safety-and-OCR-Timeout-Bounds]] — OCR source uncertainty, shared visual-pixel budget, failed Preview image oracle, and remaining UI-to-PDF acceptance.
 
 - [[Current-Production-Paced-Matrix-and-WebP-to-PDF-Acceptance]] — current release 20-request exact-log matrix, production WebP-to-PDF sample, and remaining image/PDF correctness failures.
+
+- [[Current Production OCR Recovery and Paced Acceptance]] — READY release `dpl_6KztimFQZWe4Ci1djep5Yzt53dP7`, 12/20 strict passes, image/PDF gaps, timeout, and next acceptance work.
