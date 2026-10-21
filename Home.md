@@ -122,3 +122,5 @@ PDF and deployment state.
 - [[Published-Agent-Upload-Filename-Evidence]] — screenshot/CSV Preview and production replay, original-name handling, and remaining reliability limits.
 
 - [[048-Published-PDF-Browser-Acceptance]] — synthetic browser-to-PDF flow, warning-state render, candidate-uncertainty regrade, and published Blob-save limit.
+
+- [[049-Current-Release-Partial-Corrupt-Input-Acceptance]] — current-release mixed valid/unreadable upload acceptance and scope limits.
