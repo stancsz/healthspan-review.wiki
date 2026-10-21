@@ -14,7 +14,10 @@ the observed value along with the reference endpoints. The parser now anchors
 multiword reference headings using their full word span. The real PDF.js-to-
 Tesseract-to-candidate integration accepts current `98 mg/dL` on 2026-10-01,
 excludes reference endpoints 70 and 100 and prior value 92, and retains original
-PDF page 1 provenance. Full Node suite passes 365/365. The generated PDF and
+PDF page 1 provenance. A deterministic 100-layout geometry stress check varies
+header spacing and OCR box jitter while requiring exact current value/date
+recovery and exclusion of the adjacent reference interval. Full Node suite
+passes 366/366. The generated PDF and
 image contain synthetic data; this is local evidence and the code is undeployed.
 It does not establish accuracy on real records or production reliability.
 
