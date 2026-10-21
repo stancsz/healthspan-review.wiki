@@ -144,3 +144,10 @@ PDF and deployment state.
 - [[Concurrent-endpoint-OCR-source-evidence]] — local mixed-file endpoint-handler concurrency, exact OCR evidence, per-request byte scoping, and live-runtime limits.
 
 - [[Endpoint-to-confirmed-PDF-integration]] — same-response multi-file agent candidates through manual confirmation state into the report PDF, with mocked-runtime and browser-download limits.
+
+## Project artifact retention — 2026-10-21
+
+[[Artifact-Storage-Budget]] records the combined 10 GB binary/installer/build
+budget. Initial measured checkout plus known external project copies is below
+1.29 GB. STORAGE-1 remains In Progress: automatic approval review blocked
+373,577,161 logical bytes of obsolete-file deletion; nothing was deleted.

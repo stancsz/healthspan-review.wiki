@@ -1600,3 +1600,24 @@ image/PDF partial review, then replay the independent-truth matrix and
 browser-confirmation-to-PDF flow on one release. Ages and matched ranges remain
 withheld pending validated models; BIOAGE-DOMAIN-1 stays open and E-005 blocked.
 
+
+## STORAGE-1 — 10 GB binary and installer retention (In Progress, P2)
+
+- **Owner:** Codex integrator; independent acceptance reviewer.
+- **Dependencies:** User's cleanup request; resolved-path inventory; execution
+  permission for removal of obsolete artifacts.
+- **Completed:** Added the aggregate 10,000,000,000-byte retention rule to
+  AGENTS.md, including external project copies, pre/post inventory, protected
+  source/data/evidence, and obsolete-first cleanup. Conservative initial
+  measured usage is below 1.29 GB, including the whole checkout and known
+  project-named external files/folders; this is not a whole-machine audit.
+- **Blocker:** Automatic approval review rejected both combined cleanup and
+  separate literal-path deletion as "blocked by policy". Nothing was deleted.
+  Old staging .venv (368,378,063 bytes) and redundant eng.traineddata
+  (5,199,098 bytes) remain; total pending removal 373,577,161 logical bytes.
+- **Exit evidence:** Both obsolete paths absent, aggregate post-cleanup
+  inventory <=10 GB, independent review, and aligned Wiki/Project #4 status.
+  Exact manual commands and scope: docs/wiki/064-artifact-storage-budget.md.
+- **Readiness:** No change to OCA-2-R In Progress, BIOAGE-DOMAIN-1 open, or
+  E-005 blocked. This rule is not an OS filesystem quota.
+
