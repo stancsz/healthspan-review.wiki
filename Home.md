@@ -139,3 +139,6 @@ PDF and deployment state.
 - [[RTF-Paragraph-Preparation-and-Capacity-Check]] — bounded RTF paragraph extraction, source citation checks, and the latest published Sandbox capacity failure.
 - [[058-local-browser-pdf-blob-review]] — local Chrome candidate confirmation and seven-page PDF Blob inspection, with the canceled browser save and mocked runtime limits.
 - [[059-mixed-format-concurrency-isolation]] — 24 simultaneous mixed-format reviews with unique values, cross-request rejection, one failed request, sibling completion, and cleanup; mocks do not establish published reliability.
+- [[060-published-workbench-pdf-download]] — completed public workbench PDF download and seven-page visual review; no agent request during the capacity block.
+- [[061-local-ocr-concurrency-acceptance]] — real local PDF.js/Sharp/Tesseract preparation overlap, exact visual-source checks, failure accounting, and production limits.
+- [[Concurrent-endpoint-OCR-source-evidence]] — local mixed-file endpoint-handler concurrency, exact OCR evidence, per-request byte scoping, and live-runtime limits.
