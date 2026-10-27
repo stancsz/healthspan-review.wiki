@@ -3,9 +3,53 @@
 Date: 2026-10-27. Status: app deployed; basic workflows pass; broad batch
 acceptance remains open. CF-1 and OCA-2-R are In Progress. E-005 is blocked.
 
-## Current PDF repair and acceptance checkpoint
+## Runtime startup repair and current acceptance — 2026-10-27
 
-Current repair release `f817372976fd`, Worker `63c0839c-ab32-480a-ab4d-3a7538a267c5`, reuses
+Current release `ff33f2588d86`, Worker `bc525539-9e84-484b-9951-8878de6fe2c7`,
+includes a bounded runtime-startup repair. The version probe retries once only
+after timeout exits137/143; its retry keeps the5s cap and shrinks to the remaining
+sandbox lifetime minus250ms. Terminal errors and invalid version output remain
+fail-closed. The whole-request deadline, M3.1 Flash, inference limits, isolated
+request microVM, server-side credentials, source validation and warnings remain.
+
+Exactly one write-enabled Codex CLI worker completed through LiteLLM
+`http://127.0.0.1:4000/v1`, model `default`, with native reads/writes/tests,
+final handoff and exit0 in211.7s. The parent added a persistent-timeout/headroom
+regression; independent review passed. Root tests386/386, API190 included,
+adapter5/5 and TypeScript pass. The built image also passed an actual delayed
+process test with external networking disabled: the first probe timed out and
+closed, the installed binary passed its second probe, and the real native server
+completed against a loopback model stub. This is not live-provider proof by itself.
+
+Same-release real browser research/download, handoff and direct workbench all
+pass3/3, including explicit confirmation and both PDF exports. The downloads match
+previously inspected PDF bytes. Concurrent same-filename isolation plus mixed-text
+checks pass3/3. All six requests correlate to the exact Worker, runtime1.15.10 and
+real model/tool activity with zero tool errors. Four-page generic copy/metadata,
+consent and navigation readback passes. Technical implementation names stay out
+of application copy.
+
+The same-release matrix is NOT accepted: strict passes A, B; failures C, D, E.
+It stopped after the failed first five-request window, so full20-request pressure
+acceptance is false. The PDF request failed502 after83.6s in running OpenCode,
+with a valid runtime version and `OpenCode returned no answer text`; it was not
+a runtime-version startup timeout. The misc cohort returned200 after218.5s with all six files unreadable and no candidates after an analysis timeout/recovery; HTTP200 is not extraction success. Preserve this new PDF failure and prior
+startup/PDF failures. Image/source-evidence and OCR-policy acceptance remain open;
+keep warnings and assume no owner approval. CF-1/OCA-2-R remain In Progress and
+E-005 remains blocked. Passing engineering checks do not establish clinical readiness.
+
+Image `sha256:0fde9766a3c3a3adeaf894658bbf4108dc3892175dd130617555eaab4bfc2f19`. Known-root/image/task-era-cache inventory4,789,900,242
+conservative bytes, current plus one rollback image, below10GB. Obsolete62d was
+unused and removed after a compact identity/size receipt; its929,863,059 reported
+image bytes are not a measurement of physical reclamation. No shared cache
+cleanup or plan upgrade. Unknown arbitrarily named copies remain outside scope.
+Evidence: `.tmp/startup-worker-20261027/native-receipt.json`,
+`.tmp/startup-acceptance-20261027/acceptance.json`, and
+`.tmp/cloudflare-matrix-1793144792047/receipt.json`.
+
+## Prior PDF repair and acceptance checkpoint
+
+Prior PDF-repair release `f817372976fd`, Worker `63c0839c-ab32-480a-ab4d-3a7538a267c5`, reuses
 completed session reads during schema repair and enables the existing bounded
 timeout continuation without changing model, isolation, source checks or warnings.
 Root tests383/383, focused3/3, adapter5/5 and TypeScript pass; the built image
@@ -35,7 +79,7 @@ Corrected dispatch receipt and all version-linked evidence are under
 `.tmp/cloudflare-matrix-1793143590808/receipt.json`. The pending OCR-policy question
 does not excuse the remaining evidence or startup failures. Keep all warnings.
 
-Current image `sha256:788f9bc680cf48432eeebb3fa80f340c8324a0cdcac85c3287384cc257442828`; conservative known-root/image/cache inventory
+At that PDF-repair checkpoint, image `sha256:788f9bc680cf48432eeebb3fa80f340c8324a0cdcac85c3287384cc257442828`; conservative known-root/image/cache inventory
 4,786,485,042 bytes, including current plus one rollback image, below10GB.
 No shared cache cleanup or plan upgrade. Inventory scope remains qualified.
 
@@ -59,7 +103,7 @@ accepted request. Inside it, the existing Node handler performs PDF/OCR/text
 preparation, source reconciliation and OpenCode 1.15.10 local-server sessions.
 Adapter records are API-derived session parts, not native CLI stdout receipts.
 The runtime image is pinned to
-`sha256:788f9bc680cf48432eeebb3fa80f340c8324a0cdcac85c3287384cc257442828`.
+`sha256:0fde9766a3c3a3adeaf894658bbf4108dc3892175dd130617555eaab4bfc2f19`.
 
 Only the Worker holds the real OpenRouter secret. The container receives a
 placeholder key and has general Internet access disabled. The broker permits
@@ -153,8 +197,8 @@ credential formats, image layers or provider retention. Receipts:
 At the prior UI-only checkpoint, retained artifacts were under 10,000,000,000 bytes in the known-root,
 project-image and task-era cache inventory `.tmp/cloudflare-storage-final.json`:
 3,477,852,866 conservative bytes, one retained project image, zero inaccessible
-known file locations. That inventory is superseded by the current PDF-repair
-inventory above: 4,786,485,042 conservative bytes, current plus one rollback image
+known file locations. That inventory was superseded at the prior PDF-repair
+checkpoint by: 4,786,485,042 conservative bytes, current plus one rollback image
 (`.tmp/pdf-timeout-worker-20261027/storage-after.json`).
 An expanded inventory found two older registry-tagged task images omitted by an
 earlier current-tag-only count; both were unused and removed after compact ID/size

@@ -1,14 +1,15 @@
 ## Current Cloudflare checkpoint — 2026-10-27
 
 Use [the app](https://healthspan-review.stancsz.workers.dev/agent).
-Release `f817372976fd` retains generic application wording and M3.1 Flash,
-server-side secrets and fresh request isolation. Its PDF schema-repair change
-passed383 local tests and independent review; one previously timing-out six-page
-PDF returned six values/pages under concurrent load without timeout. Strict
-source/uncertainty checks and a separate runtime-startup failure keep broad
-acceptance open. Same-release isolation/mixed-text3/3 and four-page UI readback
-pass. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact
-versions, receipts and failed checks. E-005 remains blocked.
+Release `ff33f2588d86` retains generic application wording, M3.1 Flash,
+server-side secrets and request isolation. A bounded startup retry passed386
+local tests and independent review; actual delayed-startup image acceptance and
+same-release browser3/3 (including confirmation/PDF), isolation/mixed-text3/3 and
+four-page UI readback pass. Full pressure/source-evidence/OCR acceptance remains
+open: the first matrix window failed and PDF returned no final answer after a
+successful version check. Preserve warnings and all failed receipts. E-005 stays
+blocked. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact
+versions, evidence and limits.
 
 ## Default AI model update — 2026-10-27
 
