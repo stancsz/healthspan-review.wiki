@@ -1,3 +1,14 @@
+## Default AI model update — 2026-10-27
+
+Local source now uses MiniMax M3.1 Flash through OpenRouter:
+`openrouter/minimax/minimax-m3.1-flash` for OpenCode and
+`minimax/minimax-m3.1-flash` for direct visual transcription. Response metadata
+identifies M3.1 Flash. API tests pass 185/185, including both existing model-routing
+checks; docs verification passes. A read-only CLI review through local LiteLLM
+confirms the identifiers and metadata. This model switch is not deployed or
+live-provider verified. Historical M3 acceptance below applies only to its
+recorded deployment. OCA-2-R remains In Progress and E-005 remains blocked.
+
 # OpenCode Research File Workspace
 
 **Current status (2026-10-19):** feature-level independent acceptance is READY for the bounded synthetic/de-identified scope. The free public `/agent` workspace is live at [the production app](https://healthspan-review-gules.vercel.app/agent). See [OCA-1 in the roadmap](https://github.com/stancsz/healthspan-review/blob/main/ROADMAP.md), [the active goal](https://github.com/stancsz/healthspan-review/blob/main/GOAL.md), and [the source implementation](https://github.com/stancsz/healthspan-review).
