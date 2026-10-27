@@ -151,3 +151,5 @@ PDF and deployment state.
 budget. Initial measured checkout plus known external project copies is below
 1.29 GB. STORAGE-1 remains In Progress: automatic approval review blocked
 373,577,161 logical bytes of obsolete-file deletion; nothing was deleted.
+
+- [Web agent browser acceptance and reproduced outage](065-Web-Agent-Browser-Acceptance) — 2026-10-27: real browser upload fails at Sandbox startup; repeatable web release gate and local regression.
