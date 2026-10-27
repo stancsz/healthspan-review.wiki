@@ -1,126 +1,128 @@
-# Cloudflare agent deployment and acceptance
+# Cloudflare deployment and acceptance
 
-Date: 2026-10-27 (America/Denver). Status: deployed app with passing basic live
-workflows; broad-format pressure acceptance still fails. CF-1 and OCA-2-R
-remain In Progress; E-005 stays blocked.
+Date: 2026-10-27. Status: app deployed; basic workflows pass; broad batch
+acceptance remains open. CF-1 and OCA-2-R are In Progress. E-005 is blocked.
 
-## Ask and acceptance
+## Current app and presentation
 
-Move the full app and file agent to Cloudflare and verify actual synthetic
-file processing, research download, measurement handoff, explicit confirmation,
-and source-cited PDF output. Require same-release mixed-format and concurrent
-source-isolation acceptance. Page availability, infrastructure readiness and
-mocked provider tests alone do not establish a working cloud agent.
+Use [the app](https://healthspan-review.stancsz.workers.dev/agent).
+Application copy uses generic AI-service wording. It omits model, provider,
+coding-harness and Linux-environment names from file-review metadata and upload
+explanations while retaining consent, external-processing and privacy notices.
+The offline shell cache is v14. Technical implementation details belong here.
+Published UI/static-route release: `c83fab2a912f8a496cb72fe29cfce57e58c05204a6062f94c2e93c955e5b9591`,
+Worker `73a2533f-dd33-4d29-bc47-f7827881682e`. All four application pages pass
+served UI/metadata, consent and app-navigation checks. The evidence archive path
+alias was corrected after readback caught its 404. Receipt:
+`.tmp/cloudflare-ui-published-check.json`; compare with `/api/version`.
 
 ## Runtime and credentials
 
-Public origin: `https://healthspan-review.stancsz.workers.dev`.
-The Worker serves the existing app and allocates a new Cloudflare microVM for
-each accepted request. The existing Node PDF/OCR and source-reconciliation
-handler runs inside it. OpenCode 1.15.10 runs as a loopback-only server; a local
-adapter translates its real session parts into the handler's event format.
-Those are API-derived records, not native CLI execution receipts.
+A trusted Worker serves the app and allocates a fresh Cloudflare microVM per
+accepted request. Inside it, the existing Node handler performs PDF/OCR/text
+preparation, source reconciliation and OpenCode 1.15.10 local-server sessions.
+Adapter records are API-derived session parts, not native CLI stdout receipts.
+The runtime image is pinned to
+`sha256:62d0afb7a4cb48e1e3286b83a1319c2c4994c81d650dc4dea1af920bba21800e`.
 
-Only the trusted Worker has the real OpenRouter key. The sandbox has a
-placeholder key and general Internet access is disabled. The outbound broker
-permits the OpenRouter model list and M3.1 Flash chat completions only. It
-replaces authorization and refuses redirect following. Main and auxiliary
-models are pinned to M3.1 Flash. Packages and the model catalog are baked into
-the image, avoiding runtime npm/catalog network dependencies. The container is
-destroyed in `finally` and has a cleanup alarm. No uploaded bytes are saved to
-Durable Object storage. Existing source-validation and consent boundaries stay
-in place; public submissions have a per-IP rate limit.
+Only the Worker holds the real OpenRouter secret. The container receives a
+placeholder key and has general Internet access disabled. The broker permits
+OpenRouter model-list and exact M3.1 Flash chat requests, replaces authorization
+and refuses redirects. Primary and auxiliary models are pinned to M3.1 Flash.
+The image contains required packages and the model catalog. Container destruction
+runs in finally, with a cleanup alarm. Uploaded contents are not saved to Durable
+Object storage; fixed metadata, not uploaded source contents, is logged. Consent,
+upload limits, per-IP rate limits and the original source validator remain.
 
-## Deployment and observed repairs
+The required LiteLLM :4000 CLI builder and Advisor failed before useful execution
+with HTTP 503 Durable usage storage unavailable. The integrator built the adapter
+and disclosed a built-in read-only reviewer fallback. That reviewer checked the
+implementation and focused repairs; live gates remain independently necessary.
 
-Two Docker Desktop image uploads failed with a closed connection through its
-internal proxy. A verified Windows `regctl` client imported the Docker archive
-successfully into the same Cloudflare registry. The deployment uses a pinned
-image digest. Shared Docker settings were not changed and no plan was upgraded.
+## Version-linked observed results
 
-Initial live checks found and repaired a static HTML canonicalization redirect
-loop. The first real browser research request then returned HTTP 502, correlated
-to release `7b021940d903d3f6957347fde95e644de63ca0c1dbc8c0f725927d8f292fb512`
-and request `b7b79f96-e0a5-43f0-afe0-1fc9821beae5`. Trusted outbound traces show
-blocked `models.dev` and npm requests before inference. The image was updated
-to include the catalog and plugin dependencies. The bounded review-agent config
-is now explicit. A network-disabled test then reached a loopback model stub;
-using the local server API returned the expected exact answer and completed
-session parts. This is packaging/startup evidence, not live provider acceptance.
+| Release | Observation |
+| --- | --- |
+| `0454058dd039` | All3 real browser journeys and3 isolation/mixed-text requests pass. First pressure window: text/Office strict pass; image/misc strict failure; PDF command timeout. Further 15 requests not sent. |
+| `b0591ee8173e` | Source-free timeout diagnostics added. Browser3/3 pass. Standalone six-page PDF returns six exact values/pages in 151s. Repeated five-request diagnostic window passes only text; Office/misc citation or coverage failures and image warnings remain; PDF schema-repair timeout. |
+| `949d135f9dd8` | Native structured-output experiment passes offline, but real measurement requests return provider HTTP 404. Rolled back; root cause of that parameter-specific provider rejection is unverified. This experiment is removed from active code. |
+| `348754ef327c` | Working runtime restored byte-for-byte from pinned image62d. Browser3/3 and isolation/mixed-text3/3 pass; six requests reconcile to Worker `d458973a-bf85-44d1-bb21-9c1dd8f2655c`, actual model/tools and zero tool errors. |
 
-The required LiteLLM CLI builder and Advisor were attempted, but both failed
-before useful execution with HTTP 503 `Durable usage storage unavailable` at
-`:4000`. The integrator continued directly and disclosed a built-in read-only
-reviewer fallback. That reviewer independently checked the implementation,
-focused repairs, and timeout diagnostics; this does not replace live acceptance.
+The final UI-only copy change retains that same image and request behavior;
+its served-version/readback receipt is separate. Prior passes are not relabeled
+as new same-release inference tests.
 
-## Version-linked live checkpoint
+Browser checks exercise real controls, exact research text/download, file-review
+handoff, direct workbench, unchecked suggestions, explicit confirmation and actual
+PDF downloads. Restored handoff PDF: 46,813 bytes, SHA256
+`06c86ceb090db29f87477155d6cb2c6fea6394e4f571294d9848df5818409057`;
+workbench PDF: 46,724 bytes, SHA256
+`3cc119f3a75e0d2578d96cea35eaae61028b850208c6d7ac947dafd2d5bf60a0`.
+The source filename, line 2, HbA1c 5.6% and evidence are retained. New handoff
+pages 1/7 were visually inspected; rendered pages 2–6 are byte-identical to the
+previously inspected report. Workbench PDF bytes match the fully inspected copy.
 
-Release `0454058dd0392cec32dc8b88b319af1c4633870983400162ccf284d34aac4238`,
-Worker `67b6cb89-873f-472e-8bbb-4178569bec21`, image digest
-`sha256:f89dcd0b125f8ef878ad7806ddc7b27ba2501d83b17ee269d33f211891e45a77`:
+The concurrent PDF diagnostics show real completed tool/model work, no pending
+permission or question, then a schema-repair timeout. Preparation completed in
+seconds. Increasing PDF-render budgets would not address that evidence.
+Images deliberately retain OCR/pixel-verification warnings, conflicting with the
+strict zero-uncertainty gate. The parser also loses specific visual provenance by
+using generic locators. Keep these failures open. Do not remove warnings to green
+the gate. The owner was asked whether disclosed uncertainty plus explicit human
+confirmation can satisfy acceptance; no answer is assumed. A narrow row/line
+oracle fix requires proven simple delimited records and rejects conflicting
+citations, blank-line offsets and quoted multiline records (51 tests pass).
 
-- Three real browser journeys passed: exact research line/download, file-agent
-  measurement handoff and direct workbench. Both measurement journeys required
-  explicit confirmation, then downloaded identical 46,724-byte PDFs, SHA-256
-  `3cc119f3a75e0d2578d96cea35eaae61028b850208c6d7ac947dafd2d5bf60a0`.
-  All seven rendered pages were visually reviewed; the confirmed HbA1c 5.6%,
-  original filename, line 2 and source evidence are retained. Browser errors: zero.
-- Concurrent same-filename/different-value uploads and mixed TXT/RTF/log passed
-  three further real requests. All six requests reconcile to the exact Worker
-  version, OpenCode 1.15.10 and real model/tool activity, with zero tool errors.
-- Pressure window one: A text and B Office pass strict source acceptance;
-  C images and E miscellaneous return all six expected numeric values but fail
-  strict locator/uncertainty acceptance. D six-page PDF returns HTTP 502 after
-  two agent command timeouts. PDF preparation took 1.4 seconds and OCR 9.5 seconds;
-  this was an agent wait, not a rendering timeout. Remaining 15 requests were not sent.
-- Preserve the failures. C deliberately carries human-verification warnings,
-  which conflict with the zero-uncertainty gate; generic locators also lose
-  provenance. E has honest date uncertainty and unnecessary model narration.
-  One TSV row/line oracle inconsistency was corrected with explicit simple-record
-  proof and 51 passing oracle tests; this does not green the failed matrix.
+## Receipts and repeatable checks
 
-Receipts (local, synthetic):
-`.tmp/web-agent-2026-10-27T22-13-33-129Z-282552/summary.json`,
-`.tmp/cloudflare-acceptance-1793139328336/summary.json`,
-`.tmp/cloudflare-matrix-1793139463430/receipt.json`,
-`.tmp/cloudflare-runtime-reconciliation.json`,
-`.tmp/cloudflare-local-test-receipt.json` and `.tmp/cloudflare-release.json`.
-Local root suite passed 379/379; browser regressions 14/14; adapter 5/5 and
-TypeScript passed. Native offline tests explicitly use a loopback provider stub.
+- Current release manifests: `.tmp/cloudflare-releases/`; latest pointer:
+  `.tmp/cloudflare-release.json`. Original045 manifest was replaced before
+  versioned retention existed; its Worker/image IDs, deploy logs and live receipts
+  remain. Current manifests must not be used as that older source snapshot.
+- Restored browser: `.tmp/web-agent-2026-10-27T22-56-30-480Z-65264/summary.json`.
+- Restored isolation: `.tmp/cloudflare-acceptance-1793141936279/summary.json`.
+- Six-request runtime match: `.tmp/cloudflare-restored-runtime-reconciliation.json`.
+- Failed windows: `.tmp/cloudflare-matrix-1793139463430/receipt.json` and
+  `.tmp/cloudflare-matrix-1793140455272/receipt.json`.
+- PDF: `.tmp/cloudflare-pdf-diagnostic-receipt.json`,
+  `.tmp/cloudflare-pdf-concurrent-diagnostic-runtime.json`,
+  `.tmp/cloudflare-pdf-visual-review.json`.
+- Restored runtime source match: `.tmp/cloudflare-runtime-restore-check.json`.
+- Removed experiment source/evidence: `.tmp/cloudflare-structured-experiment-source.json`.
 
-Diagnostic release `b0591ee8173e204c02b03d5d6b7169cfb2e459fb436796f419d40addfe2d3a53`,
-Worker `fbafe144-7c01-4c8a-bb2e-95dbae508138`, retains the same app/handler and
-adds bounded source-free timeout snapshots. A targeted PDF replay is in progress.
-Earlier browser passes are not claimed as same-release acceptance for this revision.
+Local root 381/381, browser 14/14, adapter 5/5 and TypeScript pass; current copy
+checks 17/17 and browser 14/14 pass. Canonical project verification passes with
+E-005 blocked. Offline native tests use explicit loopback stubs; they are
+packaging/session proof, never live model quality.
 
-## Credential check scope
+See `cloudflare/README.md` for build/deploy and acceptance commands. Capture a
+fresh Worker tail after every deployment; the earlier long-lived stream stopped
+receiving new-version events. The full pressure gate is four windows of five
+simultaneous text/Office/image/PDF/misc requests against exact fixture hashes.
+A one-window diagnostic is a subset. Stop failing windows and preserve receipts;
+space suites at least 60s to respect the public limit. No plan upgrade is authorized.
 
-The configured key was absent from 385 tracked working files, the checked
-GitHub Pages HTML/JS, current image history/configuration, nine served Cloudflare
-entry points/scripts and all 270 local public files. `.env` is ignored. Generic
-credential patterns were also checked in the Cloudflare sample and release
-assets. No secret was printed. This does not audit every historical commit,
-image layer, credential format or provider retention. Receipts:
-`.tmp/cloudflare-credential-scan.json` and `.tmp/cloudflare-key-publication-check.json`.
+## Credential and storage scope
 
-## Repeatable checks and remaining evidence
+The configured key was absent from 385 tracked working files, checked GitHub
+Pages HTML/JS, image history/config, nine served Cloudflare pages/scripts and 270
+local public files. It was also absent across fetched GitHub main commit
+`65d92e6ce08670b633ca45f74fa6cc7ae8a12c4c`, including binary blobs. `.env` is
+ignored. Selected generic credential patterns were checked in release assets and
+logs. No secret was printed. This does not audit all historical commits, branches,
+credential formats, image layers or provider retention. Receipts:
+`.tmp/cloudflare-credential-scan.json`, `.tmp/cloudflare-key-publication-check.json`,
+`.tmp/cloudflare-remote-source-key-check.json` and secret-name-only metadata.
 
-See `cloudflare/README.md` for deployment, isolation and credential boundaries.
-The release manifest is generated by `cloudflare/scripts/release.mjs` and the
-served identity is `/api/version`; API responses also carry request and release
-headers. Capture Worker tail logs while running:
+Combined retained artifacts stay under 10,000,000,000 bytes in the final known-root,
+project-image and task-era cache inventory `.tmp/cloudflare-storage-final.json`:
+3,477,852,866 conservative bytes, one retained project image, zero inaccessible
+known file locations.
+An expanded inventory found two older registry-tagged task images omitted by an
+earlier current-tag-only count; both were unused and removed after compact ID/size
+receipts (`.tmp/cloudflare-obsolete-image-receipts.json`). Their reported sizes
+sum 2,280,369,049 bytes; physical reclamation was not measured. No shared cache was
+cleared. Unknown arbitrarily named copies remain outside the inventory scope.
 
-- `npm run acceptance:web` with `HEALTHSPAN_WEB_URL` set to the Cloudflare origin.
-- `node scripts/acceptance/cloudflare/run.mjs` with `HEALTHSPAN_ORIGIN` and
-  `HEALTHSPAN_RELEASE` set: concurrent colliding filenames and mixed text formats.
-- `node scripts/acceptance/cloudflare/matrix.mjs` with the same variables:
-  exact-source text, Office, image, PDF and miscellaneous cohorts, four windows
-  of five simultaneous requests by default.
-
-Separate suites by at least 60 seconds to respect the public rate limit.
-Failure stops subsequent windows rather than retrying unchanged. Record exact
-source-byte oracles, request IDs, release identity, downloaded output hashes,
-visually inspected PDFs/screenshots, and correlated runtime logs. Keep any
-failed or unexecuted gate open. Domain-age/reference-range validation and E-005
-remain separate; engineering checks do not establish clinical readiness.
+Engineering acceptance does not establish clinical readiness. Numeric domain ages,
+matched reference ranges, E-005 and real-patient governance remain separate gates.

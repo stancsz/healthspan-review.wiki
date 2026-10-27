@@ -1,6 +1,13 @@
 ## Current hosting checkpoint — 2026-10-27
 
-Use [the Cloudflare file agent](https://healthspan-review.stancsz.workers.dev/agent), running MiniMax M3.1 Flash with a Worker-side secret and one isolated request microVM. Basic real browser/PDF and source-isolation checks pass, but full pressure acceptance remains open. The former model-switch and Vercel statuses below are historical and superseded by [[Cloudflare-Agent-Deployment-and-Acceptance]].
+Use [the app](https://healthspan-review.stancsz.workers.dev/agent). Current UI
+release `c83fab2a912f` hides implementation names while preserving external AI
+consent and privacy disclosures. The unchanged runtime image runs M3.1 Flash
+with a trusted Worker-side secret and fresh request microVM. Restored runtime
+release `348754ef327c` passed basic browser/PDF and isolation workflows. Broad
+batch acceptance remains open; see [[Cloudflare-Agent-Deployment-and-Acceptance]]
+for exact versions, failed pressure windows and rollback. E-005 remains blocked.
+Earlier model-switch and Vercel statuses below are historical.
 
 ## Default AI model update — 2026-10-27
 
