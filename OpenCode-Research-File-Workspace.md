@@ -1,3 +1,7 @@
+## Current hosting checkpoint — 2026-10-27
+
+Use [the Cloudflare file agent](https://healthspan-review.stancsz.workers.dev/agent), running MiniMax M3.1 Flash with a Worker-side secret and one isolated request microVM. Basic real browser/PDF and source-isolation checks pass, but full pressure acceptance remains open. The former model-switch and Vercel statuses below are historical and superseded by [[Cloudflare-Agent-Deployment-and-Acceptance]].
+
 ## Default AI model update — 2026-10-27
 
 Local source now uses MiniMax M3.1 Flash through OpenRouter:
