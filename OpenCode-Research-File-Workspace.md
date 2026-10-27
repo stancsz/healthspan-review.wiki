@@ -1,13 +1,14 @@
-## Current hosting checkpoint — 2026-10-27
+## Current Cloudflare checkpoint — 2026-10-27
 
-Use [the app](https://healthspan-review.stancsz.workers.dev/agent). Current UI
-release `c83fab2a912f` hides implementation names while preserving external AI
-consent and privacy disclosures. The unchanged runtime image runs M3.1 Flash
-with a trusted Worker-side secret and fresh request microVM. Restored runtime
-release `348754ef327c` passed basic browser/PDF and isolation workflows. Broad
-batch acceptance remains open; see [[Cloudflare-Agent-Deployment-and-Acceptance]]
-for exact versions, failed pressure windows and rollback. E-005 remains blocked.
-Earlier model-switch and Vercel statuses below are historical.
+Use [the app](https://healthspan-review.stancsz.workers.dev/agent).
+Release `f817372976fd` retains generic application wording and M3.1 Flash,
+server-side secrets and fresh request isolation. Its PDF schema-repair change
+passed383 local tests and independent review; one previously timing-out six-page
+PDF returned six values/pages under concurrent load without timeout. Strict
+source/uncertainty checks and a separate runtime-startup failure keep broad
+acceptance open. Same-release isolation/mixed-text3/3 and four-page UI readback
+pass. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact
+versions, receipts and failed checks. E-005 remains blocked.
 
 ## Default AI model update — 2026-10-27
 

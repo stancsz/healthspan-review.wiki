@@ -1,16 +1,16 @@
 ## Current Cloudflare checkpoint — 2026-10-27
 
-[The app](https://healthspan-review.stancsz.workers.dev/agent) is deployed. Latest
-UI/static-route release `c83fab2a912f` uses generic AI-service wording, keeps
-consent/privacy disclosures, and passes four-page copy/metadata/navigation
-readback. Backend names stay in technical documentation. Restored runtime
-release `348754ef327c` passed browser3/3 plus isolation/mixed-text3/3 with confirmed
-PDFs and six correlated real requests. Full batch acceptance remains open after
-source/uncertainty failures and PDF response timeouts. A structured-output
-experiment failed live and was rolled back; the working pinned runtime is restored.
-CF-1 and OCA-2-R remain In Progress; the UI wording increment is Done. E-005 stays
-blocked. See [[Cloudflare-Agent-Deployment-and-Acceptance]]. Older checkpoints below
-are history, including former Vercel capacity limits.
+Use [the app](https://healthspan-review.stancsz.workers.dev/agent).
+Release `f817372976fd` retains generic application wording and M3.1 Flash,
+server-side secrets and fresh request isolation. Its PDF schema-repair change
+passed383 local tests and independent review; one previously timing-out six-page
+PDF returned six values/pages under concurrent load without timeout. Strict
+source/uncertainty checks and a separate runtime-startup failure keep broad
+acceptance open. Same-release isolation/mixed-text3/3 and four-page UI readback
+pass. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact
+versions, receipts and failed checks. E-005 remains blocked.
+
+Older checkpoints below are historical.
 
 [//]: # (2026-10-21 concurrency and candidate-to-PDF acceptance)
 > Latest local OCA-2-R checkpoint: 24 simultaneous synthetic endpoint requests pass in separate mocked sandboxes with exact filename/value isolation and cleanup. A source-validated candidate confirmation test also builds a PDF with the local renderer and verifies the selected value retains its filename, line, and evidence; the competing reading is disclosed but excluded from confirmed counts. Full Node suite: 375/375; docs and canonical project verification pass. The PDF test checks renderer bytes, not a browser-saved download, and endpoint capacity remains unverified at the published runtime while Sandbox startup is unavailable until 2026-11-01 00:00 UTC. E-005 remains blocked; ages/reference ranges remain withheld. See [[Concurrent-Isolation-and-PDF-Provenance]].

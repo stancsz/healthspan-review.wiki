@@ -3,6 +3,42 @@
 Date: 2026-10-27. Status: app deployed; basic workflows pass; broad batch
 acceptance remains open. CF-1 and OCA-2-R are In Progress. E-005 is blocked.
 
+## Current PDF repair and acceptance checkpoint
+
+Current repair release `f817372976fd`, Worker `63c0839c-ab32-480a-ab4d-3a7538a267c5`, reuses
+completed session reads during schema repair and enables the existing bounded
+timeout continuation without changing model, isolation, source checks or warnings.
+Root tests383/383, focused3/3, adapter5/5 and TypeScript pass; the built image
+passes a network-disabled native timeout/continuation test with a loopback stub.
+Independent read-only review accepted the focused source repair.
+
+The previously failing six-page PDF completed under five concurrent requests:
+HTTP200, six correct values/pages,158s, two model attempts,13 tools, zero tool
+errors/timeouts. This is one observed timeout-free replay, not proof of general
+reliability. Strict PDF acceptance still fails evidence-text/uncertainty checks.
+The matrix stopped after its failed first window: text passed; Office/image/PDF/
+misc strict checks failed. All five returned200 with correlated runtime activity.
+Same-release filename-isolation/mixed-text checks pass3/3. Browser research and
+handoff passed; direct workbench failed before analysis because the runtime
+version check exceeded its existing5s limit. The failed receipt is retained;
+a separate isolated workbench recheck passed confirmation and PDF export on the same release, without erasing the initial failure. That startup follow-up is recorded in TECH_DEBT.md. Four-page generic UI,
+metadata, consent and navigation checks pass. CF-1/OCA-2-R remain In Progress;
+full20-request pressure acceptance is false. E-005 stays blocked.
+
+Exactly one required write-enabled CLI worker was dispatched through LiteLLM
+4000/default and executed native reads. The parent's monitor mistakenly stopped
+it on a quoted error literal; no current gateway failure or permission restriction
+was verified, and no worker write occurred. The parent repaired the source and
+obtained independent review. No extra worker or alternate provider was used.
+Corrected dispatch receipt and all version-linked evidence are under
+`.tmp/pdf-timeout-worker-20261027/`; matrix receipt:
+`.tmp/cloudflare-matrix-1793143590808/receipt.json`. The pending OCR-policy question
+does not excuse the remaining evidence or startup failures. Keep all warnings.
+
+Current image `sha256:788f9bc680cf48432eeebb3fa80f340c8324a0cdcac85c3287384cc257442828`; conservative known-root/image/cache inventory
+4,786,485,042 bytes, including current plus one rollback image, below10GB.
+No shared cache cleanup or plan upgrade. Inventory scope remains qualified.
+
 ## Current app and presentation
 
 Use [the app](https://healthspan-review.stancsz.workers.dev/agent).
@@ -10,7 +46,7 @@ Application copy uses generic AI-service wording. It omits model, provider,
 coding-harness and Linux-environment names from file-review metadata and upload
 explanations while retaining consent, external-processing and privacy notices.
 The offline shell cache is v14. Technical implementation details belong here.
-Published UI/static-route release: `c83fab2a912f8a496cb72fe29cfce57e58c05204a6062f94c2e93c955e5b9591`,
+Prior UI-only/static-route checkpoint: `c83fab2a912f8a496cb72fe29cfce57e58c05204a6062f94c2e93c955e5b9591`,
 Worker `73a2533f-dd33-4d29-bc47-f7827881682e`. All four application pages pass
 served UI/metadata, consent and app-navigation checks. The evidence archive path
 alias was corrected after readback caught its 404. Receipt:
@@ -23,7 +59,7 @@ accepted request. Inside it, the existing Node handler performs PDF/OCR/text
 preparation, source reconciliation and OpenCode 1.15.10 local-server sessions.
 Adapter records are API-derived session parts, not native CLI stdout receipts.
 The runtime image is pinned to
-`sha256:62d0afb7a4cb48e1e3286b83a1319c2c4994c81d650dc4dea1af920bba21800e`.
+`sha256:788f9bc680cf48432eeebb3fa80f340c8324a0cdcac85c3287384cc257442828`.
 
 Only the Worker holds the real OpenRouter secret. The container receives a
 placeholder key and has general Internet access disabled. The broker permits
@@ -34,7 +70,7 @@ runs in finally, with a cleanup alarm. Uploaded contents are not saved to Durabl
 Object storage; fixed metadata, not uploaded source contents, is logged. Consent,
 upload limits, per-IP rate limits and the original source validator remain.
 
-The required LiteLLM :4000 CLI builder and Advisor failed before useful execution
+At the earlier adapter checkpoint, the required LiteLLM :4000 CLI builder and Advisor failed before useful execution
 with HTTP 503 Durable usage storage unavailable. The integrator built the adapter
 and disclosed a built-in read-only reviewer fallback. That reviewer checked the
 implementation and focused repairs; live gates remain independently necessary.
