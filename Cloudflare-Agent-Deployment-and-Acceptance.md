@@ -84,7 +84,7 @@ implementation and focused repairs; live gates remain independently necessary.
 | `949d135f9dd8` | Native structured-output experiment passes offline, but real measurement requests return provider HTTP 404. Rolled back; root cause of that parameter-specific provider rejection is unverified. This experiment is removed from active code. |
 | `348754ef327c` | Working runtime restored byte-for-byte from pinned image62d. Browser3/3 and isolation/mixed-text3/3 pass; six requests reconcile to Worker `d458973a-bf85-44d1-bb21-9c1dd8f2655c`, actual model/tools and zero tool errors. |
 
-The final UI-only copy change retains that same image and request behavior;
+At the prior UI-only checkpoint, the copy change retained that same image and request behavior;
 its served-version/readback receipt is separate. Prior passes are not relabeled
 as new same-release inference tests.
 
@@ -150,10 +150,12 @@ credential formats, image layers or provider retention. Receipts:
 `.tmp/cloudflare-credential-scan.json`, `.tmp/cloudflare-key-publication-check.json`,
 `.tmp/cloudflare-remote-source-key-check.json` and secret-name-only metadata.
 
-Combined retained artifacts stay under 10,000,000,000 bytes in the final known-root,
+At the prior UI-only checkpoint, retained artifacts were under 10,000,000,000 bytes in the known-root,
 project-image and task-era cache inventory `.tmp/cloudflare-storage-final.json`:
 3,477,852,866 conservative bytes, one retained project image, zero inaccessible
-known file locations.
+known file locations. That inventory is superseded by the current PDF-repair
+inventory above: 4,786,485,042 conservative bytes, current plus one rollback image
+(`.tmp/pdf-timeout-worker-20261027/storage-after.json`).
 An expanded inventory found two older registry-tagged task images omitted by an
 earlier current-tag-only count; both were unused and removed after compact ID/size
 receipts (`.tmp/cloudflare-obsolete-image-receipts.json`). Their reported sizes
