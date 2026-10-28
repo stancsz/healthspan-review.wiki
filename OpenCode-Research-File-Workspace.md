@@ -1,3 +1,7 @@
+## PowerPoint citation investigation — 2026-10-28
+
+The original slide XML independently confirms slide 1, shape 1, paragraph 2 contains `Albumin: 4.4 g/dL`. The reported evidence included locator prose; the current grading path rejected its source match. A bounded worker proposed PPTX extraction, but independent review identified potential omitted content and ambiguous locators. The worker was stopped; the proposed implementation and its test were removed without removing the prior PDF regression. No patch was deployed. The restored API suite passes 215/215. The exact source/oracle mismatch and a safe treatment of structured citations remain open; the 4/5 same-release matrix failure is unchanged. Evidence `.tmp/pptx-locator-worker-20261028/`.
+
 ## Current Cloudflare acceptance: Office citation failure — 2026-10-28
 
 Live release `7cea6402627a8b73b2ed60271b3ff4f844afc8bf88fc94daf5bd2266b84bf31a`, Worker `c3149a20-f66b-40d6-9e66-66026f161ecd`, remains on M3.1 Flash. A fresh six-page synthetic PDF workbench request `2df6d717-49c0-45c3-9c35-47384ec0973e` returned all six exact values and original pages in 60.088 seconds; explicit synthetic confirmation and actual PDF export retained four OCR warnings. Independent visual review accepted the source appendix and limitations. This is not a patient confirmation or general reliability proof.
