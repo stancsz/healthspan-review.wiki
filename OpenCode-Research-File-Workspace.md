@@ -1,3 +1,17 @@
+## Current deployed source validation and confirmation checkpoint — 2026-10-27
+
+Release `ff21c112d9f3`, Worker `6c857b4e-de68-423f-8add-0973bd536930`, image `sha256:8d2acf87d76424f671bffd969d49243b30979a9d4e1a47249866df0fd15a1420`, is deployed at [the app](https://healthspan-review.stancsz.workers.dev/agent). Root401/401, Cloudflare21/21 and TypeScript pass. Nine built-image runtime/package files match the immutable release. Native network-disabled actual YAML/JSON preparation and PDF prepared-input/continuation checks pass. M3.1 Flash, deadlines, isolation, source validators, warnings and server-side broker credentials remain. Generic four-page UI readback passes.
+
+Affected A/E preflight passes all12 exact source facts. The live six-page PDF workbench journey completes in57.471s: all6 readings are initially unchecked, Apply remains disabled until explicit selection, four warnings remain visible and survive the actual downloaded PDF. Exact source/page/export checks and independent rendered-page7/8 review pass. Owner policy permits disclosed uncertainty only with explicit human confirmation; no automatic confirmation.
+
+The fresh pressure harness stopped after its first5 concurrent requests: allHTTP200, source-policy B/D/E pass, A/C fail. A JSON fragment omits object delimiters needed for independent record parsing; C HbA1c label quotes lowercase l with only a generic warning rather than the specifically disclosed digit1/lowercase-l ambiguity. Baseline browser3/3 passes and simultaneous same-filename isolation2/2 passes. The later mixed-text request fails502 before extraction during checking runtime: two5s version attempts exhaust10.248s; this distinct startup reliability regression stays open. No validator or oracle was weakened. Original strict verdict remains false for all5 due source/uncertainty diagnostics; separate release-policy verdict is also false. Exact request IDs correlate to this Worker/native1.15.10, no reported tool errors/timeouts. Full20-request acceptance remains false; CF-1/OCA-2-R In Progress. APP-COPY-1 Done; E-005 blocked. One bounded write-enabled CLI worker through LiteLLM4000/default is repairing the two demonstrated quotation/disclosure cases; its patch is local and not accepted or published yet.
+
+Public credential scan fetched current Cloudflare and GitHub Pages agent HTML plus directly referenced same-origin JavaScript (6 resources), found no matches for three known provider-key prefixes. This limited scan does not cover history, unreferenced assets, unknown secret formats or third-party scripts. Source inspection confirms Worker-only key binding and broker placeholder in the isolated runtime; no live secret values were printed. Known-root/image/task-era-cache inventory 4815611073 conservative logical bytes stays below10GB, current plus one rollback; unknown arbitrarily named copies and possible cache overlap remain explicit. No plan upgrade or clinical-readiness claim.
+
+Evidence: `.tmp/structured-source-acceptance-20261027/`, `.tmp/cloudflare-matrix-1793155350553/receipt.json`. Operational docs are updated after the immutable deployment snapshot; retained earlier checkpoints are historical.
+
+## Earlier checkpoints (historical)
+
 # OpenCode research file workspace
 
 ## Current Cloudflare checkpoint - 2026-10-27
