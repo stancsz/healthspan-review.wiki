@@ -1,3 +1,9 @@
+## Image OCR replay and timeout-log privacy — 2026-10-28
+
+A network-disabled replay in the current packaged image prepared the same six synthetic image fixtures. OCR completed for all six in 1.496 seconds; with a reconstructed empty review, five source-labelled values were recovered and the albumin OCR reading `46 g/dL` was rejected as out of bounds rather than guessed. This is a local synthetic replay, not the same live request and not proof of its timeout cause. Evidence `.tmp/image-native-ocr-20261028/receipt.json`.
+
+A bounded worker proposed only relabeling timeout tool names, which adds no causal information. Parent retained the privacy improvement as a local fixed allowlist for tool names/statuses, preserving the existing `name` field and known tool distinctions while mapping arbitrary text to `unknown`; independent review approved the scoped refinement. Runner tests pass 22/22. This is not deployed and does not fix the live timeout. Full same-release pressure acceptance remains unmet; CF-1/OCA-2-R In Progress. Evidence `.tmp/tool-category-worker-20261028/`.
+
 ## Current release: correlated recovery diagnostics live — 2026-10-28
 
 Release `8ec21ba59c33d3747ebbbb2a4cfe394c3d27957c79b0e62598452a734fb62aa4`, Worker `06c9bed6-cde6-45a4-abf6-18f3589dd53b`, pinned image `sha256:1d41318eab734f3c5fc132b40b8446456e903fcfe9792d18acc8b882b0331f37`, is live with M3.1 Flash. Candidate source and packaging passed independent review, 434/434 root tests, 31/31 Cloudflare tests, types, native lifecycle and controlled native continuation. Wrangler image preparation took 613 seconds and completed; the previous pending checkpoint is historical.
