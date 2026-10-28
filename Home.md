@@ -1,6 +1,6 @@
 ## Current Cloudflare checkpoint — 2026-10-27
 
-Release `3c3fdd433157`, Worker `4c8719db-be2a-4222-84ef-5eba1a346fc5`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Generic copy/metadata passes four-page readback. Root388/388, Cloudflare13/13, types and native image tests pass. The exact PDF returned six correct printed facts after timeout recovery, but complete source/OCR acceptance remains false and warnings stay. Browser accepted=true; isolation accepted=true; concurrent matrix accepted=false. CF-1/OCA-2-R remain In Progress; APP-COPY-1 Done; E-005 blocked. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact versions, receipts and limits.
+Release `9ba22e7e0a11`, Worker `994306b5-b48d-4474-949e-bc487f2409a3`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Generic copy/metadata passes four-page readback. Root 388/388, Cloudflare 18/18, types and native image tests pass. The exact PDF completed under five concurrent requests in 123.8 s with six correct printed facts/pages and no unreadable remainder. The guard was not exercised; causality is unproven. Strict OCR/source and full pressure acceptance remain false; warnings stay. Browser accepted=true; isolation accepted=true; strict matrix accepted=false. CF-1/OCA-2-R remain In Progress; APP-COPY-1 Done; E-005 blocked. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact versions, receipts and limits.
 
 Older checkpoints below are historical.
 

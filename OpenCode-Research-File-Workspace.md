@@ -2,7 +2,7 @@
 
 ## Current Cloudflare checkpoint — 2026-10-27
 
-Use [the app](https://healthspan-review.stancsz.workers.dev/agent). Release `3c3fdd433157` preserves generic application wording, M3.1 Flash, server-side credentials and isolation. Root388/388, Cloudflare13/13, types and native image tests pass. PDF replay matches all six printed facts after timeout recovery, but complete source/OCR acceptance remains false and warnings stay. Browser accepted=true; isolation accepted=true; matrix accepted=false; full pressure acceptance remains false. CF-1/OCA-2-R In Progress; APP-COPY-1 Done; E-005 blocked. See [Wiki066](066-cloudflare-agent-deployment-and-acceptance.md) for versions, receipts and limits.
+Release `9ba22e7e0a11` is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Generic application wording remains. Root 388/388, Cloudflare 18/18, types and native-container checks pass. The exact PDF completed under five concurrent requests in 123.8 s with all 6 printed facts/pages and coverage verified; the abort guard was not exercised and causality is unproven. Browser 3/3, isolation/mixed-text 3/3 and four-page readback pass. Strict matrix B/C/D/E and full 20-request acceptance remain open; warnings and pending OCR policy stay. CF-1/OCA-2-R In Progress; APP-COPY-1 Done; E-005 blocked. See [Wiki066](066-cloudflare-agent-deployment-and-acceptance.md) for exact versions/receipts/limits.
 
 The following Vercel limits and deployment receipts are historical.
 
