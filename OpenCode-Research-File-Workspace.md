@@ -1,5 +1,13 @@
 # OpenCode research file workspace
 
+## Current Cloudflare checkpoint - 2026-10-27
+
+Release `123390da9084` is live. Original PDF passes six exact source facts/pages under five concurrent requests in66.953s with1modelstep/0tools/0timeouts. Separate real workbench confirmation/export passes65.749s, retaining4OCRwarnings; source-bound PDF and independent visual checks pass. Root393/393, Cloudflare21/21, types, browser3/3, isolation3/3 and generic four-page wording pass. Owner allows disclosed OCR uncertainty with explicit confirmation; validators/warnings remain. YAML omission and policy-aware20-request pressure acceptance remain open. CF-1/OCA-2-R In Progress; APP-COPY-1 Done; E-005 blocked. See [Wiki066](066-cloudflare-agent-deployment-and-acceptance.md).
+
+## Earlier checkpoints (historical)
+
+# OpenCode research file workspace
+
 ## Current Cloudflare checkpoint — 2026-10-27
 
 Release `f5b2df204983` is live. ODT/Office strict acceptance passes; root391/391 and Cloudflare18/18 plus types pass. Owner allows disclosed OCR uncertainty through explicit human confirmation, with source correctness/provenance and warnings retained. Live OCR confirmation accepted=true; browser baseline accepted=true; isolation accepted=true. Concurrent PDF timeout, JSON locator and YAML evidence failures keep broad pressure acceptance open. CF-1/OCA-2-R In Progress; APP-COPY-1 Done; E-005 blocked. See [Wiki066](066-cloudflare-agent-deployment-and-acceptance.md). Historical pending-OCR-policy references are superseded.
