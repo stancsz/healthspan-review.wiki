@@ -1,3 +1,7 @@
+## Offline six-image acceptance harness — 2026-10-28
+
+A local loopback-only native test was prepared in `cloudflare/test/offline-six-image.cjs`. Its self-check generated six synthetic PNGs, recovered all six OCR readings, and built six source-attested attachments and a complete bundle without network use. Independent review found and parent corrected a multiline text assertion; the test now also checks the model, distinct attachment hashes and retained bundle on continuation. The packaged native test has not run; the existing image does not include the test file and the delegated sandbox denied Docker. Its assertions cover six PNGs, not the mixed-format cohort; exact restored tool set, actual read execution, pixel equivalence, and caller-enforced network isolation remain unverified. No deployment or production acceptance occurred. CF-1/OCA-2-R remain In Progress; see `.tmp/six-image-native-check-20261028/self-check.json`.
+
 ## Six-image reliability candidate — 2026-10-28
 
 A local six-image prepared-input candidate retains original sources, attests source and converted image hashes, requires complete frame coverage and an untruncated source bundle, and preserves OCR warnings and confirmation. Image conversion runs in a bounded child with the remaining shared visual pixel budget checked before frame conversion. Timed-out children receive bounded termination and escalation; unconfirmed closure fails the request before the model can run. Independent review found the previously identified budget and termination defects corrected. The API suite passed 222/222 and runner tests 24/24; an independent focused review passed six checks. The real TIFF check uses a two-frame fixture; pixel accounting conservatively overcounts stacked frames. These are local tests, not proof of model quality or native six-image delivery.
@@ -438,7 +442,3 @@ cleared. Unknown arbitrarily named copies remain outside the inventory scope.
 
 Engineering acceptance does not establish clinical readiness. Numeric domain ages,
 matched reference ranges, E-005 and real-patient governance remain separate gates.
-
-
-
-
