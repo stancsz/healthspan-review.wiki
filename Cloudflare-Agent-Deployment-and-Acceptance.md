@@ -1,3 +1,7 @@
+## PDF recovery regression checkpoint — 2026-10-28
+
+A bounded LiteLLM CLI worker added a reconstructed helper-level regression for the prior d2 PDF failure: actual-image OCR observations 58% and 48 g/dL create page-specific targets, and controlled visual corrections recover HbA1c 5.8% and albumin 4.8 g/dL with OCR-conflict warnings. Wrong page, bounds value and unsupported unit parser cases are rejected. Parent preserved parser metadata and strengthened exact retention checks following independent review. The focused test passes; the API suite passed 214/214 before that small test-only refinement, and the refined test passed again. This is helper coverage, not a full-handler, actual-image or live-request reproduction; the live initial state was not captured and root cause remains unproven. No backend behavior changed or new deployment occurred. Evidence `.tmp/pdf-recovery-regression-20261028/`. Full same-release pressure acceptance remains open.
+
 ## Current Cloudflare checkpoint: synthetic example live; reliability open — 2026-10-28
 
 The File Agent at https://healthspan-review.stancsz.workers.dev/agent offers **Use synthetic example**. It generates a clearly labeled one-page PDF in the browser with invented fasting glucose 95 mg/dL, HbA1c 5.4%, and resting heart rate 65 bpm. Selecting it replaces the current selection; users may select their own files instead. It does not submit or change consent, and extracted values still require explicit confirmation before report export.
