@@ -1,6 +1,6 @@
-## Current Cloudflare checkpoint — 2026-10-27
+## Current Cloudflare checkpoint � 2026-10-27
 
-Release `9ba22e7e0a11`, Worker `994306b5-b48d-4474-949e-bc487f2409a3`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Generic copy/metadata passes four-page readback. Root 388/388, Cloudflare 18/18, types and native image tests pass. The exact PDF completed under five concurrent requests in 123.8 s with six correct printed facts/pages and no unreadable remainder. The guard was not exercised; causality is unproven. Strict OCR/source and full pressure acceptance remain false; warnings stay. Browser accepted=true; isolation accepted=true; strict matrix accepted=false. CF-1/OCA-2-R remain In Progress; APP-COPY-1 Done; E-005 blocked. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact versions, receipts and limits.
+Release `f5b2df204983`, Worker `409d644a-db9f-40e2-aac1-7e2319bf4010`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Root391/391, Cloudflare18/18, types and native ODT checks pass. Original Office cohort passes unchanged strict acceptance, including exact ODT Paragraph2. Owner OCR policy is resolved: disclosed uncertainty requires explicit human confirmation, with warnings and source correctness retained. OCR confirmation accepted=true; browser accepted=true; isolation accepted=true. Concurrent PDF timeout and JSON/YAML source failures keep full pressure acceptance false. CF-1/OCA-2-R In Progress; APP-COPY-1 Done; E-005 blocked. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact versions, receipts and limits. Historical pending-policy references below are superseded.
 
 Older checkpoints below are historical.
 

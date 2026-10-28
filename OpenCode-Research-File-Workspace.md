@@ -2,6 +2,14 @@
 
 ## Current Cloudflare checkpoint — 2026-10-27
 
+Release `f5b2df204983` is live. ODT/Office strict acceptance passes; root391/391 and Cloudflare18/18 plus types pass. Owner allows disclosed OCR uncertainty through explicit human confirmation, with source correctness/provenance and warnings retained. Live OCR confirmation accepted=true; browser baseline accepted=true; isolation accepted=true. Concurrent PDF timeout, JSON locator and YAML evidence failures keep broad pressure acceptance open. CF-1/OCA-2-R In Progress; APP-COPY-1 Done; E-005 blocked. See [Wiki066](066-cloudflare-agent-deployment-and-acceptance.md). Historical pending-OCR-policy references are superseded.
+
+## Earlier checkpoints (historical)
+
+# OpenCode research file workspace
+
+## Current Cloudflare checkpoint — 2026-10-27
+
 Release `9ba22e7e0a11` is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Generic application wording remains. Root 388/388, Cloudflare 18/18, types and native-container checks pass. The exact PDF completed under five concurrent requests in 123.8 s with all 6 printed facts/pages and coverage verified; the abort guard was not exercised and causality is unproven. Browser 3/3, isolation/mixed-text 3/3 and four-page readback pass. Strict matrix B/C/D/E and full 20-request acceptance remain open; warnings and pending OCR policy stay. CF-1/OCA-2-R In Progress; APP-COPY-1 Done; E-005 blocked. See [Wiki066](066-cloudflare-agent-deployment-and-acceptance.md) for exact versions/receipts/limits.
 
 The following Vercel limits and deployment receipts are historical.
