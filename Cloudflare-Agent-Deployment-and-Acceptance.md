@@ -1,3 +1,18 @@
+## Current Cloudflare checkpoint: PDF text locators remain — 2026-10-27
+
+Release `30f235451a66`, Worker `6041fc5a-5808-4648-9633-2f4e3722005e`, image `sha256:fd24e98079783d054db2f1708d3de3b056dc4aba80c5bc6e87478904a84af83c`, is deployed at [the app](https://healthspan-review.stancsz.workers.dev/agent). Root406/406, Cloudflare25/25, types and nine built-image source identity checks pass. One bounded write-enabled CLI leaf through LiteLLM4000/default delivered the server-readiness repair; parent added late-healthy deadline negatives and obtained independent review. One native server delayed18seconds succeeds in the new image while the old15second cap rejects the same injected delay before model calls. Actual child-exit127 and400ms command-abort proofs stop owned processes without sessions. This establishes bounded packaged behavior, not the cause of the prior live failure. M3.1 Flash, existing whole deadlines, isolation, validators, warnings and server-only credentials remain.
+
+Same-release E preflight passes all6exact sourcefacts in54.631seconds. Actual PDF workbench completes116.677seconds: six exact source facts/pages, initially unchecked readings, disabled Apply before selection, explicit confirmation and all four warnings retained in the downloaded PDF. Independent rendered appendix pages7/8 review passes. Four-page generic application wording/navigation passes. Owner permits disclosed OCR uncertainty only with explicit human confirmation; the original strict warning-free diagnostic remains separate.
+
+The pressure harness stops after5concurrent requests: allHTTP200, source-policy4/5 and strict1/5. PDF returns six correct values, but two locations contain an additional bare 'page' in quoted page-text-line descriptions; unchanged source-location acceptance rejects them. This is a source-locator failure, not a waived OCR warning. One recovered Office tool error is logged; its cause is unproven. Seven initial requests correlate to this release/Worker/native1.15.10, with no reported runtime timeouts. Full20-request acceptance and fresh baseline browser/isolation acceptance remain incomplete. CF-1/OCA-2-R In Progress; APP-COPY-1 Done. One bounded write-enabled LiteLLM4000/default CLI worker is repairing the demonstrated PDF text-locator case with regression coverage; patch acceptance/publication remains pending.
+
+The limited current public scan fetched Cloudflare/GitHub Pages agent HTML and directly referenced same-origin JavaScript (6resources), with no matches for three known provider-key prefixes. The Worker lists OPENROUTER_API_KEY as a secret binding; its value was not read or printed. This excludes Git history, unreferenced assets, unknown secret formats and third-party scripts. Known-root/images/task-era-cache inventory5756827574 conservative logicalbytes is below10GB, current plus one rollback; unknown copies/cache overlap and unmeasured physical reclamation remain explicit. An empty directory created by an erroneous Docker baseline mount remains after automatic command policy rejected removal; subsequent explicit existing-file mounts pass, without bypassing the restriction.
+
+Evidence: `.tmp/server-readiness-acceptance-20261027/acceptance.json`, `.tmp/cloudflare-matrix-1793159529116/receipt.json`. E-005 remains Todo with its external-validation dependency blocked; no clinical-readiness claim. Operational documentation updates occur after the immutable deployment snapshot.
+
+
+## Earlier checkpoints (historical)
+
 ## Current email source acceptance and runtime readiness failure — 2026-10-27
 
 Release `4baea7f9c48c`, Worker `02680597-692f-4ed0-b97c-8031546df00e`, image `sha256:72cfb437493fa76a089e5b234b828c6b15c110e95256f0284b7a76a938201bae`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Root406/406, Cloudflare21/21, types and nine-image-file identity checks pass. The plain-EML fix is packaged and affected E cohort passes all6exact sourcefacts in106.539s, including physicalLine4 Albumin5.0g/dL. Original email/blank separator retained; wrongvalue withheld withwarning inactualnetwork-disablednativeprep. YAML/JSONregressions pass. ModelM3.1Flash, existingdeadlines, isolation, sourcevalidators and server-onlybrokercredentials remain.
@@ -318,3 +333,4 @@ cleared. Unknown arbitrarily named copies remain outside the inventory scope.
 
 Engineering acceptance does not establish clinical readiness. Numeric domain ages,
 matched reference ranges, E-005 and real-patient governance remain separate gates.
+
