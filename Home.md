@@ -1,15 +1,6 @@
 ## Current Cloudflare checkpoint — 2026-10-27
 
-Use [the app](https://healthspan-review.stancsz.workers.dev/agent).
-Release `ff33f2588d86` retains generic application wording, M3.1 Flash,
-server-side secrets and request isolation. A bounded startup retry passed386
-local tests and independent review; actual delayed-startup image acceptance and
-same-release browser3/3 (including confirmation/PDF), isolation/mixed-text3/3 and
-four-page UI readback pass. Full pressure/source-evidence/OCR acceptance remains
-open: the first matrix window failed and PDF returned no final answer after a
-successful version check. Preserve warnings and all failed receipts. E-005 stays
-blocked. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact
-versions, evidence and limits.
+Release `3c3fdd433157`, Worker `4c8719db-be2a-4222-84ef-5eba1a346fc5`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Generic copy/metadata passes four-page readback. Root388/388, Cloudflare13/13, types and native image tests pass. The exact PDF returned six correct printed facts after timeout recovery, but complete source/OCR acceptance remains false and warnings stay. Browser accepted=true; isolation accepted=true; concurrent matrix accepted=false. CF-1/OCA-2-R remain In Progress; APP-COPY-1 Done; E-005 blocked. See [[Cloudflare-Agent-Deployment-and-Acceptance]] for exact versions, receipts and limits.
 
 Older checkpoints below are historical.
 

@@ -1,11 +1,35 @@
 # Cloudflare deployment and acceptance
 
+## PDF final-answer repair and current acceptance — 2026-10-27
+
+Current release `3c3fdd433157`, Worker `4c8719db-be2a-4222-84ef-5eba1a346fc5`, image `sha256:4bc3e96dc74b3331a34acf87c3dafba52f8e123f7b6736e8ca17270b201a3ae8`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Application copy and metadata remain generic; four-page UI readback passes. M3.1 Flash, request isolation, server-side credentials, deadlines, run limits, provenance, source validators and warnings remain unchanged.
+
+Exactly one bounded write-enabled Codex CLI worker completed through LiteLLM `http://127.0.0.1:4000/v1`, model `default`, exit0 in281.77s, with native read/write/test events and handoff. Its sandbox denied Docker config/pipe access; no bypass was attempted. The authorized parent performed image checks and deployment. Parent integration and independent read-only review passed. Root388/388 and Cloudflare13/13 tests plus TypeScript pass. The installed native runtime1.15.10 passed external-network-disabled tests for authoritative POST answer selection, stale/missing/unavailable diagnostic reads, terminal errors, and a real Read image/tool round trip with Bash unavailable.
+
+The blocking-POST result now supplies final answer text; session-list reads supply diagnostics only. Earlier narration is never a final-answer fallback. Empty and terminal-error responses fail with typed, sanitized diagnostics. A collection gap was reproduced locally; the old failing POST snapshot was unavailable, so it is not established as the cause of the original live no-answer failure. Release832056a2c000 still failed the PDF replay502 after284.4s with two analysis timeouts; preserved snapshots show real model/tool activity despite zero successful-output counters.
+
+The new bounded experiment disables Bash only for nonempty all-PDF measurement requests. Office, mixed-format and research requests retain their prior permissions. Prepared text and page images remain readable. A proposed blanket measurement restriction was rejected by review and narrowed before build/publication. Council advice was split between diagnostics first and a bounded read/vision experiment; it did not establish the cause or replace acceptance.
+
+The exact previously failing PDF now returns200 after199.9s and matches6/6 field/value/unit/file, original-page and printed-evidence checks. It required timeout recovery. Complete source review and strict acceptance are still **false**: an unreadable bounds warning and OCR/source uncertainty remain. The warning is not established stale; final candidates cannot prove every earlier rejected target was repaired. Preserve it and the pending OCR-policy question without inferring approval.
+
+Same release: browser accepted=true; isolation/mixed-text accepted=true; matrix accepted=false, 5 requests, strict pass A, B, strict fail C, D, E. A: HTTP200, 73.8s, 6 candidates, strict=true; B: HTTP200, 69.7s, 6 candidates, strict=true; C: HTTP200, 71.3s, 6 candidates, strict=false; D: HTTP502, 270.1s, 0 candidates, strict=false; E: HTTP200, 56.7s, 6 candidates, strict=false. Images retain uncertainty/source failures; miscellaneous files return six candidates but retain date/uncertainty and an email-body location failure. The concurrent PDF times out despite valid startup and Read-only progress. Matrix runtime reports1 tool error(s); this is not a clean runtime acceptance. Both browser PDF exports match the previously inspected SHA256`3cc119f3a75e0d2578d96cea35eaae61028b850208c6d7ac947dafd2d5bf60a0`. Full20-request pressure acceptance=false; the harness stopped after its failed first window. Exact Worker/runtime correlation covers12/12 requests; analysis-timeout requests=2. HTTP200 and runtime validation do not establish extraction success. CF-1/OCA-2-R remain In Progress; APP-COPY-1 remains Done; E-005 remains blocked. Engineering acceptance does not establish clinical readiness.
+
+Remaining engineering: PDF completion under the unchanged deadline and concurrent load; source-citation accuracy for image/email sources and terminal tool failure handling. Pending OCR-policy clarification does not block the PDF investigation. No further unchanged replay was run after this failed window, and the broad goal is not marked complete.
+
+Known-root/image/task-era-cache inventory4,795,099,489 conservative bytes remains below10GB, retaining current plus one rollback image. Obsolete images were removed only after identity/size and no-container receipts; physical space reclaimed was not measured. Unknown arbitrarily named copies remain outside inventory scope. No shared-cache cleanup or plan upgrade.
+
+Evidence: `.tmp/pdf-answer-acceptance-20261027/acceptance.json`, `.tmp/pdf-answer-worker-20261027/native-receipt.json`, PDF source SHA256 `10c6331b69a2fb189fbae89274b281653944a52f8b0fff11eb9ac8d48f59c91a`, `.tmp/cloudflare-matrix-1793147768870/receipt.json`. Operational documentation is synchronized after the immutable deployment snapshot; code-file comparison finds0 mismatches across25 files. All9 copied runtime/package source files in the built image also match the immutable release manifest; this is distinct from checking current checkout files.
+
+## Earlier checkpoints (historical)
+
+# Cloudflare deployment and acceptance
+
 Date: 2026-10-27. Status: app deployed; basic workflows pass; broad batch
 acceptance remains open. CF-1 and OCA-2-R are In Progress. E-005 is blocked.
 
 ## Runtime startup repair and current acceptance — 2026-10-27
 
-Current release `ff33f2588d86`, Worker `bc525539-9e84-484b-9951-8878de6fe2c7`,
+Historical startup checkpoint release `ff33f2588d86`, Worker `bc525539-9e84-484b-9951-8878de6fe2c7`,
 includes a bounded runtime-startup repair. The version probe retries once only
 after timeout exits137/143; its retry keeps the5s cap and shrinks to the remaining
 sandbox lifetime minus250ms. Terminal errors and invalid version output remain
