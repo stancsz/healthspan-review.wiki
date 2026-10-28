@@ -1,3 +1,15 @@
+## Current Cloudflare checkpoint: synthetic example live; reliability open — 2026-10-28
+
+The File Agent at https://healthspan-review.stancsz.workers.dev/agent offers **Use synthetic example**. It generates a clearly labeled one-page PDF in the browser with invented fasting glucose 95 mg/dL, HbA1c 5.4%, and resting heart rate 65 bpm. Selecting it replaces the current selection; users may select their own files instead. It does not submit or change consent, and extracted values still require explicit confirmation before report export.
+
+Release `7cea6402627a8b73b2ed60271b3ff4f844afc8bf88fc94daf5bd2266b84bf31a`, Worker `c3149a20-f66b-40d6-9e66-66026f161ecd`, model `minimax/minimax-m3.1-flash`: the live sample journey returned HTTP 200, correctly extracted all three facts, required confirmation and exported a PDF. Request `23eaccf3-6b4a-4782-949c-d93afe2a4d76` correlated to this release and Worker with four model steps, three tool uses, no recorded tool errors or timeouts. Root tests 417/417 passed; prior Cloudflare 27/27 results were reused after matching unchanged backend files and image, not rerun for this UI change. Evidence: `.tmp/synthetic-example-memory-worker-20261028/`.
+
+APP-SAMPLE-1 and APP-COPY-1 are Done. CF-1 and OCA-2-R remain In Progress: the earlier release `d2b682b24a85` pressure run passed 14/15, with two PDF facts withheld in one request; the cause remains unproven. A full 20-request pressure run on the current release is unverified. Disclosed OCR uncertainty requires human confirmation; strict warning-free results remain separate. E-005 remains Todo with external validation blocked. No clinical-readiness claim.
+
+A limited scan of six named public assets found no known provider-key prefixes; it excludes Git history, unreferenced assets, unknown formats and third-party scripts. The provider key is listed as a Worker secret; its value was not read. Known project roots, images and task-era cache total 6,392,435,843 conservative logical bytes, under the 10 GB cap; unknown copies and physical reclamation remain unmeasured. Operational documentation follows the immutable deployment snapshot.
+
+## Previous checkpoint (historical)
+
 ## Current Cloudflare checkpoint: PDF source recovery pending — 2026-10-28
 
 Release `d2b682b24a85`, Worker `1963f97c-05bc-4e20-9f59-02789502daaf`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Root 416/416, Cloudflare 27/27 and types passed. The independently reviewed, pinned native 1.15.10 experiment disables tools only for a fully covered server-prepared initial PDF input, and restores the five tools observed in this runtime/profile for continuation while agent-level shell/edit/web restrictions remain. Packaged native proof used actual source bytes and a controlled local model; it is not live model-quality proof. Model remains M3.1 Flash, with source validation, deadlines, isolation and warnings retained.
@@ -346,6 +358,7 @@ cleared. Unknown arbitrarily named copies remain outside the inventory scope.
 
 Engineering acceptance does not establish clinical readiness. Numeric domain ages,
 matched reference ranges, E-005 and real-patient governance remain separate gates.
+
 
 
 

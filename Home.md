@@ -1,3 +1,9 @@
+## Current checkpoint — 2026-10-28
+
+The synthetic example is live on release 7cea6402627a; its hosted extraction, confirmation and PDF export passed. CF-1/OCA-2-R reliability remains in progress; full pressure acceptance is unverified. See [Cloudflare Agent Deployment and Acceptance](Cloudflare-Agent-Deployment-and-Acceptance).
+
+Older checkpoints below are historical.
+
 ## Current Cloudflare checkpoint - 2026-10-27
 
 Release `d2b682b24a85`, Worker `1963f97c-05bc-4e20-9f59-02789502daaf`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Root 416/416, Cloudflare 27/27 and types passed. The independently reviewed, pinned native 1.15.10 experiment disables tools only for a fully covered server-prepared initial PDF input, and restores the five tools observed in this runtime/profile for continuation while agent-level shell/edit/web restrictions remain. Packaged native proof used actual source bytes and a controlled local model; it is not live model-quality proof. Model remains M3.1 Flash, with source validation, deadlines, isolation and warnings retained.
