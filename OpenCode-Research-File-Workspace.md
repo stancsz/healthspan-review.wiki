@@ -1,3 +1,18 @@
+## Current Cloudflare checkpoint: attributed readability repair pending — 2026-10-27
+
+Release `7473412ec297`, Worker `3b3f90bd-43f3-41f2-8f0d-0f4fc0251ec1`, image `sha256:02c6555defc4d3ad06ce3721c3f77570bacd67a5c9bb1c95f243a03d4233b954`, is live at [the app](https://healthspan-review.stancsz.workers.dev/agent). Root408 tests and native PDF/EML/YAML/JSON/recovery proofs are reused by verified unchanged API/runner/image identities; Cloudflare26/26 and types are fresh. Nine image files match the current manifest. The edge-only fixed app prefix isolates the per-IP rate counter from raw-IP counters in shared namespace1001, retaining six/60seconds and429before allocation. Regression exercises actual transpiled Worker.fetch: rawIPcounter90 unaffected, six admissions thenseventh429; oldcodefails and independentreviewpasses. Localconfiguration collision is verified; exact historical cross-app traffic causality remains unproven. M3.1 Flash, deadlines, isolated request workspaces, source validators, warnings and server-only credentials remain.
+
+The preceding738cf980 release passed a fresh50.618second six-fact PDF confirmation/export and71.471second six-fact E preflight. Its attempted first pressure window returnedfour429 andone source-correct200, despite documented85seconds of pacing. This prompted counter isolation; that failed window is retained and does not count as full pressure acceptance. The sequential generated-warning bookkeeping fix is locally reproduced and reviewed; exact prior live failure causality remains unproven.
+
+Current747 E preflight passes allsix source facts in49.338seconds. Current PDF request334cc837-db51-4957-8d2c-644f285592b9 returns200 in101.748seconds with allsix correct source facts/pages and disclosed OCR uncertainty, but retains an opaque explicit unreadable claim about page2/HbA1c after independent retranscription. The current exact warning scope cannot safely be inferred from truncated prose, so confirmation/export acceptance stays failed and the20-request run has not started. No warning or oracle was waived. Council supports optional structured field/page/date/timepoint attribution for future readability warnings, retaining all untyped/general warnings; only an independently source-validated exact-role repair may move its precisely attributed earlier warning into candidate uncertainty for explicit human confirmation/export. One bounded write-enabled LiteLLM4000/default CLI leaf is implementing that narrow API/test change; local acceptance and publication remain pending.
+
+Four-page generic UI and current public HTML/direct JavaScript scan pass. The scan covers six Cloudflare/GitHub Pages resources and three known provider-key prefixes only; no history, unreferenced assets, unknown secret formats or third-party scripts were checked. The live Worker lists OPENROUTER_API_KEY as secret_text; its value was not read or printed. Last known-root/images/task-era-cache inventory5765762404 conservative logicalbytes is below10GB, with current plus one rollback; unknown copies, cache overlap and unmeasured physical reclamation remain explicit.
+
+CF-1/OCA-2-R remain In Progress; APP-COPY-1 Done. Owner permits disclosed OCR uncertainty only with explicit human confirmation; original strict warning-free diagnostic remains separate. E-005 remains Todo with external-validation dependency blocked. No clinical-readiness or age-estimate claim. Evidence `.tmp/rate-isolation-acceptance-20261027/`, `.tmp/cloudflare-matrix-1793160885602/receipt.json`. Operational docs update after the immutable deployment snapshot.
+
+
+## Earlier checkpoints (historical)
+
 ## Current Cloudflare checkpoint: PDF text locators remain — 2026-10-27
 
 Release `30f235451a66`, Worker `6041fc5a-5808-4648-9633-2f4e3722005e`, image `sha256:fd24e98079783d054db2f1708d3de3b056dc4aba80c5bc6e87478904a84af83c`, is deployed at [the app](https://healthspan-review.stancsz.workers.dev/agent). Root406/406, Cloudflare25/25, types and nine built-image source identity checks pass. One bounded write-enabled CLI leaf through LiteLLM4000/default delivered the server-readiness repair; parent added late-healthy deadline negatives and obtained independent review. One native server delayed18seconds succeeds in the new image while the old15second cap rejects the same injected delay before model calls. Actual child-exit127 and400ms command-abort proofs stop owned processes without sessions. This establishes bounded packaged behavior, not the cause of the prior live failure. M3.1 Flash, existing whole deadlines, isolation, validators, warnings and server-only credentials remain.
@@ -859,4 +874,5 @@ This agent-notes run did not produce a review or PDF and represents one
 synthetic fixture only. The result card displays Markdown table and heading
 syntax literally; note presentation remains a user-facing polish gap. Keep
 OCA-2-R In Progress.
+
 
