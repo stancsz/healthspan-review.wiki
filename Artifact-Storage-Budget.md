@@ -1,3 +1,7 @@
+## Local build-cache cleanup attempt — 2026-10-28
+
+User requested clearing local build caches while retaining the published Cloudflare app. Before and after the attempted cleanup, the checkout measured 1,855,436,363 logical bytes (34,120 files; errors suppressed, so not a complete aggregate inventory). A 228,653,568-byte `.tmp/healthspan-cloudflare-current.tar` (SHA-256 `872ef1b79731bf21dfbd3ba2c7dc50036be0c97d98a0b5893167f7623f9eacb6`), `.pytest_cache` (18,542 bytes) and `.ruff_cache` (11,054 bytes) were identified, resolved inside the project, and checked for reparse points and matching processes. Automatic approval review rejected the combined PowerShell deletion as `blocked by policy`; all three remain present. The previously denied old staging environment and OCR cache were not retried. Docker images, shared caches, external copies and inaccessible entries were not fully inventoried; total aggregate usage and physical space reclaimed are not established. No files were removed. Cloudflare `/api/version` reported release `8ec21ba59c33d3747ebbbb2a4cfe394c3d27957c79b0e62598452a734fb62aa4` and `minimax/minimax-m3.1-flash`; this is not functional or pressure acceptance. CF-1/OCA-2-R and STORAGE-1 remain In Progress.
+
 # Project artifact storage budget
 
 Date: 2026-10-21 (America/Denver)  
