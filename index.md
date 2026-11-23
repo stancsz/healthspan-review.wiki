@@ -92,6 +92,3 @@ Wiki entries must not override those documents.
 - [061 — Local OCR concurrency acceptance](061-local-ocr-concurrency-acceptance.md) — real local PDF.js/Sharp/Tesseract helpers across mixed visual files, overlapping async pipelines, failure accounting, and production limits.
 
 061 | current | 2026-10-21 | What does the local concurrent PDF/image/TIFF OCR acceptance establish, and what remains unverified about the published agent?
-[062 — Research documentation and working draft](062-healthspan-research-working-draft-2026-11-23.md) — source-grounded unpublished research note; clinical evidence gates remain open.
-
-062 | current | 2026-11-23 | What does the healthspan working draft establish, and which clinical evidence gates remain open?
